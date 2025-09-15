@@ -33,9 +33,14 @@
             @endif
 
             <!-- Page Content -->
-            <main>
+            {{-- <main>
                 {{ $slot }}
-            </main>
+            </main> --}}
+            <main>
+    @livewire('sidebar-layout')
+
+</main>
+
         </div>
 
         @stack('modals')
