@@ -1,0 +1,44 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Role;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+
+class RolesAndPermissionsSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        // Crear roles
+        $adminRole = Role::create(['name' => 'administrador']);
+        $estudianteRole = Role::create(['name' => 'estudiante']);
+
+        // Crear usuario administrador por defecto
+        $admin = User::create([
+            'name' => 'Administrador',
+            'email' => 'adm@psiconet.com',
+            'password' => Hash::make('12345678'),
+            'email_verified_at' => now(),
+        ]);
+
+        // Asignar rol de administrador
+        $admin->assignRole('administrador');
+
+        // Crear un usuario estudiante de ejemplo
+        $estudiante = User::create([
+            'name' => 'Estudiante Demo',
+            'email' => 'est@psiconet.com',
+            'password' => Hash::make('12345678'),
+            'email_verified_at' => now(),
+        ]);
+
+        // Asignar rol de estudiante
+        $estudiante->assignRole('estudiante');
+    }
+}

@@ -33,11 +33,12 @@
             @endif
 
             <!-- Page Content -->
-            {{-- <main>
+            <main>
                 {{ $slot }}
-            </main> --}}
+            </main>
             <main>
     @livewire('sidebar-layout')
+    {{-- {{ $slot }} --}}
 
 </main>
 

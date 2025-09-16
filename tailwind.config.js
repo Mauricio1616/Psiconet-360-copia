@@ -16,8 +16,14 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            colors: {
+                'c-pri': '#022873',   // color principal (azul oscuro)
+                'b-pri': '#BF0413',   // color secundario / botones
+                'g-pri': '#CCD1D9',   // color gris / fondos
+            },
         },
     },
 
     plugins: [forms, typography],
 };
+

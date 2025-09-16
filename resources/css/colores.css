@@ -1,0 +1,14 @@
+:root {
+    --c-pri: #022873;  /* Azul oscuro */
+    --b-pri: #BF0413;  /* Rojo */
+    --g-pri: #CCD1D9;  /* Gris claro */
+}
+
+/* Ejemplos de uso */
+.bg-c-pri { background-color: var(--c-pri); }
+.bg-b-pri { background-color: var(--b-pri); }
+.bg-g-pri { background-color: var(--g-pri); }
+
+.text-c-pri { color: var(--c-pri); }
+.text-b-pri { color: var(--b-pri); }
+.text-g-pri { color: var(--g-pri); }
