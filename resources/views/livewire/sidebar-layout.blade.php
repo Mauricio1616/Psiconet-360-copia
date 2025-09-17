@@ -1,7 +1,7 @@
 <div class="flex h-screen">
 
     <!-- Sidebar fijo con scroll independiente -->
-<aside class="w-64 bg-white text-c-pri p-4 flex flex-col h-full overflow-auto scrollbar-hide">
+<aside style="width: 22rem" class=" bg-white text-c-pri p-4 flex flex-col h-full overflow-auto scrollbar-hide">
     <!-- Perfil -->
     <div class="flex items-center space-x-4 mb-8">
         <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-c-pri">
@@ -41,12 +41,12 @@
 
     <!-- Pie de Sidebar -->
     <div class="mt-auto text-sm text-gray-400 px-4 py-2">
-        © 2025 MySocial
+        © 2025 Psiconet-360
     </div>
 </aside>
 
     <!-- Contenido principal independiente -->
-    <main class="flex-1 bg-gray-100 p-6 overflow-auto hover:overflow-auto">
+    <main style="width: 60rem"  class="flex-1 bg-gray-100 p-6 overflow-auto hover:overflow-auto">
         @if($modulo === 'dashboard')
             @livewire('dashboard-component')
         @elseif($modulo === 'reportes')
