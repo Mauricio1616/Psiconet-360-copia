@@ -61,6 +61,8 @@
 
             <!-- Right panel: Branding & Info -->
             <div class="w-1/2 bg-[#022873] text-[#CCD1D9] p-10 hidden md:flex flex-col justify-center">
+
+                <p class="text-3xl font-bold mb-6 text-white" style="font-size:1.8rem ">COMPROMISO</p>
                 <ul class="space-y-2 text-lg">
                     <li>Con tu desarrollo personal.</li>
                     <li>Con tu formación profesional.</li>
