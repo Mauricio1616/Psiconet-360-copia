@@ -37,6 +37,14 @@
                 Buscar Amigos
             </button>
         </li>
+        <li>
+            <button wire:click="seleccionarModulo('consultas')"
+                class="w-full flex items-center px-4 py-2 rounded-lg transition
+                       {{ $modulo === 'consultas' ? 'bg-c-pri text-white shadow-md font-semibold' : 'bg-white text-c-pri hover:shadow hover:bg-gray-50' }}">
+                <i class="fa-solid fa-comment-dots mr-3"></i>
+                Consultas
+            </button>
+        </li>
     </ul>
 
     <!-- Pie de Sidebar -->
@@ -53,7 +61,9 @@
             @livewire('reportes-component')
         @elseif($modulo === 'usuarios')
             @livewire('usuarios-component')
+         @elseif($modulo === 'consultas')
+            {{-- @include('livewire.estudiante.consultas.index') --}}
+            @livewire('estudiante.consultas.index')
         @endif
     </main>
-
 </div>

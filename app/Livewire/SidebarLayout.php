@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use Livewire\Component;
 
+
 class SidebarLayout extends Component
 {
     public $modulo = 'dashboard'; // módulo inicial
