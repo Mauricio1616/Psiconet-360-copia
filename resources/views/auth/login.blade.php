@@ -17,23 +17,24 @@
                 <form method="POST" action="{{ route('login') }}" class="space-y-6">
                     @csrf
                     <h1 class="text-4xl font-bold mb-6 text-[#022873]">Psiconet - 360</h1>
+
                     <div class="relative">
-                        <x-input id="email" type="email" name="email" :value="old('email')" required autofocus
-                                 placeholder="Correo electrónico"
-                                 class="w-full border-gray-300 rounded-xl pl-12 pr-4 py-2 focus:ring-2 focus:ring-[#BF0413]"/>
+                        <x-input id="registroUniversitario" type="text" name="registroUniversitario" :value="old('registroUniversitario')" required
+                            autofocus placeholder="Registro universitario"
+                            class="w-full border-gray-300 rounded-xl pl-12 pr-4 py-2 focus:ring-2 focus:ring-[#BF0413]" />
                         <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#8C142A]">
                             <i class="bi bi-person-fill"></i>
                         </span>
                     </div>
 
                     <div class="relative">
-                        <x-input id="password" type="password" name="password" required
-                                 placeholder="Contraseña"
-                                 class="w-full border-gray-300 rounded-xl pl-12 pr-12 py-2 focus:ring-2 focus:ring-[#BF0413]"/>
+                        <x-input id="password" type="password" name="password" required placeholder="Contraseña"
+                            class="w-full border-gray-300 rounded-xl pl-12 pr-12 py-2 focus:ring-2 focus:ring-[#BF0413]" />
                         <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#8C142A]">
                             <i class="bi bi-lock-fill"></i>
                         </span>
-                        <span id="togglePwd" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#8C142A] cursor-pointer">
+                        <span id="togglePwd"
+                            class="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#8C142A] cursor-pointer">
                             <i class="bi bi-eye"></i>
                         </span>
                     </div>
@@ -44,13 +45,15 @@
                             <span class="text-gray-600 text-sm">Recordarme</span>
                         </label>
                         @if (Route::has('password.request'))
-                            <a class="text-[#022873] text-sm hover:underline hover:text-[#BF0413]" href="{{ route('password.request') }}">
+                            <a class="text-[#022873] text-sm hover:underline hover:text-[#BF0413]"
+                                href="{{ route('password.request') }}">
                                 ¿Olvidaste tu contraseña?
                             </a>
                         @endif
                     </div>
 
-                    <x-button class="w-full py-2 rounded-xl bg-[#022873] hover:bg-[#BF0413] text-[#CCD1D9] font-semibold flex items-center justify-center space-x-2z">
+                    <x-button
+                        class="w-full py-2 rounded-xl bg-[#022873] hover:bg-[#BF0413] text-[#CCD1D9] font-semibold flex items-center justify-center space-x-2z">
                         Iniciar sesión
                     </x-button>
                 </form>
@@ -77,13 +80,13 @@
     <script>
         const pwd = document.getElementById('password');
         const toggle = document.getElementById('togglePwd');
-        toggle.addEventListener('click', ()=>{
-            if(pwd.type==='password'){
-                pwd.type='text';
-                toggle.innerHTML='<i class="bi bi-eye-slash"></i>';
+        toggle.addEventListener('click', () => {
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+                toggle.innerHTML = '<i class="bi bi-eye-slash"></i>';
             } else {
-                pwd.type='password';
-                toggle.innerHTML='<i class="bi bi-eye"></i>';
+                pwd.type = 'password';
+                toggle.innerHTML = '<i class="bi bi-eye"></i>';
             }
         });
     </script>

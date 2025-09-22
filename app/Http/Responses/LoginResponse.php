@@ -13,9 +13,9 @@ class LoginResponse implements LoginResponseContract
         if ($user->hasRole('administrador')) {
             $home = route('admin.panel'); // Ruta del panel admin
         } elseif ($user->hasRole('estudiante')) {
-            $home = route('feed'); // Ruta del feed estudiante
+            $home = route('estudiante.feed'); // Ruta del feed estudiante
         } else {
-            $home = '/dashboard'; // fallback
+            $home = 'estudiante.feed'; // fallback
         }
 
         return redirect()->intended($home);

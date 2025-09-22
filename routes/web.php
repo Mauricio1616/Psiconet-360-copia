@@ -1,8 +1,21 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Livewire\Feed;
 use App\Livewire\AdminPanel;
+// estudiante
+use App\Livewire\Estudiante\FeedComponent;
+use App\Livewire\Estudiante\AmigosComponent;
+use App\Livewire\Estudiante\ConsultasComponent;
+use App\Livewire\Estudiante\BuscarAmigosComponent;
+// adm
+// ConsultasComponent
+use App\Livewire\Adm\ConsultasComponent as AdmConsultasComponent;
+
+
+
+// admin
+use App\Livewire\Adm\EstudianteComponent;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -12,24 +25,11 @@ Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
     'verified',
-])->group(function () {
-    // Route::get('/dashboard', function () {
-    //     return view('dashboard');
-    // })->name('dashboard');
-    Route::get('/dashboard', function () {
-        return redirect('/feed'); // o redirect('/')
-    })->name('dashboard');
-});
-
-
-// Rutas protegidas por roles
-Route::middleware([
-    'auth:sanctum',
-    config('jetstream.auth_session'),
-    'verified',
-    'role:estudiante'
-])->group(function () {
-    Route::get('/feed', Feed::class)->name('feed');
+])-> prefix('estudiante')->name('estudiante.')->group(function () {
+    Route::get('/feed', FeedComponent::class)->name('feed');
+    Route::get('/amigos', AmigosComponent::class)->name('amigos');
+    Route::get('/consultas', ConsultasComponent::class)->name('consultas');
+    Route::get('/buscar-amigos', BuscarAmigosComponent::class)->name('buscar');
 });
 
 Route::middleware([
@@ -39,4 +39,15 @@ Route::middleware([
     'role:administrador'
 ])->group(function () {
     Route::get('/admin', AdminPanel::class)->name('admin.panel');
+});
+
+// admin estudiantes
+Route::middleware([
+    'auth:sanctum',
+    config('jetstream.auth_session'),
+    'verified',
+    'role:administrador'
+])-> prefix('admin')->name('admin.')->group(function () {
+    Route::get('/estudiantes', EstudianteComponent::class)->name('estudiantes');
+    Route::get('/consultas', AdmConsultasComponent::class)->name('consultas');
 });

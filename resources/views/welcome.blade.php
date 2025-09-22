@@ -70,7 +70,7 @@
             <div class="pt-4">
                 @if (Route::has('login'))
                     @auth
-                        <script>window.location = "{{ url('/dashboard') }}";</script>
+                        <script>window.location = "{{ url('/admin/estudiantes') }}";</script>
                     @else
                         <a href="{{ route('login') }}" class="btn inline-block">Iniciar sesión</a>
                     @endauth

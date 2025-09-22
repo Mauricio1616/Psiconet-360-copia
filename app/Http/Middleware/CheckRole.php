@@ -21,7 +21,7 @@ class CheckRole
         }
 
         if (!Auth::user()->hasRole($role)) {
-            return redirect()->route('feed')->with('error', 'No tienes permisos para acceder a esta página.');
+            return redirect()->route('estudiante.feed')->with('error', 'No tienes permisos para acceder a esta página.');
         }
 
         return $next($request);

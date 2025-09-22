@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Livewire;
-
-use Livewire\Component;
+namespace App\Livewire\Estudiante;
 use Illuminate\Support\Facades\Auth;
 
-class Feed extends Component
+use Livewire\Component;
+
+class FeedComponent extends Component
 {
     public function mount()
     {

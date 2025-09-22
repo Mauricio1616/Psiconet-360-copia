@@ -1,46 +1,109 @@
 <!DOCTYPE html>
-<html lang="es">
-
+<html lang="es" class="h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Administrador</title>
+    <title>{{ $title ?? config('app.name') }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>
     @livewireStyles
 </head>
+<body class="bg-gray-100 flex h-full">
 
-<body class="bg-gray-100 flex">
-
-    <!-- Sidebar -->
-    <aside class="w-64 bg-gray-800 text-white min-h-screen">
+    <!-- Sidebar (escritorio) -->
+    <aside class="hidden md:flex w-64 bg-gray-800 text-white flex-col">
         <div class="p-6 text-2xl font-bold">AdminPanel</div>
-        <nav class="mt-6">
+        <nav class="flex-1 space-y-2 px-4">
             <a href="{{ route('admin.panel') }}"
-                class="block py-2 px-6 hover:bg-gray-700 rounded transition">Dashboard</a>
-            {{-- <a href="{{ route('admin.users') }}" class="block py-2 px-6 hover:bg-gray-700 rounded transition">Usuarios</a> --}}
-            {{-- <a href="{{ route('admin.reports') }}" class="block py-2 px-6 hover:bg-gray-700 rounded transition">Reportes</a> --}}
-            <a href="{{ route('profile.show') }}" class="block py-2 px-6 hover:bg-gray-700 rounded transition">Mi
-                Perfil</a>
-
-            <a href="{{ route('profile.show') }}" class="block py-2 px-6 hover:bg-gray-700 rounded transition">Publicaciones</a>
-            <a href="{{ route('profile.show') }}" class="block py-2 px-6 hover:bg-gray-700 rounded transition">Reportes</a>
-             <a href="{{ route('profile.show') }}" class="block py-2 px-6 hover:bg-gray-700 rounded transition">Roles</a>
-            <a href="{{ route('profile.show') }}" class="block py-2 px-6 hover:bg-gray-700 rounded transition">Configuración</a>
-            <form method="POST" action="{{ route('logout') }}" x-data>
-                @csrf
-                <button type="submit" class="w-full text-left py-2 px-6 hover:bg-gray-700 rounded transition">Cerrar
-                    sesión</button>
-            </form>
+               class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                <i class="fas fa-tachometer-alt w-5"></i> Dashboard
+            </a>
+            <a href="{{ route('admin.estudiantes') }}"
+               class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                <i class="fas fa-user-graduate w-5"></i> Estudiantes
+            </a>
         </nav>
+        <form method="POST" action="{{ route('logout') }}" x-data class="p-4">
+            @csrf
+            <button type="submit"
+                    class="w-full flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                <i class="fas fa-sign-out-alt w-5"></i> Cerrar sesión
+            </button>
+        </form>
     </aside>
 
-    <!-- Contenido principal -->
-    <main class="flex-1 p-6">
-        {{ $slot }}
-    </main>
+    <!-- Contenedor principal -->
+    <div class="flex-1 flex flex-col">
+
+        <!-- Navbar superior -->
+        <header class="bg-white shadow px-4 md:px-6 py-3 flex items-center justify-between">
+            <!-- Botón móvil -->
+            <button id="menu-toggle" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+
+            <!-- Breadcrumbs / título -->
+            <h1 class="text-gray-700 font-semibold text-lg">{{ $title ?? 'Dashboard' }}</h1>
+
+            <!-- Perfil rápido -->
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:block text-sm text-gray-600">{{ Auth::user()->name }}</span>
+                <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=6366f1&color=fff"
+                     alt="Avatar"
+                     class="w-9 h-9 rounded-full object-cover">
+            </div>
+        </header>
+
+        <!-- Contenido de página -->
+        <main class="flex-1 p-4 md:p-6 overflow-y-auto">
+            {{ $slot }}
+        </main>
+    </div>
+
+    <!-- Sidebar móvil (overlay) -->
+    <div id="mobile-sidebar" class="fixed inset-0 z-40 hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-50" id="sidebar-overlay"></div>
+        <aside class="relative w-64 bg-gray-800 text-white h-full">
+            <div class="p-6 text-2xl font-bold flex items-center justify-between">
+                AdminPanel
+                <button id="close-menu" class="text-gray-300 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <nav class="flex-1 space-y-2 px-4">
+                <a href="{{ route('admin.panel') }}"
+                   class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                    <i class="fas fa-tachometer-alt w-5"></i> Dashboardb
+                </a>
+                <a href="{{ route('admin.estudiantes') }}"
+                   class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                   <i class="fa-regular fa-graduation-cap"></i> Estudiantes
+                </a>
+                <a href="{{ route('admin.consultas') }}"
+                   class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                   <i class="fa-regular fa-file-lines"></i> Consultas
+                </a>
+            </nav>
+            <form method="POST" action="{{ route('logout') }}" x-data class="p-4">
+                @csrf
+                <button type="submit"
+                        class="w-full flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                    <i class="fas fa-sign-out-alt w-5"></i> Cerrar sesión
+                </button>
+            </form>
+        </aside>
+    </div>
 
     @livewireScripts
-</body>
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const closeMenu  = document.getElementById('close-menu');
+        const sidebar    = document.getElementById('mobile-sidebar');
+        const overlay    = document.getElementById('sidebar-overlay');
 
+        [menuToggle, closeMenu, overlay].forEach(el =>
+            el.addEventListener('click', () => sidebar.classList.toggle('hidden'))
+        );
+    </script>
+</body>
 </html>

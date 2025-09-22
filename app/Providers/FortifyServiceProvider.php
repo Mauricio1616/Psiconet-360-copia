@@ -13,17 +13,16 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Fortify;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use App\Models\User;
+
 
 class FortifyServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
      */
-    public function register(): void
-    {
-        //
-    }
+    public function register(): void {}
 
     /**
      * Bootstrap any application services.
@@ -36,9 +35,24 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::redirectUserForTwoFactorAuthenticationUsing(RedirectIfTwoFactorAuthenticatable::class);
 
-        RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
+        // Definir el campo de login como "registroUniversitario"
+        Fortify::username('registroUniversitario');
 
+        // Lógica de autenticación
+        Fortify::authenticateUsing(function (Request $request) {
+            $user = User::where('registroUniversitario', $request->registroUniversitario)->first();
+
+            if ($user && Hash::check($request->password, $user->password)) {
+                return $user;
+            }
+
+            return null;
+        });
+
+
+        // Limitar intentos de login
+        RateLimiter::for('login', function (Request $request) {
+            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())) . '|' . $request->ip());
             return Limit::perMinute(5)->by($throttleKey);
         });
 
@@ -46,28 +60,8 @@ class FortifyServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });
 
-        // Configurar redirección después del login basada en roles
-        Fortify::redirects('login', function (Request $request) {
-            $user = Auth::user();
-            
-            // Priorizar rol de administrador
-            if ($user && $user->hasRole('administrador')) {
-                return '/admin';
-            } 
-            
-            // Si no es administrador, verificar si es estudiante
-            if ($user && $user->hasRole('estudiante')) {
-                return '/feed';
-            }
-            
-            // Fallback al dashboard por defecto
-            return '/dashboard';
-        });
-
-        // Configurar redirección después del registro
-        Fortify::redirects('register', function (Request $request) {
-            // Los nuevos usuarios son estudiantes por defecto
-            return '/feed';
-        });
+        // Vistas personalizadas
+        Fortify::loginView(fn() => view('auth.login'));
+        Fortify::registerView(fn() => view('auth.register'));
     }
 }

@@ -7,7 +7,7 @@ use Livewire\Component;
 
 class SidebarLayout extends Component
 {
-    public $modulo = 'dashboard'; // módulo inicial
+    public $modulo = 'feedComponent'; // módulo inicial
 
     public function seleccionarModulo($modulo)
     {
