@@ -21,7 +21,9 @@ class RolesAndPermissionsSeeder extends Seeder
 
         // Crear usuario administrador por defecto
         $admin = User::create([
-            'name' => 'Administrador',
+            'name' => 'Admin',
+            'apellido' => 'Wild',
+            'numWhatsapp' => '77074713',
             'email' => 'adm@psiconet.com',
             'registroUniversitario' => '9795157',
             'password' => Hash::make('12345678'),
@@ -33,7 +35,9 @@ class RolesAndPermissionsSeeder extends Seeder
 
         // Crear un usuario estudiante de ejemplo
         $estudiante = User::create([
-            'name' => 'Estudiante Demo',
+            'name' => 'Estudiante',
+            'apellido' => 'Demo',
+            'numWhatsapp' => '77074713',
             'registroUniversitario' => '20252025',
             'email' => 'est@psiconet.com',
             'password' => Hash::make('12345678'),
