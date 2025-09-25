@@ -28,11 +28,10 @@
                 @if ($selectedConsulta->estadoConsulta === 'atendida')
                     <hr>
                     <p><b>POR:</b> {{ $selectedConsulta->adminResponder }}</p>
-
                     <div class="flex flex-col mt-2">
                         <label class="text-blue-600 font-semibold mb-1">RESPUESTA:</label>
-                        <textarea readonly id="respuestaTextarea"
-                            class="w-full rounded-lg border-gray-300 shadow-sm p-4 overflow-hidden resize-none" style="height:auto">{{ $selectedConsulta->respuestaConsulta }}</textarea>
+                        <textarea readonly
+                            class="rounded-lg border-gray-300 shadow-sm p-4 overflow-hidden resize-none" >{{ $selectedConsulta->respuestaConsulta }}</textarea>
                     </div>
                 @else
                     <span class="text-gray-600">No hay respuesta aún</span>
