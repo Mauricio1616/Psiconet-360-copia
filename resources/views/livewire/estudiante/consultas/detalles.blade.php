@@ -8,22 +8,35 @@
             <h2 class="text-lg font-bold text-indigo-800">Detalle de la Consulta</h2>
 
             <div class="space-y-2 text-sm text-gray-700">
-                <p><span class="font-semibold"><b>Código:</b></span> 00{{ $selectedConsulta->id }}</p>
-                <p><span class="font-semibold"><b>Semestre:</b></span> {{ $selectedConsulta->semestreActual }}</p>
-                <p><span class="font-semibold"><b>Motivo:</b></span> {{ $selectedConsulta->categoriaConsulta }} /
-                    {{ $selectedConsulta->detalleMotivo }}</p>
+                <p><b>Código:</b> 00{{ $selectedConsulta->id }}</p>
+                <p><b>Semestre:</b> {{ $selectedConsulta->semestreActual }}</p>
+                <p><b>Motivo:</b> {{ $selectedConsulta->categoriaConsulta }} / {{ $selectedConsulta->detalleMotivo }}
+                </p>
+
                 <p>
-                    <span class="font-semibold"><b>Estado:</b></span>
+                    <b>Estado:</b>
                     <span
                         class="px-3 py-1 rounded-full text-white text-sm
-        @if (strtolower($selectedConsulta->estadoConsulta) === 'atendida') bg-green-600
-        @elseif(strtolower($selectedConsulta->estadoConsulta) === 'pendiente') bg-yellow-500
-        @elseif(strtolower($selectedConsulta->estadoConsulta) === 'rechazada') bg-red-500
-        @else bg-gray-400 @endif
-    ">
+                            @if (strtolower($selectedConsulta->estadoConsulta) === 'atendida') bg-green-600
+                            @elseif(strtolower($selectedConsulta->estadoConsulta) === 'pendiente') bg-yellow-500
+                            @elseif(strtolower($selectedConsulta->estadoConsulta) === 'rechazada') bg-red-500
+                            @else bg-gray-400 @endif">
                         {{ $selectedConsulta->estadoConsulta }}
                     </span>
                 </p>
+
+                @if ($selectedConsulta->estadoConsulta === 'atendida')
+                    <hr>
+                    <p><b>POR:</b> {{ $selectedConsulta->adminResponder }}</p>
+
+                    <div class="flex flex-col mt-2">
+                        <label class="text-blue-600 font-semibold mb-1">RESPUESTA:</label>
+                        <textarea readonly id="respuestaTextarea"
+                            class="w-full rounded-lg border-gray-300 shadow-sm p-4 overflow-hidden resize-none" style="height:auto">{{ $selectedConsulta->respuestaConsulta }}</textarea>
+                    </div>
+                @else
+                    <span class="text-gray-600">No hay respuesta aún</span>
+                @endif
             </div>
 
             <button wire:click="cerrarModal"
@@ -32,4 +45,20 @@
             </button>
         </div>
     </div>
+
 @endif
+@push('scripts')
+<script>
+    document.addEventListener("livewire:navigated", ajustarTextarea);
+    document.addEventListener("livewire:update", ajustarTextarea);
+    document.addEventListener("DOMContentLoaded", ajustarTextarea);
+
+    function ajustarTextarea() {
+        const textarea = document.getElementById("respuestaTextarea");
+        if (textarea) {
+            textarea.style.height = "auto"; // reset
+            textarea.style.height = textarea.scrollHeight + "px"; // ajusta al contenido
+        }
+    }
+</script>
+@endpush

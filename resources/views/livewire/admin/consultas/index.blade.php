@@ -14,6 +14,8 @@
                         <th class="px-6 py-3 text-left text-sm font-medium text-indigo-700 uppercase tracking-wider">
                             Cod.</th>
                         <th class="px-6 py-3 text-left text-sm font-medium text-indigo-700 uppercase tracking-wider">
+                           Fecha</th>
+                        <th class="px-6 py-3 text-left text-sm font-medium text-indigo-700 uppercase tracking-wider">
                             Nombre Completo</th>
                         <th class="px-6 py-3 text-left text-sm font-medium text-indigo-700 uppercase tracking-wider">
                             Semestre</th>
@@ -33,6 +35,10 @@
 
                             <!-- ID o código de consulta -->
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">00{{ $row->id }}</td>
+                            {{-- fecha --}}
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">
+                                {{ \Carbon\Carbon::parse($row->created_at)->translatedFormat('d \d\e F \d\e Y') }}
+
                             {{-- nombre del estudiante --}}
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">
                                 {{ $row->user->name }} {{ $row->user->apellido }}
