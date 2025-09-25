@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('numWhatsapp')->nullable();
             $table->string('email')->unique();
             $table->string('registroUniversitario')->unique();
+            $table->string('numeroCi')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();

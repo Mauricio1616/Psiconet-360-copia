@@ -28,6 +28,7 @@ class User extends Authenticatable
         'email',
         'password',
         'registroUniversitario',
+        'numeroCi',
     ];
 
     public function consultas()

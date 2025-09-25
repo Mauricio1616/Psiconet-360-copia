@@ -8,7 +8,7 @@ class DashboardComponent extends Component
 {
     public function render()
     {
-        return view('livewire.estudiante.feed.index');
+        // return view('livewire.estudiante.feed.index');
 
     }
 }

@@ -1,4 +1,5 @@
 <div>
+     @include('components.alert')
     @include('livewire.admin.consultas.detalles')
     <div class="max-w-12xl mx-auto bg-white rounded-3xl shadow-2xl p-6 sm:p-8 lg:p-10">
 
@@ -25,48 +26,49 @@
                     </tr>
                 </thead>
                 <tbody class="bg-white divide-y divide-indigo-100">
-                    <tr class="hover:bg-indigo-50 transition-colors duration-200">
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">1</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">20200745</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">Maria Angela</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">1er semestre</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">Beca</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-green-600">Atendida</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">
-                            <!-- Botones -->
-                            <button
-                                class="btnDetalle bg-indigo-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-indigo-700 transition">
-                                Ver detalle
-                            </button>
-                        </td>
-                    </tr>
-                    <tr class="hover:bg-indigo-50 transition-colors duration-200">
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">2</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">20200812</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">Maria Angela</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">2do semestre</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">Certificados</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-yellow-500">Pendiente</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">
-                           <!-- Botones -->
-<button class="btnDetalle bg-indigo-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-indigo-700 transition">
-  Ver detalle
-</button>
-                        </td>
-                    </tr>
-                    <tr class="hover:bg-indigo-50 transition-colors duration-200">
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">3</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">20200933</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">Maria Angela</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">3er semestre</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">Materias / Horarios</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-red-500">Rechazada</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">
-                            <button
-                                class="bg-indigo-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-indigo-700 transition">Ver
-                                detalle</button>
-                        </td>
-                    </tr>
+                    @forelse ($consultas as $index => $row)
+                        <tr class="hover:bg-indigo-50 transition-colors duration-200">
+                            <!-- Número de fila -->
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">{{ $index + 1 }}</td>
+
+                            <!-- ID o código de consulta -->
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">00{{ $row->id }}</td>
+                            {{-- nombre del estudiante --}}
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">
+                                {{ $row->user->name }} {{ $row->user->apellido }}
+                            <!-- Semestre -->
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">{{ $row->semestreActual }}
+                            </td>
+
+                            <!-- Motivo -->
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">
+                                {{ $row->categoriaConsulta }}
+                            </td>
+
+                            <!-- Estado -->
+                            <td
+                                class="px-6 py-4 whitespace-nowrap text-sm font-semibold
+            @if ($row->estadoConsulta === 'atendida') text-green-600
+            @elseif($row->estadoConsulta === 'pendiente') text-yellow-500
+            @elseif($row->estadoConsulta === 'rechazada') text-red-500 @endif
+        ">
+                                {{ $row->estadoConsulta }}
+                            </td>
+
+                            <!-- Botón detalle -->
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">
+                                <button wire:click="verDetalle({{ $row->id }})"
+                                    class="bg-indigo-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                    Ver detalle
+                                </button>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800 text-center">
+                                No hay consultas registradas.
+                            </td>
+                    @endforelse
                 </tbody>
             </table>
         </div>

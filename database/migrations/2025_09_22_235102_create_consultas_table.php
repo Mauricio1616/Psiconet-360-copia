@@ -20,12 +20,14 @@ return new class extends Migration
             $table->string('semestreActual')->nullable();
             $table->string('categoriaConsulta');
             $table->text('detalleMotivo')->nullable();
-            $table->boolean('confirmarConsulta')->default(false);
+            $table->string('confirmarConsulta');
 
             // Seguimiento con estados corregidos
             $table->enum('estadoConsulta', ['pendiente', 'atendida', 'rechazado'])
                   ->default('pendiente');
             $table->text('respuestaConsulta')->nullable();
+            // usuario que responde
+            $table->text('adminResponder')->nullable();
             $table->timestamps();
         });
     }
