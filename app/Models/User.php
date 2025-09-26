@@ -36,9 +36,13 @@ class User extends Authenticatable
         return $this->hasMany(Consulta::class, 'userId');
     }
     public function documentoFormals()
-{
-    return $this->hasMany(DocumentoFormal::class);
-}
+    {
+        return $this->hasMany(DocumentoFormal::class);
+    }
+    public function publicaciones()
+    {
+        return $this->hasMany(Publicacion::class);
+    }
 
 
 

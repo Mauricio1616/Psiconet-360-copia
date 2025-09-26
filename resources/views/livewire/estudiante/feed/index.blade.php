@@ -1,4 +1,7 @@
 <div x-data="{ open: false }">
+    {{-- alerta --}}
+    @include('components.alert')
+    @include('livewire.estudiante.feed.create')
     <!-- Header del Feed -->
     <div class="bg-white shadow">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -88,109 +91,49 @@
             </button>
         </div>
 
-        <!-- Modal -->
-  <div x-show="open" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
-    <div class="bg-white rounded-2xl shadow-lg w-full max-w-lg p-6 relative">
-        <!-- Botón cerrar -->
-        <button @click="open = false" class="absolute top-3 right-3 text-gray-400 hover:text-gray-600">
-            ✕
-        </button>
 
-        <h2 class="text-xl font-bold text-gray-800 mb-4">Crear publicación</h2>
 
-        <form wire:submit.prevent="crearPublicacion" class="space-y-4" x-data="{ vistaPrevia: null }">
-            <!-- Campo de texto -->
-            <textarea wire:model="contenido" rows="4"
-                class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-c-pri focus:outline-none"
-                placeholder="¿Qué estás pensando, Wilder?"></textarea>
-
-            <!-- Subir imagen -->
-            <div>
-                <label class="block text-gray-600 mb-2">Imagen (opcional)</label>
-
-                <!-- Botón custom para subir -->
-                <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:bg-gray-50 transition relative"
-                     @click="$refs.imagenInput.click()">
-                    <i class="fa-solid fa-image text-4xl text-c-pri mb-2"></i>
-                    <p class="text-gray-500">Haz clic para subir una imagen</p>
-                    <input type="file" wire:model="imagen" accept="image/*" x-ref="imagenInput" class="hidden"
-                           @change="vistaPrevia = URL.createObjectURL($refs.imagenInput.files[0])">
-                </div>
-
-                <!-- Vista previa -->
-                <template x-if="vistaPrevia">
-                    <div class="mt-4 relative">
-                        <img :src="vistaPrevia" alt="Vista previa"
-                             class="w-full aspect-square object-cover rounded-lg shadow">
-                        <!-- Botón para quitar imagen -->
-                        <button type="button" @click="vistaPrevia = null; $refs.imagenInput.value = ''"
-                                class="absolute top-2 right-2 bg-black bg-opacity-60 text-white rounded-full px-2 py-1 text-xs">
-                            ✕
-                        </button>
-                    </div>
-                </template>
-            </div>
-
-            <!-- Botón publicar -->
-            <button type="submit"
-                class="w-full bg-c-pri text-white font-semibold py-2 rounded-lg hover:bg-opacity-90 transition">
-                Publicar
-            </button>
-        </form>
-    </div>
-</div>
 
 
         <!-- Feed de publicaciones -->
         <div class="mt-8 space-y-6">
-            <!-- Post de texto -->
-            <div class="bg-white shadow rounded-lg p-6">
-                <div class="flex items-start space-x-3">
-                    <div class="h-10 w-10 rounded-full bg-c-pri flex items-center justify-center text-white font-bold">
-                        WP
-                    </div>
-                    <div class="flex-1">
-                        <p class="text-sm font-medium text-gray-900">Wilder Poma</p>
-                        <p class="text-xs text-gray-500">Hace 10 min</p>
-                        <div class="mt-2 text-gray-700">
-                            <p>Este es un ejemplo de publicación en Psiconet-360 🚀</p>
+            @foreach ($posts as $post)
+                <div class="bg-white shadow rounded-lg p-6">
+                    <div class="flex items-start space-x-3">
+                        {{-- Avatar: primeras 2 letras del nombre --}}
+                        <div
+                            class="h-10 w-10 rounded-full bg-c-pri flex items-center justify-center text-white font-bold">
+                            {{ Str::upper(Str::substr($post->user->name ?? 'AN', 0, 2)) }}
                         </div>
-                        <!-- Reacciones -->
-                        <div class="flex items-center space-x-4 mt-4 text-sm text-gray-600">
-                            <button class="hover:text-c-pri">👍 Me gusta</button>
-                            <button class="hover:text-c-pri">💬 Comentar</button>
-                            <button class="hover:text-red-500">🚩 Reportar</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Post con imagen 1:1 -->
-            <div class="bg-white shadow rounded-lg p-6">
-                <div class="flex items-start space-x-3">
-                    <div class="h-10 w-10 rounded-full bg-c-pri flex items-center justify-center text-white font-bold">
-                        PS
-                    </div>
-                    <div class="flex-1">
-                        <p class="text-sm font-medium text-gray-900">Psiconet 360</p>
-                        <p class="text-xs text-gray-500">Hace 1 hora</p>
-                        <div class="mt-2 text-gray-700">
-                            <p>¡Nuevo material de estudio disponible sobre Psicología Cognitiva! 📚</p>
-                        </div>
-                        <!-- Imagen cuadrada -->
-                        <div class="mt-3 relative w-full aspect-square overflow-hidden rounded-lg shadow">
-                            <img src="https://pymstatic.com/2086/conversions/eros-y-psique-wide_webp.webp"
-                                alt="Post" class="w-full h-full object-cover">
-                        </div>
-                        <!-- Reacciones -->
-                        <div class="flex items-center space-x-4 mt-4 text-sm text-gray-600">
-                            <button class="hover:text-c-pri">👍 Me gusta</button>
-                            <button class="hover:text-c-pri">💬 Comentar</button>
-                            <button class="hover:text-red-500">🚩 Reportar</button>
+                        <div class="flex-1">
+                            {{-- Nombre y fecha --}}
+                            <p class="text-sm font-medium text-gray-900">{{ $post->user->name ?? 'Anónimo' }}</p>
+                            <p class="text-xs text-gray-500">{{ $post->created_at->diffForHumans() }}</p>
+
+                            {{-- Texto del post --}}
+                            <div class="mt-2 text-gray-700">
+                                <p>{{ $post->contenidoPost }}</p>
+                            </div>
+
+                            {{-- Imagen 1:1 solo si existe --}}
+                            @if ($post->imagenPost)
+                                <div class="mt-3 relative w-full aspect-square overflow-hidden rounded-lg shadow">
+                                    <img src="{{ Storage::url($post->imagenPost) }}" alt="Post"
+                                        class="w-full h-full object-cover">
+                                </div>
+                            @endif
+
+                            {{-- Reacciones --}}
+                            <div class="flex items-center space-x-4 mt-4 text-sm text-gray-600">
+                                <button class="hover:text-c-pri">👍 Me gusta</button>
+                                <button class="hover:text-c-pri">💬 Comentar</button>
+                                <button class="hover:text-red-500">🚩 Reportar</button>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            @endforeach
         </div>
 
     </div>
