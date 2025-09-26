@@ -26,6 +26,10 @@
                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-file-alt w-5"></i> Consultas
             </a>
+            <a href="{{ route('admin.documentos.formales') }}"
+               class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                <i class="fas fa-file-alt w-5"></i> Documentos Formales
+            </a>
         </nav>
         <form method="POST" action="{{ route('logout') }}" x-data class="p-4">
             @csrf

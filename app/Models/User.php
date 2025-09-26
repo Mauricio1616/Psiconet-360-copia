@@ -35,6 +35,15 @@ class User extends Authenticatable
     {
         return $this->hasMany(Consulta::class, 'userId');
     }
+    public function documentoFormals()
+{
+    return $this->hasMany(DocumentoFormal::class);
+}
+
+
+
+
+
 
     protected $hidden = [
         'password',

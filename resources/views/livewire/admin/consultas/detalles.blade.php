@@ -37,7 +37,7 @@
                 class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 <option value="">Selecciona un estado</option>
                 <option value="atendida">Atendida</option>
-                <option value="pendiente">Pendiente</option>
+                {{-- <option value="pendiente">Pendiente</option> --}}
                 <option value="rechazada">Rechazada</option>
             </select>
             @error('estadoRespuesta') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror

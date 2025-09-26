@@ -5,6 +5,7 @@ namespace App\Livewire\Adm;
 use Livewire\Component;
 use App\Models\Consulta;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class ConsultasComponent extends Component
 {
@@ -25,6 +26,8 @@ class ConsultasComponent extends Component
 
     public function verDetalle($id)
     {
+
+
         $this->selectedConsulta = Consulta::find($id);
         $this->openModal = true;
 
@@ -38,10 +41,17 @@ class ConsultasComponent extends Component
         $this->selectedConsulta = null;
     }
      public function responderConsulta()
-    {
+     {
+        // usuario logueado
+        $user = Auth::user();
+        $name = $user->name;
+        $apellido = $user->apellido;
+        $apellido = $user->apellido;
+        $nombreCompleto = $name . ' ' . $apellido;
+
         $this->validate([
             'respuesta' => 'required|string|max:1000',
-            'estadoRespuesta' => 'required|in:atendida,pendiente,rechazada',
+            'estadoRespuesta' => 'required|in:atendida,rechazada',
         ], [
             'respuesta.required' => 'Debe escribir una respuesta.',
             'estadoRespuesta.required' => 'Debe seleccionar un estado.',
@@ -52,6 +62,7 @@ class ConsultasComponent extends Component
             $this->selectedConsulta->update([
                 'respuestaConsulta' => $this->respuesta,
                 'estadoConsulta' => $this->estadoRespuesta,
+                'adminResponder' => $nombreCompleto,
             ]);
 
             session()->flash('success', 'Respuesta enviada correctamente ✅');

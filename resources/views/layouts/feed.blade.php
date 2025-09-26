@@ -14,7 +14,6 @@
 </head>
 
 <body class="bg-gray-100">
-    @include('components.alert')
     <!-- Navbar -->
     <nav class="bg-c-pri shadow-md sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -88,9 +87,10 @@
             <ul class="space-y-2 flex-1">
                 @foreach ([
         'estudiante.feed' => ['icon' => 'fa-house', 'label' => 'Muro'],
-        'estudiante.consultas' => ['icon' => 'fa-comment-dots', 'label' => 'Consultas'],
         'estudiante.amigos' => ['icon' => 'fa-user-friends', 'label' => 'Amigos'],
         'estudiante.buscar' => ['icon' => 'fa-magnifying-glass', 'label' => 'Buscar Amigos'],
+        'estudiante.consultas' => ['icon' => 'fa-comment-dots', 'label' => 'Consultas'],
+        'estudiante.documentos.formales' => ['icon' => 'fa-file-alt', 'label' => 'Documentos Formales'],
     ] as $ruta => $info)
                     <li>
                         <a href="{{ route($ruta) }}" wire:navigate
@@ -112,7 +112,7 @@
             {{ $slot }}
         </main>
     </div>
-  @stack('scripts')
+    @stack('scripts')
     @livewireScripts
 </body>
 

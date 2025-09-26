@@ -37,7 +37,7 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">00{{ $row->id }}</td>
                             {{-- fecha --}}
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">
-                                {{ \Carbon\Carbon::parse($row->created_at)->translatedFormat('d \d\e F \d\e Y') }}
+                                {{ \Carbon\Carbon::parse($row->created_at)->translatedFormat('d \d\e F \d\e Y \a \l\a\s h:i A') }}
 
                             {{-- nombre del estudiante --}}
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">
