@@ -13,6 +13,22 @@ class FeedComponent extends Component
     use WithFileUploads;
     public $contenidoPost;
     public $imagenPost;
+    public $post;
+    
+
+
+     public $openModal = false; // controla el modal
+
+      public function abrirModal()
+    {
+        $this->openModal = true;
+    }
+     public function cerrarModal()
+    {
+        $this->openModal = false;
+        $this->contenidoPost = '';
+        $this->imagenPost = null;
+    }
     public function mount()
     {
 
@@ -46,6 +62,11 @@ class FeedComponent extends Component
 
         $this->contenidoPost = '';
         $this->imagenPost = null;
-        session()->flash('message', 'Publicación creada exitosamente.');
+            // cerrar modal
+         $this->cerrarModal();
+         sleep(1);
+
+        session()->flash('success', 'Publicación creada exitosamente.');
     }
+
 }

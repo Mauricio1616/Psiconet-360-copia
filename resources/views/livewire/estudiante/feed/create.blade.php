@@ -1,8 +1,9 @@
-        <!-- Modal -->
-  <div x-show="open" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+@if ($openModal)
+  <div class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
     <div class="bg-white rounded-2xl shadow-lg w-full max-w-lg p-6 relative">
         <!-- Botón cerrar -->
-        <button @click="open = false" class="absolute top-3 right-3 text-gray-400 hover:text-gray-600">
+       <button wire:click="cerrarModal"
+                class="absolute top-3 right-3 text-gray-400 hover:text-gray-600 text-2xl font-bold">
             ✕
         </button>
 
@@ -49,3 +50,4 @@
         </form>
     </div>
 </div>
+@endif

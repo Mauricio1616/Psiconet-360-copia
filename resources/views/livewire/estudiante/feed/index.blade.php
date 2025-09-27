@@ -16,10 +16,9 @@
         </div>
     </div>
 
-    <!-- Contenido del Feed -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    {{-- 3 cards --}}
+    <div class="max-w-8xl mx-auto px-2 sm:px-2 lg:px-2 py-4">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
             <!-- Tarjeta de ejemplo 1 -->
             <div class="bg-white overflow-hidden shadow rounded-lg">
                 <div class="p-6">
@@ -79,10 +78,13 @@
                 </div>
             </div>
         </div>
+    </div>
 
+    <!-- Contenido del Feed -->
+    <div class="max-w-3xl mx-auto px-2 sm:px-2 lg:px-2 py-0">
         <!-- Botón para abrir modal -->
-        <div class="mt-8">
-            <button @click="open = true"
+        <div class="mt-4">
+            <button wire:click="abrirModal"
                 class="w-full bg-white shadow rounded-lg p-4 flex items-center space-x-3 hover:shadow-md transition">
                 <div class="h-10 w-10 rounded-full bg-c-pri flex items-center justify-center text-white font-bold">
                     {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
@@ -96,10 +98,10 @@
 
 
         <!-- Feed de publicaciones -->
-        <div class="mt-8 space-y-6">
+        <div class="mt-4 space-y-6 ">
             @foreach ($posts as $post)
-                <div class="bg-white shadow rounded-lg p-6">
-                    <div class="flex items-start space-x-3">
+                <div class="bg-white shadow rounded-lg p-6 ">
+                    <div class="flex items-start space-x-3 ">
                         {{-- Avatar: primeras 2 letras del nombre --}}
                         <div
                             class="h-10 w-10 rounded-full bg-c-pri flex items-center justify-center text-white font-bold">
@@ -108,19 +110,22 @@
 
                         <div class="flex-1">
                             {{-- Nombre y fecha --}}
-                            <p class="text-sm font-medium text-gray-900">{{ $post->user->name ?? 'Anónimo' }}</p>
+                            <p class="text-sm font-medium text-gray-900">{{ $post->user->name ?? 'Anónimo' }}
+                                {{ $post->user->apellido ?? 'Anónimo' }}</p>
                             <p class="text-xs text-gray-500">{{ $post->created_at->diffForHumans() }}</p>
 
                             {{-- Texto del post --}}
-                            <div class="mt-2 text-gray-700">
-                                <p>{{ $post->contenidoPost }}</p>
+                            <div class="mt-0 text-gray-700 whitespace-pre-line">
+                                {{ $post->contenidoPost }}
                             </div>
+
 
                             {{-- Imagen 1:1 solo si existe --}}
                             @if ($post->imagenPost)
-                                <div class="mt-3 relative w-full aspect-square overflow-hidden rounded-lg shadow">
+                                <div class="w-full aspect-square overflow-hidden rounded-lg shadow bg-black relative">
                                     <img src="{{ Storage::url($post->imagenPost) }}" alt="Post"
-                                        class="w-full h-full object-cover">
+                                        class="w-full h-full object-contain"
+                                        style="max-height: 100%; max-width: 100%; margin: auto;">
                                 </div>
                             @endif
 

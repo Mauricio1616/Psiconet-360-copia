@@ -29,18 +29,17 @@
                 {{-- Info básica --}}
                 <div class="p-3 flex-1">
                     {{-- <h3 class="text-sm font-bold text-gray-800 truncate">{{ $doc->tituloDF }}</h3> --}}
-                      <h3 class="text-sm font-bold text-gray-800">
-            @if (strlen($doc->tituloDF) > 40)
-                {{ substr($doc->tituloDF, 0, 40) }}…
-                <button
-                    wire:click="$set('verDetalleId', {{ $doc->id }})"
-                    class="text-indigo-600 hover:underline ml-1">
-                    Ver más
-                </button>
-            @else
-                {{ $doc->tituloDF }}
-            @endif
-        </h3>
+                    <h3 class="text-sm font-bold text-gray-800">
+                        @if (strlen($doc->tituloDF) > 40)
+                            {{ substr($doc->tituloDF, 0, 40) }}…
+                            <button wire:click="$set('verDetalleId', {{ $doc->id }})"
+                                class="text-indigo-600 hover:underline ml-1">
+                                Ver más
+                            </button>
+                        @else
+                            {{ $doc->tituloDF }}
+                        @endif
+                    </h3>
                     <p class="text-xs text-gray-600 mt-1">{{ $doc->user->name }} {{ $doc->user->apellido }}</p>
                     <p class="text-xs text-gray-500">
                         <span

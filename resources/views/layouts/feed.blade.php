@@ -8,7 +8,11 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     {{-- <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> --}}
     <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>
+    {{-- CSS principal --}}
+    <link rel="stylesheet" href="{{ asset('build/assets/app-rZrIxLzV.css') }}">
 
+    {{-- JS principal --}}
+    <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
 
     @livewireStyles
 </head>
@@ -70,42 +74,11 @@
             </div>
         </div>
     </nav>
-
     <!-- Layout fijo -->
     <div class="flex h-screen overflow-hidden">
 
         <!-- Sidebar -->
-        <aside class="w-88 bg-white text-c-pri p-6 flex flex-col overflow-auto">
-            <!-- Perfil -->
-            <div class="flex items-center space-x-4 mb-8">
-                <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-c-pri">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tio_Douglas_Perfil.png" alt="Perfil"
-                        class="w-full h-full object-cover">
-                </div>
-                <h2 class="text-xl font-bold truncate">{{ Auth::user()->name }}</h2>
-            </div>
-            <ul class="space-y-2 flex-1">
-                @foreach ([
-        'estudiante.feed' => ['icon' => 'fa-house', 'label' => 'Muro'],
-        'estudiante.amigos' => ['icon' => 'fa-user-friends', 'label' => 'Amigos'],
-        'estudiante.buscar' => ['icon' => 'fa-magnifying-glass', 'label' => 'Buscar Amigos'],
-        'estudiante.consultas' => ['icon' => 'fa-comment-dots', 'label' => 'Consultas'],
-        'estudiante.documentos.formales' => ['icon' => 'fa-file-alt', 'label' => 'Documentos Formales'],
-    ] as $ruta => $info)
-                    <li>
-                        <a href="{{ route($ruta) }}" wire:navigate
-                            class="w-full flex items-center px-4 py-2 rounded-lg transition
-                           {{ request()->routeIs($ruta) ? 'bg-c-pri text-white font-semibold' : 'hover:bg-gray-100' }}">
-                            <i class="fa-solid {{ $info['icon'] }} mr-3"></i> {{ $info['label'] }}
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-            <!-- Pie de Sidebar -->
-            <div class="mt-auto text-sm text-gray-400">
-                © 2025 Psiconet-360
-            </div>
-        </aside>
+    @livewire('sidebar-layout')
 
         <!-- Contenido dinámico -->
         <main class="flex-1 bg-gray-100 p-6 overflow-auto">
@@ -113,6 +86,8 @@
         </main>
     </div>
     @stack('scripts')
+
+
     @livewireScripts
 </body>
 

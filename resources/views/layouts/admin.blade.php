@@ -1,13 +1,25 @@
 <!DOCTYPE html>
 <html lang="es" class="h-full">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? config('app.name') }}</title>
+        {{-- CSS principal --}}
+<link rel="stylesheet" href="{{ asset('build/assets/app-rZrIxLzV.css') }}">
+
+{{-- JS principal --}}
+<script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>
+
+
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
     @livewireStyles
 </head>
+
 <body class="bg-gray-100 flex h-full">
 
     <!-- Sidebar (escritorio) -->
@@ -15,26 +27,26 @@
         <div class="p-6 text-2xl font-bold">AdminPanel</div>
         <nav class="flex-1 space-y-2 px-4">
             <a href="{{ route('admin.panel') }}"
-               class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-tachometer-alt w-5"></i> Dashboard
             </a>
             <a href="{{ route('admin.estudiantes') }}"
-               class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-user-graduate w-5"></i> Estudiantes
             </a>
             <a href="{{ route('admin.consultas') }}"
-               class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-file-alt w-5"></i> Consultas
             </a>
             <a href="{{ route('admin.documentos.formales') }}"
-               class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-file-alt w-5"></i> Documentos Formales
             </a>
         </nav>
         <form method="POST" action="{{ route('logout') }}" x-data class="p-4">
             @csrf
             <button type="submit"
-                    class="w-full flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                class="w-full flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-sign-out-alt w-5"></i> Cerrar sesión
             </button>
         </form>
@@ -57,8 +69,7 @@
             <div class="flex items-center gap-3">
                 <span class="hidden sm:block text-sm text-gray-600">{{ Auth::user()->name }}</span>
                 <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=6366f1&color=fff"
-                     alt="Avatar"
-                     class="w-9 h-9 rounded-full object-cover">
+                    alt="Avatar" class="w-9 h-9 rounded-full object-cover">
             </div>
         </header>
 
@@ -80,22 +91,22 @@
             </div>
             <nav class="flex-1 space-y-2 px-4">
                 <a href="{{ route('admin.panel') }}"
-                   class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                    class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                     <i class="fas fa-tachometer-alt w-5"></i> Dashboardb
                 </a>
                 <a href="{{ route('admin.estudiantes') }}"
-                   class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                   <i class="fa-regular fa-graduation-cap"></i> Estudiantes
+                    class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                    <i class="fa-regular fa-graduation-cap"></i> Estudiantes
                 </a>
                 <a href="{{ route('admin.consultas') }}"
-                   class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                   <i class="fa-regular fa-file-lines"></i> Consultas
+                    class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                    <i class="fa-regular fa-file-lines"></i> Consultas
                 </a>
             </nav>
             <form method="POST" action="{{ route('logout') }}" x-data class="p-4">
                 @csrf
                 <button type="submit"
-                        class="w-full flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                    class="w-full flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                     <i class="fas fa-sign-out-alt w-5"></i> Cerrar sesión
                 </button>
             </form>
@@ -105,13 +116,14 @@
     @livewireScripts
     <script>
         const menuToggle = document.getElementById('menu-toggle');
-        const closeMenu  = document.getElementById('close-menu');
-        const sidebar    = document.getElementById('mobile-sidebar');
-        const overlay    = document.getElementById('sidebar-overlay');
+        const closeMenu = document.getElementById('close-menu');
+        const sidebar = document.getElementById('mobile-sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
 
         [menuToggle, closeMenu, overlay].forEach(el =>
             el.addEventListener('click', () => sidebar.classList.toggle('hidden'))
         );
     </script>
 </body>
+
 </html>
