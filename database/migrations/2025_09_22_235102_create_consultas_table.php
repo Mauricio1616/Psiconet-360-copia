@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('confirmarConsulta');
 
             // Seguimiento con estados corregidos
-            $table->enum('estadoConsulta', ['pendiente', 'atendida', 'rechazado'])
+            $table->enum('estadoConsulta', ['pendiente', 'atendido', 'rechazado'])
                   ->default('pendiente');
             $table->text('respuestaConsulta')->nullable();
             // usuario que responde

@@ -2,7 +2,7 @@
     <header class="bg-white shadow px-4 md:px-6 py-3 flex items-center justify-between">
         <h1 class="text-gray-700 font-semibold text-lg">{{ $title ?? 'Panel de Administrador' }}</h1>
 
-        <div class="relative" wire:poll.visible.1m="cargarNotificaciones">
+        <div class="relative" wire:poll.visible.30s="cargarNotificaciones">
             <!-- Botón campanita -->
             <button id="notiDropdown" class="relative text-gray-700 hover:text-indigo-600 transition">
                 <i class="fas fa-bell text-xl " style="width: 30px"></i>

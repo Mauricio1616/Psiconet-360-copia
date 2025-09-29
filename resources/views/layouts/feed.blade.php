@@ -13,6 +13,8 @@
 
     {{-- JS principal --}}
     <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
+    {{-- text necrita --}}
+    <link rel="stylesheet" href="//unpkg.com/jodit@4.1.16/es2021/jodit.min.css">
 
     @livewireStyles
 </head>
@@ -55,10 +57,9 @@
                     <div class="relative" x-data="{ open: false }">
                         <button @click="open = !open" class="flex items-center cursor-pointer rounded-full">
                             <img src="{{ Auth::user()->profile_photo_path
-            ? asset('storage/' . Auth::user()->profile_photo_path)
-            : 'https://www.pngkey.com/png/detail/114-1149878_setting-user-avatar-in-specific-size-without-breaking.png'
-        }}" alt="Perfil"
-                                class="w-12 h-12 object-cover rounded-full border-2 border-white shadow">
+                                ? asset('storage/' . Auth::user()->profile_photo_path)
+                                : 'https://www.pngkey.com/png/detail/114-1149878_setting-user-avatar-in-specific-size-without-breaking.png' }}"
+                                alt="Perfil" class="w-12 h-12 object-cover rounded-full border-2 border-white shadow">
                             <i class="fas fa-caret-down text-gray-500 ml-2"></i>
                         </button>
 
@@ -83,7 +84,7 @@
     <div class="flex h-screen overflow-hidden">
 
         <!-- Sidebar -->
-    @livewire('sidebar-layout')
+        @livewire('sidebar-layout')
 
         <!-- Contenido dinámico -->
         <main class="flex-1 bg-gray-100 p-6 overflow-auto">
@@ -93,6 +94,8 @@
 
     @livewireScripts
     @stack('scripts')
+    <!-- Include the Jodit JS Library -->
+    <script src="//unpkg.com/jodit@4.1.16/es2021/jodit.min.js"></script>
 </body>
 
 </html>

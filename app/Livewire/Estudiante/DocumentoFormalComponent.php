@@ -16,6 +16,10 @@ class DocumentoFormalComponent extends Component
     // COMENTARIOS
     public $nuevoComentario = '';
     public $comentarios = [];
+    // USER
+    public $name = '';
+    public $apellido = '';
+    public $img = '';
 
 //    MODAL PEQUEÑO
 public $verDetalleId = null;
@@ -35,10 +39,15 @@ public $verDetalleId = null;
     public function abrirModal($id)
     {
         $doc = DocumentoFormal::findOrFail($id);
+        $user = $doc->user;
         $this->pdfUrl = \Storage::url($doc->documentoDF);
         // titulo y descripcion
         $this->titulo = $doc->tituloDF;
         $this->descripcion = $doc->descripcionDF;
+        $this->name = $user->name;
+        $this->apellido = $user->apellido;
+        $this->img = $user->profile_photo_path;
+
 
         $this->openModal = true;
     }

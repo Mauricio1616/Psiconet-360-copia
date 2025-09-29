@@ -67,14 +67,41 @@
                     <option value="Otros">Otros</option>
                 </select>
             </div>
+            <div class="mt-4" x-data="editor()">
+                <label class="block text-sm font-medium text-indigo-700 mb-1">
+                    Detalles de la Consulta
+                </label>
 
-            <div class="mt-4">
-                <label class="block text-sm font-medium text-indigo-700 mb-1">Detalles del motivo</label>
-                <textarea wire:model='detalleMotivo' rows="4" placeholder="Describa más detalles…"
-                    class="mt-1 block w-full rounded-xl border border-indigo-300 bg-white px-4 py-2 text-sm text-indigo-800 shadow-sm placeholder-indigo-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all duration-200 @error('detalleMotivo') border-red-500 focus:border-red-500 focus:ring-red-200
+                <!-- Toolbar -->
+                <div class="flex space-x-2 mb-2">
+                    <!-- Negrita -->
+                    <button type="button"
+                        :class="{ 'bg-indigo-700 text-white': isBold, 'bg-indigo-100 text-indigo-700': !isBold }"
+                        @click="exec('bold')" class="px-3 py-1 rounded-lg shadow transition-all duration-200">
+                        <b>B</b>
+                    </button>
 
-                    @enderror"></textarea>
+                    <!-- Cursiva -->
+                    <button type="button"
+                        :class="{ 'bg-indigo-700 text-white': isItalic, 'bg-indigo-100 text-indigo-700': !isItalic }"
+                        @click="exec('italic')" class="px-3 py-1 rounded-lg shadow transition-all duration-200">
+                        <i>I</i>
+                    </button>
+                </div>
+
+                <!-- Editor -->
+                <div wire:ignore contenteditable="true" x-ref="editor" @input="sync()" @keyup="updateState()"
+                    @mouseup="updateState()"
+                    class="mt-1 block w-full min-h-[120px] rounded-xl border border-indigo-300 bg-white px-4 py-3 text-sm text-indigo-800 shadow-inner focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all duration-200 resize-none overflow-auto"
+                    placeholder="Escribe aquí…">
+                </div>
+
+                @error('detalleMotivo')
+                    <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
             </div>
+
+
 
 
             <!-- Aceptación -->
@@ -145,9 +172,9 @@
                             <!-- Estado -->
                             <td
                                 class="px-6 py-4 whitespace-nowrap text-sm font-semibold
-            @if ($row->estadoConsulta === 'atendida') text-green-600
+            @if ($row->estadoConsulta === 'atendido') text-green-600
             @elseif($row->estadoConsulta === 'pendiente') text-yellow-500
-            @elseif($row->estadoConsulta === 'rechazada') text-red-500 @endif
+            @elseif($row->estadoConsulta === 'rechazado') text-red-500 @endif
         ">
                                 {{ $row->estadoConsulta }}
                             </td>
@@ -172,3 +199,25 @@
         </div>
     </div>
 </div>
+@push('scripts')
+    <script>
+        function editor() {
+            return {
+                isBold: false,
+                isItalic: false,
+                exec(command) {
+                    document.execCommand(command, false, null);
+                    this.updateState();
+                    this.sync();
+                },
+                updateState() {
+                    this.isBold = document.queryCommandState('bold');
+                    this.isItalic = document.queryCommandState('italic');
+                },
+                sync() {
+                    @this.set('detalleMotivo', this.$refs.editor.innerHTML);
+                }
+            }
+        }
+    </script>
+@endpush

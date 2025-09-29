@@ -15,6 +15,7 @@ class ConsultasComponent extends Component
     // Formulario de respuesta
     public $respuesta = '';
     public $estadoRespuesta = '';
+    public $adminResponder = '';
     public function render()
 
     {
@@ -39,6 +40,7 @@ class ConsultasComponent extends Component
         // Inicializar campos del formulario con valores actuales
         $this->respuesta = $this->selectedConsulta->respuestaConsulta ?? '';
         $this->estadoRespuesta = $this->selectedConsulta->estadoConsulta;
+        $this->adminResponder = $this->selectedConsulta->adminResponder;
     }
     public function cerrarModal()
     {
@@ -56,7 +58,7 @@ class ConsultasComponent extends Component
 
         $this->validate([
             'respuesta' => 'required|string|max:1000',
-            'estadoRespuesta' => 'required|in:atendida,rechazada',
+            'estadoRespuesta' => 'required|in:atendido,rechazado',
         ], [
             'respuesta.required' => 'Debe escribir una respuesta.',
             'estadoRespuesta.required' => 'Debe seleccionar un estado.',

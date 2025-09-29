@@ -16,12 +16,23 @@
 
                 {{-- Lado Derecho: Comentarios --}}
                 <div class="flex flex-col">
-
                     {{-- CABECERA FIJA --}}
-                    <div class="p-4 border-b bg-white shrink-0">
-                        <h2 class="text-base font-bold text-indigo-800">{{ $titulo }}</h2>
-                        <p class="text-sm text-gray-700 mt-1">{{ $descripcion }}</p>
-                        <h3 class="text-lg font-bold text-indigo-800 mt-2">Comentarios</h3>
+                    {{-- Cabecera con avatar y nombre --}}
+                    <div class="flex items-center space-x-3">
+                        <div
+                            class="mt-4 mx-4 w-12 h-12 flex-shrink-0 rounded-full overflow-hidden bg-gray-200 flex items-center justify-center text-indigo-700 font-bold text-lg">
+                            @if ($img)
+                                <img src="{{ asset('storage/' . $img) }}" alt="{{ $name }}"
+                                    class="w-full h-full object-cover">
+                            @else
+                                {{ Str::upper(Str::substr($name ?? 'AN', 0, 2)) }}
+                            @endif
+                        </div>
+                        <div>
+                            <h2 class="text-base font-semibold text-indigo-800">{{ $name }} {{ $apellido }}
+                            </h2>
+                            <p class="text-sm text-gray-500">{{ $titulo }}</p>
+                        </div>
                     </div>
 
                     {{-- LISTA SCROLLABLE --}}

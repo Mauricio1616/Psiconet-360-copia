@@ -54,9 +54,9 @@
                             <!-- Estado -->
                             <td
                                 class="px-6 py-4 whitespace-nowrap text-sm font-semibold
-            @if ($row->estadoConsulta === 'atendida') text-green-600
+            @if ($row->estadoConsulta === 'atendido') text-green-600
             @elseif($row->estadoConsulta === 'pendiente') text-yellow-500
-            @elseif($row->estadoConsulta === 'rechazada') text-red-500 @endif
+            @elseif($row->estadoConsulta === 'rechazado') text-red-500 @endif
         ">
                                 {{ $row->estadoConsulta }}
                             </td>
