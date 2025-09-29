@@ -7,6 +7,7 @@ use Livewire\Component;
 use App\Models\Consulta;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use App\Notifications\NuevaConsulta;
 
 class ConsultasComponent extends Component
 {
@@ -80,7 +81,7 @@ class ConsultasComponent extends Component
 
         $estadoConsulta = 'pendiente';
 
-        Consulta::create([
+       $consulta = Consulta::create([
             'userId' => $this->userId,
             'semestreActual' => $this->semestreActual,
             'categoriaConsulta' => $this->categoriaConsulta,
@@ -89,6 +90,10 @@ class ConsultasComponent extends Component
             'respuestaConsulta' => null,
             'confirmarConsulta' => $this->confirmarConsulta,
         ]);
+        // ➜➜➜ ENVIAR NOTIFICACIÓN
+        $consulta->user->notify(new NuevaConsulta($consulta));
+
+        User::role(['administrador', 'administrativo'])->each(fn ($user) => $user->notify(new NuevaConsulta($consulta)));
 
         // Reiniciar los campos del formulario después de enviar
         $this->reset(['semestreActual', 'categoriaConsulta', 'detalleMotivo', 'estadoConsulta']);

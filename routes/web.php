@@ -8,9 +8,9 @@ use App\Livewire\Estudiante\AmigosComponent;
 use App\Livewire\Estudiante\ConsultasComponent;
 use App\Livewire\Estudiante\BuscarAmigosComponent;
 use App\Livewire\Estudiante\DocumentoFormalComponent as EstudianteDocumentoFormalComponent;
+use App\Livewire\Estudiante\PerfilComponent;
 
 //RUTAS ADMIN
-// ConsultasComponent
 use App\Livewire\Adm\ConsultasComponent as AdmConsultasComponent;
 use App\Livewire\Adm\DocumentosFormalesComponent;
 
@@ -33,6 +33,7 @@ Route::middleware([
     Route::get('/consultas', ConsultasComponent::class)->name('consultas');
     Route::get('/buscar-amigos', BuscarAmigosComponent::class)->name('buscar');
     Route::get('/documentos-formales', EstudianteDocumentoFormalComponent::class)->name('documentos.formales');
+    Route::get('/perfil', PerfilComponent::class)->name('perfil');
 });
 
 Route::middleware([

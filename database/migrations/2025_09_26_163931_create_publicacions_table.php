@@ -16,6 +16,12 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->text('contenidoPost');
             $table->string('imagenPost')->nullable();
+            // estado
+            $table->enum('estadoPost', ['borrador', 'publicado', 'archivado'])->nullable();
+            // si lo reportan
+            $table->boolean('reportadoPost')->default(false)->nullable();
+            // descripcion del reporte
+            $table->text('descripcionReportePost')->nullable();
             $table->timestamps();
         });
     }

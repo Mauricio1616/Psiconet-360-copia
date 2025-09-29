@@ -5,54 +5,171 @@ namespace App\Livewire\Estudiante;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Publicacion;
 use Livewire\WithFileUploads;
-
+use Livewire\Attributes\On;
 use Livewire\Component;
+
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Spatie\ImageOptimizer\OptimizerChainFactory;
+use Spatie\ImageOptimizer\Optimizers\Jpegoptim;
 
 class FeedComponent extends Component
 {
     use WithFileUploads;
+
     public $contenidoPost;
     public $imagenPost;
     public $post;
-    
+    public $readyToLoad = false;
+    public $perPage = 10; // cantidad inicial
+    public $loading = false; // prevenir múltiples cargas
+    public $hasMore = true; // controlar si hay más posts
+    public $openModal = false;
 
-
-     public $openModal = false; // controla el modal
-
-      public function abrirModal()
-    {
-        $this->openModal = true;
-    }
-     public function cerrarModal()
-    {
-        $this->openModal = false;
-        $this->contenidoPost = '';
-        $this->imagenPost = null;
-    }
     public function mount()
     {
-
         // Verificar que el usuario sea estudiante
         if (!Auth::user()->hasRole('estudiante')) {
             abort(403, 'Acceso denegado. Solo los estudiantes pueden acceder al feed.');
         }
     }
 
+    #[On('load-more')]
+    public function loadMore()
+    {
+        // Evitar múltiples cargas simultáneas
+        if ($this->loading || !$this->hasMore) {
+            return;
+        }
+
+        $this->loading = true;
+
+        // Obtener el total de posts disponibles
+        $totalPosts = Publicacion::count();
+
+        // Si ya hemos cargado todos los posts, no cargar más
+        if ($this->perPage >= $totalPosts) {
+            $this->hasMore = false;
+            $this->loading = false;
+            return;
+        }
+
+        sleep(1); // Simular carga (remover en producción)
+        $this->perPage += 10;
+
+        // Verificar si aún hay más posts después de esta carga
+        if ($this->perPage >= $totalPosts) {
+            $this->hasMore = false;
+        }
+
+        $this->loading = false;
+    }
+
+    public function loadPosts()
+    {
+        sleep(2);
+        $this->readyToLoad = true;
+
+        // Verificar si hay posts para mostrar el infinite scroll
+        $totalPosts = Publicacion::count();
+        $this->hasMore = $totalPosts > $this->perPage;
+    }
+
     public function render()
     {
-        $posts = Publicacion::with('user')->latest()->get();
+        // $posts = $this->readyToLoad
+        //     ? Publicacion::with('user')->latest()->take($this->perPage)->get()
+        //     : [];
+        $posts = $this->readyToLoad
+            ? Publicacion::with('user')->latest()->simplePaginate($this->perPage)
+            : collect();
+
+
 
         return view('livewire.estudiante.feed.index', compact('posts'))
             ->layout('layouts.feed')
             ->title('Feed - Psiconet 360');
     }
+
+    // MODAL METHODS
+    public function abrirModal()
+    {
+        $this->openModal = true;
+    }
+
+    public function cerrarModal()
+    {
+        $this->openModal = false;
+        $this->contenidoPost = '';
+        $this->imagenPost = null;
+    }
+
+    // public function createPublicacion()
+    // {
+    //     $messages = [
+    //         'contenidoPost.required' => 'El contenido del post es obligatorio.',
+    //         'contenidoPost.max' => 'El contenido del post no puede exceder los 500 caracteres.',
+    //         'imagenPost.image' => 'El archivo debe ser una imagen.',
+    //         'imagenPost.max' => 'La imagen no puede exceder los 2MB.',
+    //         'imagenPost.mimes' => 'La imagen debe ser un archivo de tipo: jpeg, png.',
+    //     ];
+
+    //    $this->validate([
+    //         'contenidoPost' => 'required|string|max:500',
+    //         'imagenPost' => 'nullable|image|max:2048|mimes:jpeg,png',
+    //     ], $messages);
+
+
+
+
+    //     $imagenPath = $this->imagenPost ? $this->imagenPost->store('imagenes_posts', 'public') : null;
+
+    //     Publicacion::create([
+    //         'user_id' => auth()->id(),
+    //         'contenidoPost' => $this->contenidoPost,
+    //         'imagenPost' => $imagenPath
+    //     ]);
+
+    //     $this->contenidoPost = '';
+    //     $this->imagenPost = null;
+    //     $this->cerrarModal();
+
+    //     // Actualizar el estado después de crear nueva publicación
+    //     $this->readyToLoad = false;
+    //     $this->perPage = 5;
+    //     $this->hasMore = true;
+    //     $this->loadPosts();
+
+    //     session()->flash('success', 'Publicación creada exitosamente.');
+    // }
+
     public function createPublicacion()
     {
+        $messages = [
+            'contenidoPost.required' => 'El contenido del post es obligatorio.',
+            'contenidoPost.max' => 'El contenido del post no puede exceder los 500 caracteres.',
+            'imagenPost.image' => 'El archivo debe ser una imagen.',
+            'imagenPost.max' => 'La imagen no puede exceder los 5MB.',
+            'imagenPost.mimes' => 'La imagen debe ser un archivo de tipo: jpeg, png.',
+        ];
+
         $this->validate([
-            'contenidoPost' => 'required|string|max:1000',
-            'imagenPost' => 'nullable|image|max:2048'
-        ]);
-        $imagenPath = $this->imagenPost ? $this->imagenPost->store('imagenes_posts', 'public') : null;
+            'contenidoPost' => 'required|string|max:500',
+            'imagenPost' => 'nullable|image|max:5048|mimes:jpeg,png',
+        ], $messages);
+
+        $imagenPath = null;
+
+        if ($this->imagenPost) {
+            $filename = Str::random(20) . '.' . $this->imagenPost->getClientOriginalExtension();
+            $path = storage_path('app/public/imagenes_posts/' . $filename);
+
+            $image = imagecreatefromstring(file_get_contents($this->imagenPost->getRealPath()));
+            imagejpeg($image, $path, 75); // 75% de calidad, sin metadatos
+            imagedestroy($image);
+
+            $imagenPath = 'imagenes_posts/' . $filename;
+        }
 
         Publicacion::create([
             'user_id' => auth()->id(),
@@ -60,13 +177,17 @@ class FeedComponent extends Component
             'imagenPost' => $imagenPath
         ]);
 
+        // Resetear campos y cerrar modal
         $this->contenidoPost = '';
         $this->imagenPost = null;
-            // cerrar modal
-         $this->cerrarModal();
-         sleep(1);
+        $this->cerrarModal();
+
+        // Reiniciar feed
+        // $this->readyToLoad = false;
+        // $this->perPage = 5;
+        // $this->hasMore = true;
+        // $this->loadPosts();
 
         session()->flash('success', 'Publicación creada exitosamente.');
     }
-
 }

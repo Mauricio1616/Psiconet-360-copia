@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? config('app.name') }}</title>
-        {{-- CSS principal --}}
-<link rel="stylesheet" href="{{ asset('build/assets/app-rZrIxLzV.css') }}">
+    {{-- CSS principal --}}
+    <link rel="stylesheet" href="{{ asset('build/assets/app-rZrIxLzV.css') }}">
 
-{{-- JS principal --}}
-<script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
+    {{-- JS principal --}}
+    <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>
 
@@ -56,22 +56,8 @@
     <div class="flex-1 flex flex-col">
 
         <!-- Navbar superior -->
-        <header class="bg-white shadow px-4 md:px-6 py-3 flex items-center justify-between">
-            <!-- Botón móvil -->
-            <button id="menu-toggle" class="md:hidden text-gray-700 focus:outline-none">
-                <i class="fas fa-bars text-xl"></i>
-            </button>
-
-            <!-- Breadcrumbs / título -->
-            <h1 class="text-gray-700 font-semibold text-lg">{{ $title ?? 'Dashboard' }}</h1>
-
-            <!-- Perfil rápido -->
-            <div class="flex items-center gap-3">
-                <span class="hidden sm:block text-sm text-gray-600">{{ Auth::user()->name }}</span>
-                <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=6366f1&color=fff"
-                    alt="Avatar" class="w-9 h-9 rounded-full object-cover">
-            </div>
-        </header>
+       {{-- @include('livewire.adm-nav-layout') --}}
+       <livewire:adm-nav-layout />
 
         <!-- Contenido de página -->
         <main class="flex-1 p-4 md:p-6 overflow-y-auto">
@@ -124,6 +110,7 @@
             el.addEventListener('click', () => sidebar.classList.toggle('hidden'))
         );
     </script>
+    @stack('scripts')
 </body>
 
 </html>

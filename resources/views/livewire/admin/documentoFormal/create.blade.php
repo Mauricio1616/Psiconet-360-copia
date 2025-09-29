@@ -40,7 +40,8 @@
                             <label class="block text-sm font-semibold text-gray-700">Estado</label>
                             <select wire:model="estadoDF"
                                 class="{{ $inputClass }} @error('estadoDF') border-red-500 focus:ring-red-500 @else border-gray-300 focus:ring-indigo-500 @enderror">
-                                <option selected value="borrador">Borrador</option>
+                                <option value="">Seleccione</option>
+                                <option value="borrador">Borrador</option>
                                 <option value="publicado">Publicado</option>
                                 <option value="archivado">Archivado</option>
                             </select>

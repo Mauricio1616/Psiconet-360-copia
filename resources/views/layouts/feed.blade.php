@@ -54,15 +54,20 @@
 
                     <div class="relative" x-data="{ open: false }">
                         <button @click="open = !open" class="flex items-center cursor-pointer rounded-full">
-                            <img src="{{ Auth::user()->profile_photo_url }}" alt="Perfil"
+                            <img src="{{ Auth::user()->profile_photo_path
+            ? asset('storage/' . Auth::user()->profile_photo_path)
+            : 'https://www.pngkey.com/png/detail/114-1149878_setting-user-avatar-in-specific-size-without-breaking.png'
+        }}" alt="Perfil"
                                 class="w-12 h-12 object-cover rounded-full border-2 border-white shadow">
                             <i class="fas fa-caret-down text-gray-500 ml-2"></i>
                         </button>
 
                         <div x-show="open" @click.outside="open = false"
                             class="absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-lg py-2 z-50">
-                            <a href="{{ route('profile.show') }}" wire:navigate
+                            <a href="{{ route('estudiante.perfil') }}" wire:navigate
                                 class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Mi perfil</a>
+                            {{-- <a href="{{ route('profile.show') }}" wire:navigate
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Mi perfil</a> --}}
                             <form method="POST" action="{{ route('logout') }}" x-data>
                                 @csrf
                                 <a href="{{ route('logout') }}" @click.prevent="$root.submit();"
@@ -85,10 +90,9 @@
             {{ $slot }}
         </main>
     </div>
-    @stack('scripts')
-
 
     @livewireScripts
+    @stack('scripts')
 </body>
 
 </html>

@@ -12,13 +12,18 @@ class ConsultasComponent extends Component
     // modal
     public $selectedConsulta = null; // consulta seleccionada para el modal
     public $openModal = false; // controla la visibilidad del modal
-     // Formulario de respuesta
+    // Formulario de respuesta
     public $respuesta = '';
     public $estadoRespuesta = '';
     public function render()
 
     {
-        $consultas = Consulta::with('user')->get();
+        $consultas = Consulta::with('user')
+            ->orderByRaw("CASE WHEN estadoConsulta = 'pendiente' THEN 0 ELSE 1 END")
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+
         return view('livewire.admin.consultas.index', ['consultas' => $consultas])
             ->layout('layouts.admin')
             ->title('Lista de Consultas - Psiconet 360');
@@ -40,8 +45,8 @@ class ConsultasComponent extends Component
         $this->openModal = false;
         $this->selectedConsulta = null;
     }
-     public function responderConsulta()
-     {
+    public function responderConsulta()
+    {
         // usuario logueado
         $user = Auth::user();
         $name = $user->name;

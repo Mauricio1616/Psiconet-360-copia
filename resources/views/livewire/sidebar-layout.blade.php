@@ -1,22 +1,26 @@
-<div class="flex h-screen overflow-hidden "
->
-{{-- boton para ocultar --}}
+<div class="flex h-screen overflow-hidden ">
+    {{-- boton para ocultar --}}
     {{-- <button>
         <i class="fa-solid fa-bars text-2xl m-4 cursor-pointer"  wire:click="$toggle('togleNav')"></i>
     </button> --}}
 
 
 
-    @if($togleNav == true)
+    @if ($togleNav == true)
         <aside class="w-88 bg-white text-c-pri p-6 flex flex-col overflow-auto">
             <!-- Perfil -->
-            <div class="flex items-center space-x-4 mb-8">
-                <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-c-pri">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Tio_Douglas_Perfil.png" alt="Perfil"
-                        class="w-full h-full object-cover">
+            <a href="{{ route('estudiante.perfil') }}" class="block">
+                <div class="flex items-center space-x-4 mb-8 hover:bg-gray-100 p-2 rounded-lg transition">
+                    <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-c-pri">
+                        <img src="{{ Auth::user()->profile_photo_path
+                            ? asset('storage/' . Auth::user()->profile_photo_path)
+                            : 'https://www.pngkey.com/png/detail/114-1149878_setting-user-avatar-in-specific-size-without-breaking.png' }}"
+                            alt="Perfil" class="w-full h-full object-cover">
+                    </div>
+                    <h2 class="text-xl font-bold truncate">{{ Auth::user()->name }}</h2>
                 </div>
-                <h2 class="text-xl font-bold truncate">{{ Auth::user()->name }}</h2>
-            </div>
+            </a>
+            {{-- perfil --}}
             <ul class="space-y-2 flex-1">
                 @foreach ([
         'estudiante.feed' => ['icon' => 'fa-house', 'label' => 'Muro'],

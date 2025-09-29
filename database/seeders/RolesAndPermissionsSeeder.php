@@ -18,6 +18,8 @@ class RolesAndPermissionsSeeder extends Seeder
         // Crear roles
         $adminRole = Role::create(['name' => 'administrador']);
         $estudianteRole = Role::create(['name' => 'estudiante']);
+        $docenteRole = Role::create(['name' => 'docente']);
+        $administrativoRole = Role::create(['name' => 'administrativo']);
 
         // Crear usuario administrador por defecto
         $admin = User::create([
@@ -48,5 +50,19 @@ class RolesAndPermissionsSeeder extends Seeder
 
         // Asignar rol de estudiante
         $estudiante->assignRole('estudiante');
+
+        // Crear un usuario docente de ejemplo
+        $docente = User::create([
+            'name' => 'Docente',
+            'apellido' => 'Demo',
+            'numWhatsapp' => '77074713',
+            'numeroCi' => '11223344',
+            'registroUniversitario' => '30303030',
+            'email' => 'docente@psiconet.com',
+            'password' => Hash::make('12345678'),
+            'email_verified_at' => now(),
+        ]);
+        // Asignar rol de docente
+        $docente->assignRole('docente');
     }
 }

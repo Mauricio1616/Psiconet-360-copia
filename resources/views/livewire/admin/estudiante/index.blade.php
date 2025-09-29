@@ -6,12 +6,12 @@
     <div class="flex justify-end mb-4 space-x-3">
         <!-- Registrar estudiante individual -->
         <a wire:click="$set('openModal', true)"
-            class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition transform hover:scale-105">
+            class="cursor-pointer bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition transform hover:scale-110">
             Registrar Estudiante
         </a>
 
         <!-- Registro masivo -->
-        <a class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition transform hover:scale-105">
+        <a class="cursor-pointer bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition transform hover:scale-110">
             Registro Masivo
         </a>
     </div>

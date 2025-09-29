@@ -1,65 +1,53 @@
-<div class="space-y-6">
-    <!-- Título -->
-    <h1 class="text-2xl font-bold text-gray-800">Buscar Amigos</h1>
-    <p class="text-gray-600">Encuentra personas y conecta con ellas.</p>
+<div class="max-w-7xl mx-auto px-4 py-6">
+    <h2 class="text-2xl font-bold text-c-pri mb-6">Amigos</h2>
 
-    <!-- Buscador -->
-    <div class="relative">
-        <input type="text" placeholder="Buscar por nombre, correo..."
-               wire:model.live="buscar"
-               class="w-full border rounded-xl px-4 py-2 pl-10 focus:ring-2 focus:ring-c-pri focus:outline-none">
-        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
-    </div>
+    <!-- Grid de tarjetas -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        @foreach ($usuarios as $usuario)
+            <!-- Tarjeta de Amigo -->
+            <div class="bg-white rounded-2xl shadow hover:shadow-lg transition overflow-hidden">
+                <div class="p-4 flex flex-col items-center">
+                    <!-- Foto -->
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-c-pri shadow">
+                        @if ($usuario->profile_photo_path)
+                            <img src="{{ asset('storage/' . $usuario->profile_photo_path) }}" alt="{{ $usuario->name }}"
+                                class="w-full h-full object-cover">
+                        @else
+                            <img src="https://www.pngkey.com/png/detail/114-1149878_setting-user-avatar-in-specific-size-without-breaking.png"
+                                alt="Perfil" class="w-full h-full object-cover">
+                        @endif
+                    </div>
 
-    <!-- Perfiles recomendados -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Card Amigo -->
-        <div class="bg-white rounded-2xl shadow hover:shadow-lg transition overflow-hidden">
-            <div class="p-4 flex flex-col items-center">
-                <div class="w-20 h-20 rounded-full overflow-hidden border-4 border-c-pri shadow">
-                    <img src="https://randomuser.me/api/portraits/men/45.jpg"
-                         alt="Amigo"
-                         class="w-full h-full object-cover">
-                </div>
-                <h3 class="mt-3 text-lg font-semibold text-gray-800">Carlos Gómez</h3>
-                <p class="text-sm text-gray-500">5 amigos en común</p>
-                <button
+
+                    <!-- Nombre -->
+                    <h3 class="mt-4 text-lg font-semibold text-gray-800">{{ $usuario->name }} {{ $usuario->apellido }}
+                    </h3>
+
+                    <!-- Rol (o texto genérico si no existe) -->
+                    <p class="text-sm text-gray-500">
+                        @php
+                            $rol = $usuario->getRoleNames()->first(); // obtiene el primer rol
+                        @endphp
+
+                        @if ($rol === 'estudiante')
+                            Estudiante de Psicología
+                        @elseif($rol === 'administrador')
+                            Administrador de la plataforma
+                        @elseif($rol === 'docente')
+                            Docente de Psicología
+                        @else
+                            Usuario
+                        @endif
+                    </p>
+
+
+                    <!-- Botón (sin acción por ahora) -->
+                     <button
                     class="mt-4 w-full bg-c-pri text-white font-medium px-4 py-2 rounded-xl hover:bg-opacity-90 transition">
                     Agregar Amigo
                 </button>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-2xl shadow hover:shadow-lg transition overflow-hidden">
-            <div class="p-4 flex flex-col items-center">
-                <div class="w-20 h-20 rounded-full overflow-hidden border-4 border-c-pri shadow">
-                    <img src="https://randomuser.me/api/portraits/women/36.jpg"
-                         alt="Amiga"
-                         class="w-full h-full object-cover">
                 </div>
-                <h3 class="mt-3 text-lg font-semibold text-gray-800">Lucía Ramírez</h3>
-                <p class="text-sm text-gray-500">3 amigos en común</p>
-                <button
-                    class="mt-4 w-full bg-c-pri text-white font-medium px-4 py-2 rounded-xl hover:bg-opacity-90 transition">
-                    Agregar Amiga
-                </button>
             </div>
-        </div>
-
-        <div class="bg-white rounded-2xl shadow hover:shadow-lg transition overflow-hidden">
-            <div class="p-4 flex flex-col items-center">
-                <div class="w-20 h-20 rounded-full overflow-hidden border-4 border-c-pri shadow">
-                    <img src="https://randomuser.me/api/portraits/men/30.jpg"
-                         alt="Amigo"
-                         class="w-full h-full object-cover">
-                </div>
-                <h3 class="mt-3 text-lg font-semibold text-gray-800">Andrés López</h3>
-                <p class="text-sm text-gray-500">7 amigos en común</p>
-                <button
-                    class="mt-4 w-full bg-c-pri text-white font-medium px-4 py-2 rounded-xl hover:bg-opacity-90 transition">
-                    Agregar Amigo
-                </button>
-            </div>
-        </div>
+        @endforeach
     </div>
 </div>
