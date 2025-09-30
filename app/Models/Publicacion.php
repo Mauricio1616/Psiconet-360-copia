@@ -7,14 +7,27 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Publicacion extends Model
 {
- use HasFactory;
+    use HasFactory;
     protected $fillable = [
         'user_id',
         'contenidoPost',
-        'imagenPost'
-    ];
+        'imagenPost',
 
-     public function user() {
+    ];
+    //RELACION CON USER
+    public function user()
+    {
         return $this->belongsTo(User::class);
+    }
+    // Comentarios polimórficos
+    public function comentarios()
+    {
+        return $this->morphMany(Comentario::class, 'commentable');
+    }
+
+    // Reacciones polimórficas
+    public function reacciones()
+    {
+        return $this->morphMany(Reaccion::class, 'reaccionable');
     }
 }

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Facades\Image;
 
 class PerfilComponent extends Component
 {
@@ -50,17 +51,57 @@ class PerfilComponent extends Component
             'name' => 'required|string|max:255',
             'apellido' => 'required|string|max:255',
             'numWhatsapp' => 'nullable|string|max:20',
-            'email' => ['required','email', Rule::unique('users')->ignore($user->id)],
+            'email' => ['required', 'email', Rule::unique('users')->ignore($user->id)],
             'registroUniversitario' => ['required', Rule::unique('users')->ignore($user->id)],
             'numeroCi' => ['required', Rule::unique('users')->ignore($user->id)],
             'password' => 'nullable|string|min:6|confirmed',
         ]);
-
         if ($this->profile_photo) {
-            $filename = Str::random(20) . '.' . $this->profile_photo->getClientOriginalExtension();
-            $path = $this->profile_photo->storeAs('profile_photos', $filename, 'public');
-            $user->profile_photo_path = $path;
+            $filename = Str::random(20) . '.jpg'; // salida forzada a JPG
+            $path = storage_path('app/public/profile_photos/' . $filename);
+
+            // Crear imagen desde el archivo subido
+            $src = imagecreatefromstring(file_get_contents($this->profile_photo->getRealPath()));
+
+            // Obtener dimensiones originales
+            $width  = imagesx($src);
+            $height = imagesy($src);
+
+            // Determinar lado mínimo para hacer el recorte cuadrado
+            $minSide = min($width, $height);
+
+            // Calcular coordenadas para recortar al centro
+            $srcX = ($width  - $minSide) / 2;
+            $srcY = ($height - $minSide) / 2;
+
+            // Crear lienzo 1080x1080
+            $dst = imagecreatetruecolor(1080, 1080);
+
+            // Copiar y redimensionar el recorte central
+            imagecopyresampled(
+                $dst,
+                $src,
+                0,
+                0,           // destino (esquina sup-izq)
+                $srcX,
+                $srcY,   // origen (recorte centrado)
+                1080,
+                1080,     // tamaño destino
+                $minSide,
+                $minSide // tamaño origen
+            );
+
+            // --- Compresión (ejemplo calidad 75) ---
+            imagejpeg($dst, $path, 50);
+
+            // Liberar memoria
+            imagedestroy($src);
+            imagedestroy($dst);
+
+            // Guardar ruta relativa
+            $user->profile_photo_path = 'profile_photos/' . $filename;
         }
+
 
         $user->name = $this->name;
         $user->apellido = $this->apellido;

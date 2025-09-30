@@ -2,6 +2,7 @@
     {{-- Si hay sesión, mostrar alerta --}}
     @include('components.alert')
     @include('livewire.estudiante.feed.create')
+    @include('livewire.estudiante.feed.comentario')
 
     <!-- Bienvenida -->
     <div class="bg-white shadow">
@@ -69,11 +70,54 @@
                                     </div>
                                 @endif
 
-                                <div class="flex items-center space-x-4 mt-4 text-sm text-gray-600">
-                                    <button class="hover:text-c-pri">👍 Me gusta</button>
-                                    <button class="hover:text-c-pri">💬 Comentar</button>
-                                    <button class="hover:text-red-500">🚩 Reportar</button>
+                                {{-- botones --}}
+                                <div
+                                    class="flex w-full mt-2 text-sm text-gray-600 border-t border-gray-200 pt-2 space-x-2">
+                                    <!-- Botón Me gusta -->
+                                    <button
+                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-4 py-2
+               transition
+               {{ $post->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()
+                   ? 'bg-gray-500 text-white hover:bg-gray-600'
+                   : 'bg-gray-100 text-gray-700 hover:bg-gray-300' }}"
+                                        wire:click="reaccionar({{ $post->id }}, 'like')">
+                                        <i class="fa-solid fa-heart"></i>
+                                        <span>Me gusta ({{ $post->reacciones->where('tipo', 'like')->count() }})</span>
+                                    </button>
+
+                                    <!-- Botón Comentar -->
+                                    <button
+                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-4 py-2
+               transition
+               {{ $post->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()
+                   ? 'bg-gray-500 text-white hover:bg-gray-600'
+                   : 'bg-gray-100 text-gray-700 hover:bg-gray-300' }}"
+                                        wire:click="abrirModalComentario({{ $post->id }})">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <path
+                                                d="M18 10c0 3.866-3.582 7-8 7a8.97 8.97 0 01-4-.923L2 17l.923-4A8.97 8.97 0 012 10c0-3.866 3.582-7 8-7s8 3.134 8 7z" />
+                                        </svg>
+                                        <span>Comentar</span>
+                                    </button>
+
+                                    <!-- Botón Reportar -->
+                                    <button
+                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-4 py-2
+               transition
+               {{ $post->reacciones->where('tipo', 'report')->where('user_id', auth()->id())->count()
+                   ? 'bg-gray-500 text-white hover:bg-gray-600'
+                   : 'bg-gray-100 text-gray-700 hover:bg-gray-300' }}">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <path
+                                                d="M8.257 3.099c.765-1.36 2.72-1.36 3.485 0l6.518 11.593c.75 1.334-.213 2.992-1.742 2.992H3.48c-1.53 0-2.492-1.658-1.742-2.992L8.257 3.1zM11 14a1 1 0 11-2 0 1 1 0 012 0zm-1-7a1 1 0 00-.993.883L9 8v3a1 1 0 001.993.117L11 11V8a1 1 0 00-1-1z" />
+                                        </svg>
+                                        <span>Reportar</span>
+                                    </button>
                                 </div>
+
+                                {{-- botones --}}
+
+
                             </div>
                         </div>
                     </div>

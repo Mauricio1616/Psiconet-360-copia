@@ -26,6 +26,13 @@ class FeedComponent extends Component
     public $hasMore = true; // controlar si hay más posts
     public $openModal = false;
 
+    // reacciones y comentarios
+    public $comentarioId; // id del post donde se comenta
+    public $reaccionTipo; // tipo de reacción (like, love, etc.)
+    public $openCommentModal = false;
+    public $selectedPost;
+    public $comentario = '';
+
     public function mount()
     {
         // Verificar que el usuario sea estudiante
@@ -78,10 +85,13 @@ class FeedComponent extends Component
     public function render()
     {
         // $posts = $this->readyToLoad
-        //     ? Publicacion::with('user')->latest()->take($this->perPage)->get()
-        //     : [];
+        //     ? Publicacion::with('user')->latest()->simplePaginate($this->perPage)
+        //     : collect();
+
         $posts = $this->readyToLoad
-            ? Publicacion::with('user')->latest()->simplePaginate($this->perPage)
+            ? Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])
+            ->latest()
+            ->simplePaginate($this->perPage)
             : collect();
 
 
@@ -103,45 +113,6 @@ class FeedComponent extends Component
         $this->contenidoPost = '';
         $this->imagenPost = null;
     }
-
-    // public function createPublicacion()
-    // {
-    //     $messages = [
-    //         'contenidoPost.required' => 'El contenido del post es obligatorio.',
-    //         'contenidoPost.max' => 'El contenido del post no puede exceder los 500 caracteres.',
-    //         'imagenPost.image' => 'El archivo debe ser una imagen.',
-    //         'imagenPost.max' => 'La imagen no puede exceder los 2MB.',
-    //         'imagenPost.mimes' => 'La imagen debe ser un archivo de tipo: jpeg, png.',
-    //     ];
-
-    //    $this->validate([
-    //         'contenidoPost' => 'required|string|max:500',
-    //         'imagenPost' => 'nullable|image|max:2048|mimes:jpeg,png',
-    //     ], $messages);
-
-
-
-
-    //     $imagenPath = $this->imagenPost ? $this->imagenPost->store('imagenes_posts', 'public') : null;
-
-    //     Publicacion::create([
-    //         'user_id' => auth()->id(),
-    //         'contenidoPost' => $this->contenidoPost,
-    //         'imagenPost' => $imagenPath
-    //     ]);
-
-    //     $this->contenidoPost = '';
-    //     $this->imagenPost = null;
-    //     $this->cerrarModal();
-
-    //     // Actualizar el estado después de crear nueva publicación
-    //     $this->readyToLoad = false;
-    //     $this->perPage = 5;
-    //     $this->hasMore = true;
-    //     $this->loadPosts();
-
-    //     session()->flash('success', 'Publicación creada exitosamente.');
-    // }
 
     public function createPublicacion()
     {
@@ -165,7 +136,7 @@ class FeedComponent extends Component
             $path = storage_path('app/public/imagenes_posts/' . $filename);
 
             $image = imagecreatefromstring(file_get_contents($this->imagenPost->getRealPath()));
-            imagejpeg($image, $path, 75); // 75% de calidad, sin metadatos
+            imagejpeg($image, $path, 50); // 75% de calidad, sin metadatos
             imagedestroy($image);
 
             $imagenPath = 'imagenes_posts/' . $filename;
@@ -189,5 +160,66 @@ class FeedComponent extends Component
         // $this->loadPosts();
 
         session()->flash('success', 'Publicación creada exitosamente.');
+    }
+
+    // COMENTARIOS---------------------------------
+
+    public function abrirModalComentario($postId)
+    {
+        $this->selectedPost = Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])
+            ->findOrFail($postId);
+        $this->openCommentModal = true;
+    }
+    public function cerrarModalComentario()
+    {
+        $this->openCommentModal = false;
+        $this->selectedPost = null;
+        $this->comentario = '';
+    }
+    public function crearComentarioModal()
+    {
+        $this->validate([
+            'comentario' => 'required|string|max:200',
+        ]);
+
+        $comentariosCount = $this->selectedPost->comentarios()
+            ->where('user_id', auth()->id())
+            ->count();
+
+        if ($comentariosCount >= 2) {
+            session()->flash('error', 'Solo puedes comentar 2 veces por publicación.');
+            return;
+        }
+
+        $this->selectedPost->comentarios()->create([
+            'user_id' => auth()->id(),
+            'contenido' => $this->comentario,
+        ]);
+
+        $this->comentario = '';
+        $this->selectedPost->load('comentarios.user'); // actualizar comentarios en tiempo real
+    }
+    // REACCIONES ---------------------------------
+
+    public function reaccionar($publicacionId, $tipo)
+    {
+        $publicacion = Publicacion::findOrFail($publicacionId);
+
+        // Verificar si el usuario ya reaccionó
+        $existe = $publicacion->reacciones()
+            ->where('user_id', auth()->id())
+            ->exists();
+
+        if ($existe) {
+            session()->flash('error', 'Solo puedes reaccionar una vez.');
+            return;
+        }
+
+        $publicacion->reacciones()->create([
+            'user_id' => auth()->id(),
+            'tipo' => $tipo,
+        ]);
+
+        session()->flash('success', 'Has reaccionado a la publicación.');
     }
 }

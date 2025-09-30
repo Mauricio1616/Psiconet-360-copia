@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class DocumentoFormal extends Model
 {
-     protected $fillable = [
+    protected $fillable = [
         'documentoDF',
         'caratulaDF',
         'tituloDF',
@@ -16,9 +16,20 @@ class DocumentoFormal extends Model
     ];
 
 
-
+    //RELACION CON USER
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+    // Comentarios polimórficos
+    public function comentarios()
+    {
+        return $this->morphMany(Comentario::class, 'commentable');
+    }
+
+    // Reacciones polimórficas
+    public function reacciones()
+    {
+        return $this->morphMany(Reaccion::class, 'reaccionable');
     }
 }
