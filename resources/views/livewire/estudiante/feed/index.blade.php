@@ -78,7 +78,7 @@
                                         class="flex-1 flex items-center justify-center space-x-1 rounded-full px-4 py-2
                transition
                {{ $post->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()
-                   ? 'bg-gray-500 text-white hover:bg-gray-600'
+                   ? 'bg-red-500 text-white'
                    : 'bg-gray-100 text-gray-700 hover:bg-gray-300' }}"
                                         wire:click="reaccionar({{ $post->id }}, 'like')">
                                         <i class="fa-solid fa-heart"></i>
@@ -97,7 +97,7 @@
                                             <path
                                                 d="M18 10c0 3.866-3.582 7-8 7a8.97 8.97 0 01-4-.923L2 17l.923-4A8.97 8.97 0 012 10c0-3.866 3.582-7 8-7s8 3.134 8 7z" />
                                         </svg>
-                                        <span>Comentar</span>
+                                        <span>Comentar ({{ $post->comentarios->where('contenido', '!=', null)->count() }})</span>
                                     </button>
 
                                     <!-- Botón Reportar -->
