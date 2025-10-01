@@ -34,7 +34,8 @@
         @if (count($posts))
             <div class="mt-4 space-y-6">
                 @foreach ($posts as $post)
-                    <div class="bg-white shadow rounded-lg p-6">
+                    <!-- Desktop Card -->
+                    <div class="hidden sm:block bg-white shadow rounded-lg p-6">
                         <div class="flex items-start space-x-3">
                             {{-- Avatar --}}
                             <div
@@ -46,7 +47,6 @@
                                     {{ Str::upper(Str::substr($post->user->name ?? 'AN', 0, 2)) }}
                                 @endif
                             </div>
-
 
                             <div class="flex-1">
                                 <p class="text-sm font-medium text-gray-900">
@@ -70,126 +70,155 @@
                                     </div>
                                 @endif
 
-                                {{-- botones --}}
+                                {{-- Botones Desktop --}}
                                 <div
-                                    class="flex w-full mt-2 text-sm text-gray-600 border-t border-gray-200 pt-2 space-x-2">
-                                    <!-- Botón Me gusta -->
+                                    class="flex flex-col sm:flex-row w-full mt-2 text-sm text-gray-600 border-t border-gray-200 pt-2 space-y-2 sm:space-y-0 sm:space-x-2">
+                                    {{-- botones --}}
                                     <button
-                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-4 py-2
-               transition
-               {{ $post->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()
-                   ? 'bg-red-500 text-white'
-                   : 'bg-gray-100 text-gray-700 hover:bg-gray-300' }}"
-                                        wire:click="reaccionar({{ $post->id }}, 'like')">
-                                        <i class="fa-solid fa-heart"></i>
-                                        <span>Me gusta ({{ $post->reacciones->where('tipo', 'like')->count() }})</span>
-                                    </button>
-
-                                    <!-- Botón Comentar -->
-                                    <button
-                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-4 py-2
-               transition
-               {{ $post->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()
-                   ? 'bg-gray-500 text-white hover:bg-gray-600'
-                   : 'bg-gray-100 text-gray-700 hover:bg-gray-300' }}"
-                                        wire:click="abrirModalComentario({{ $post->id }})">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-3 py-2 sm:px-4 sm:py-2 transition {{ $post->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()? 'bg-red-500 text-white': 'bg-gray-100 text-gray-700 hover:bg-gray-300' }}"
+                                        wire:click="reaccionar({{ $post->id }}, 'like')"> <i
+                                            class="fa-solid fa-heart"></i> <span class="text-xs sm:text-sm">Me gusta
+                                            ({{ $post->reacciones->where('tipo', 'like')->count() }})
+                                        </span>
+                                    </button> <!-- Comentar --> <button
+                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-3 py-2 sm:px-4 sm:py-2 transition {{ $post->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()? 'bg-gray-500 text-white hover:bg-gray-600': 'bg-gray-100 text-gray-700 hover:bg-gray-300' }}"
+                                        wire:click="abrirModalComentario({{ $post->id }})"> <svg class="w-4 h-4"
+                                            fill="currentColor" viewBox="0 0 20 20">
                                             <path
                                                 d="M18 10c0 3.866-3.582 7-8 7a8.97 8.97 0 01-4-.923L2 17l.923-4A8.97 8.97 0 012 10c0-3.866 3.582-7 8-7s8 3.134 8 7z" />
-                                        </svg>
-                                        <span>Comentar ({{ $post->comentarios->where('contenido', '!=', null)->count() }})</span>
-                                    </button>
-
-                                    <!-- Botón Reportar -->
-                                    <button
-                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-4 py-2
-               transition
-               {{ $post->reacciones->where('tipo', 'report')->where('user_id', auth()->id())->count()
-                   ? 'bg-gray-500 text-white hover:bg-gray-600'
-                   : 'bg-gray-100 text-gray-700 hover:bg-gray-300' }}">
+                                        </svg> <span class="text-xs sm:text-sm">Comentar
+                                            ({{ $post->comentarios->where('contenido', '!=', null)->count() }})</span>
+                                    </button> <!-- Reportar --> <button
+                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-3 py-2 sm:px-4 sm:py-2 transition {{ $post->reacciones->where('tipo', 'report')->where('user_id', auth()->id())->count()? 'bg-gray-500 text-white hover:bg-gray-600': 'bg-gray-100 text-gray-700 hover:bg-gray-300' }}">
                                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                             <path
                                                 d="M8.257 3.099c.765-1.36 2.72-1.36 3.485 0l6.518 11.593c.75 1.334-.213 2.992-1.742 2.992H3.48c-1.53 0-2.492-1.658-1.742-2.992L8.257 3.1zM11 14a1 1 0 11-2 0 1 1 0 012 0zm-1-7a1 1 0 00-.993.883L9 8v3a1 1 0 001.993.117L11 11V8a1 1 0 00-1-1z" />
-                                        </svg>
-                                        <span>Reportar</span>
-                                    </button>
+                                        </svg> <span class="text-xs sm:text-sm">Reportar</span> </button>
+                                    {{-- botones --}}
                                 </div>
-
-                                {{-- botones --}}
-
-
                             </div>
                         </div>
                     </div>
+
+                    <!-- Mobile Card -->
+                    <div class="sm:hidden w-full mb-4 bg-white rounded-lg shadow-md">
+    <div class="flex items-center space-x-3 p-3">
+        <!-- Avatar -->
+        <div class="h-10 w-10 rounded-full overflow-hidden bg-c-pri flex items-center justify-center font-bold text-white">
+            @if ($post->user->profile_photo_path)
+                <img src="{{ asset('storage/' . $post->user->profile_photo_path) }}"
+                     alt="{{ $post->user->name }}"
+                     class="w-full h-full object-cover">
+            @else
+                <span class="text-darkblue">{{ Str::upper(Str::substr($post->user->name ?? 'AN', 0, 2)) }}</span>
+            @endif
+        </div>
+
+        <!-- Nombre y fecha -->
+        <div class="flex flex-col">
+            <p class="text-sm font-medium text-gray-900 hover:text-c-pri transition cursor-pointer">
+                {{ $post->user->name ?? 'Anónimo' }} {{ $post->user->apellido ?? '' }}
+            </p>
+            <p class="text-xs text-gray-500">{{ $post->created_at->diffForHumans() }}</p>
+        </div>
+    </div>
+
+    @if ($post->contenidoPost)
+        <div class="text-gray-700 whitespace-pre-line px-3 pb-3">
+            {!! preg_replace(
+                '/(https?:\/\/[^\s]+)/',
+                '<a href="$1" target="_blank" class="text-blue-600 hover:underline">$1</a>',
+                e($post->contenidoPost),
+            ) !!}
+        </div>
+    @endif
+
+    @if ($post->imagenPost)
+        <div class="w-full h-[400px] bg-black relative overflow-hidden">
+            <img src="{{ Storage::url($post->imagenPost) }}" alt="Post"
+                 class="w-full h-full object-cover">
+        </div>
+    @endif
+
+    {{-- Botones Mobile --}}
+    <div class="flex justify-around items-center py-2 bg-white border-t border-gray-200 rounded-b-lg">
+        <!-- Me gusta -->
+        <button wire:click="reaccionar({{ $post->id }}, 'like')"
+                class="flex-1 flex justify-center items-center space-x-1 text-gray-600 hover:text-c-pri
+                {{ $post->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()? 'text-red-500 font-bold': '' }}">
+            <i class="fa-solid fa-heart"></i>
+            <span class="text-xs">{{ $post->reacciones->where('tipo', 'like')->count() }} Me gusta</span>
+        </button>
+
+        <!-- Comentar -->
+        <button wire:click="abrirModalComentario({{ $post->id }})"
+                class="flex-1 flex justify-center items-center space-x-1 text-gray-600 hover:text-c-pri
+                {{ $post->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()? 'text-blue-500 font-bold': '' }}">
+            <i class="fa-solid fa-comment"></i>
+            <span class="text-xs">{{ $post->comentarios->where('contenido', '!=', null)->count() }} Comentar</span>
+        </button>
+
+        <!-- Reportar -->
+        <button wire:click="reportar({{ $post->id }})"
+                class="flex-1 flex justify-center items-center space-x-1 text-gray-600 hover:text-c-pri">
+            <i class="fa-solid fa-flag"></i>
+            <span class="text-xs">Reportar</span>
+        </button>
+    </div>
+</div>
+
                 @endforeach
-
-                {{-- Loading indicator cuando se están cargando más posts --}}
-                @if ($loading)
-                    {{-- mostrar un spinner aquí y un esqueleto de carga --}}
-                    <div class="mt-6 flex justify-center">
-                        <div class="w-10 h-10 border-4 border-c-pri border-t-transparent rounded-full animate-spin">
-                        </div>
-                    </div>
-                @endif
-
-                {{-- Trigger para infinite scroll - solo mostrar si hay más contenido --}}
-                @if ($hasMore && !$loading)
-                    <div id="loadMoreTrigger" class="h-1"></div>
-                    {{-- mostrar un spinner aquí y un esqueleto de carga --}}
-                    <div class="mt-6 flex justify-center">
-                        <div class="w-10 h-10 border-4 border-c-pri border-t-transparent rounded-full animate-spin">
-                        </div>
-                    </div>
-                @endif
-
-                {{-- Mensaje cuando no hay más contenido --}}
-                @if (!$hasMore && $readyToLoad)
-                    <div class="flex justify-center mt-6 py-4">
-                        <p class="text-gray-500 text-sm">No hay más publicaciones para mostrar</p>
-                    </div>
-                @endif
             </div>
+
+            {{-- Loading indicator para infinite scroll --}}
+            @if ($loading)
+                <div class="mt-6 flex justify-center">
+                    <div class="w-10 h-10 border-4 border-c-pri border-t-transparent rounded-full animate-spin"></div>
+                </div>
+            @endif
+
+            @if ($hasMore && !$loading)
+                <div id="loadMoreTrigger" class="h-1"></div>
+            @endif
+
+            @if (!$hasMore && $readyToLoad)
+                <div class="flex justify-center mt-6 py-4">
+                    <p class="text-gray-500 text-sm">No hay más publicaciones para mostrar</p>
+                </div>
+            @endif
         @else
-            <!-- Skeleton inicial -->
-            {{-- mostrar un spinner aquí y un esqueleto de carga --}}
-            <div class="mt-6 flex justify-center">
-                <div class="w-10 h-10 border-4 border-c-pri border-t-transparent rounded-full animate-spin"></div>
-            </div>
-
-            {{-- Skeleton de publicaciones --}}
+            {{-- Skeleton inicial para Desktop y Mobile --}}
             <div class="mt-6 space-y-6">
                 @for ($i = 0; $i < 3; $i++)
-                    <div class="bg-white shadow rounded-lg p-6 animate-pulse">
+                    <!-- Desktop Skeleton -->
+                    <div class="hidden sm:block bg-white shadow rounded-lg p-6 animate-pulse">
                         <div class="flex items-start space-x-3">
-                            {{-- Avatar --}}
                             <div class="h-10 w-10 rounded-full bg-gray-300"></div>
-
                             <div class="flex-1 space-y-2">
-                                {{-- Nombre y fecha --}}
                                 <div class="h-3 bg-gray-300 rounded w-1/3"></div>
                                 <div class="h-2 bg-gray-200 rounded w-1/4"></div>
-
-                                {{-- Texto del post --}}
                                 <div class="h-3 bg-gray-200 rounded w-full"></div>
                                 <div class="h-3 bg-gray-200 rounded w-5/6"></div>
-
-                                {{-- Imagen --}}
                                 <div class="w-full aspect-square bg-gray-200 rounded-lg"></div>
-
-                                {{-- Reacciones --}}
-                                <div class="flex space-x-4 mt-3">
-                                    <div class="h-3 bg-gray-200 rounded w-12"></div>
-                                    <div class="h-3 bg-gray-200 rounded w-16"></div>
-                                    <div class="h-3 bg-gray-200 rounded w-14"></div>
-                                </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Skeleton -->
+                    <div class="sm:hidden w-full">
+                        <div class="w-full h-[400px] bg-gray-300 rounded-lg animate-pulse mb-2"></div>
+                        <div class="flex justify-around items-center py-2 bg-white border-t border-gray-200">
+                            <div class="h-4 w-16 bg-gray-300 rounded animate-pulse"></div>
+                            <div class="h-4 w-16 bg-gray-300 rounded animate-pulse"></div>
+                            <div class="h-4 w-16 bg-gray-300 rounded animate-pulse"></div>
                         </div>
                     </div>
                 @endfor
             </div>
-
         @endif
     </div>
+    {{-- feed --}}
+
 </div>
 
 @push('scripts')

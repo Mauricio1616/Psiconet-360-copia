@@ -3,13 +3,15 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Psiconet-360</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     {{-- <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> --}}
     <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>
     {{-- CSS principal --}}
-    <link rel="stylesheet" href="{{ asset('build/assets/app-rZrIxLzV.css') }}">
+    <link rel="stylesheet" href="{{ asset('build/assets/app-DdYRuEYL.css') }}">
 
     {{-- JS principal --}}
     <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
@@ -80,17 +82,27 @@
             </div>
         </div>
     </nav>
-    <!-- Layout fijo -->
+
+
+
+
+    {{-- navar cuando este modo movil al estilo de facebook --}}
+
+
     <div class="flex h-screen overflow-hidden">
 
-        <!-- Sidebar -->
-        @livewire('sidebar-layout')
+        <!-- Sidebar (solo visible en escritorio) -->
+        <div class="hidden sm:block w-64">
+            @livewire('sidebar-layout')
+        </div>
 
         <!-- Contenido dinámico -->
         <main class="flex-1 bg-gray-100 p-6 overflow-auto">
             {{ $slot }}
         </main>
     </div>
+
+
 
     @livewireScripts
     @stack('scripts')
