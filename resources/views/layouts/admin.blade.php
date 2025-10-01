@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? config('app.name') }}</title>
-    {{-- CSS principal --}}
-    <link rel="stylesheet" href="{{ asset('build/assets/app-rZrIxLzV.css') }}">
+  {{-- CSS principal --}}
+    <link rel="stylesheet" href="{{ asset('build/assets/app-C6b6ztwU.css') }}">
 
     {{-- JS principal --}}
     <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>

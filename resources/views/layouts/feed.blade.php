@@ -11,7 +11,7 @@
     {{-- <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> --}}
     <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>
     {{-- CSS principal --}}
-    <link rel="stylesheet" href="{{ asset('build/assets/app-DdYRuEYL.css') }}">
+    <link rel="stylesheet" href="{{ asset('build/assets/app-C6b6ztwU.css') }}">
 
     {{-- JS principal --}}
     <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
@@ -86,22 +86,27 @@
 
 
 
-    {{-- navar cuando este modo movil al estilo de facebook --}}
+   {{-- Navbar cuando esté en modo móvil --}}
+@livewire('est-nav-layout-mobile')
 
+{{-- Contenedor principal: sidebar escritorio + contenido --}}
+<div class="flex h-screen overflow-hidden">
 
-    <div class="flex h-screen overflow-hidden">
+    {{-- Sidebar: solo visible en escritorio --}}
+    <aside class="hidden sm:flex sm:w-100 bg-white text-c-pri flex-col rounded-xl shadow-sm border border-gray-200
+          transition hover:bg-gray-100">
+        @livewire('sidebar-layout')
+    </aside>
 
-        <!-- Sidebar (solo visible en escritorio) -->
-        <div class="hidden sm:block w-64">
-            @livewire('sidebar-layout')
-        </div>
-
-        <!-- Contenido dinámico -->
-        <main class="flex-1 bg-gray-100 p-6 overflow-auto">
-            {{ $slot }}
-        </main>
-    </div>
-
+    {{-- Contenido dinámico --}}
+    <main class="flex-1 bg-gray-100 overflow-auto">
+        {{ $slot }}
+    </main>
+    {{-- Contenido dinámico --}}
+    {{-- <main class="flex-1 bg-gray-100 p-6 overflow-auto">
+        {{ $slot }}
+    </main> --}}
+</div>
 
 
     @livewireScripts

@@ -102,71 +102,74 @@
 
                     <!-- Mobile Card -->
                     <div class="sm:hidden w-full mb-4 bg-white rounded-lg shadow-md">
-    <div class="flex items-center space-x-3 p-3">
-        <!-- Avatar -->
-        <div class="h-10 w-10 rounded-full overflow-hidden bg-c-pri flex items-center justify-center font-bold text-white">
-            @if ($post->user->profile_photo_path)
-                <img src="{{ asset('storage/' . $post->user->profile_photo_path) }}"
-                     alt="{{ $post->user->name }}"
-                     class="w-full h-full object-cover">
-            @else
-                <span class="text-darkblue">{{ Str::upper(Str::substr($post->user->name ?? 'AN', 0, 2)) }}</span>
-            @endif
-        </div>
+                        <div class="flex items-center space-x-3 p-3">
+                            <!-- Avatar -->
+                            <div
+                                class="h-10 w-10 rounded-full overflow-hidden bg-c-pri flex items-center justify-center font-bold text-white">
+                                @if ($post->user->profile_photo_path)
+                                    <img src="{{ asset('storage/' . $post->user->profile_photo_path) }}"
+                                        alt="{{ $post->user->name }}" class="w-full h-full object-cover">
+                                @else
+                                    <span
+                                        class="text-darkblue">{{ Str::upper(Str::substr($post->user->name ?? 'AN', 0, 2)) }}</span>
+                                @endif
+                            </div>
 
-        <!-- Nombre y fecha -->
-        <div class="flex flex-col">
-            <p class="text-sm font-medium text-gray-900 hover:text-c-pri transition cursor-pointer">
-                {{ $post->user->name ?? 'Anónimo' }} {{ $post->user->apellido ?? '' }}
-            </p>
-            <p class="text-xs text-gray-500">{{ $post->created_at->diffForHumans() }}</p>
-        </div>
-    </div>
+                            <!-- Nombre y fecha -->
+                            <div class="flex flex-col">
+                                <p class="text-sm font-medium text-gray-900 hover:text-c-pri transition cursor-pointer">
+                                    {{ $post->user->name ?? 'Anónimo' }} {{ $post->user->apellido ?? '' }}
+                                </p>
+                                <p class="text-xs text-gray-500">{{ $post->created_at->diffForHumans() }}</p>
+                            </div>
+                        </div>
 
-    @if ($post->contenidoPost)
-        <div class="text-gray-700 whitespace-pre-line px-3 pb-3">
-            {!! preg_replace(
-                '/(https?:\/\/[^\s]+)/',
-                '<a href="$1" target="_blank" class="text-blue-600 hover:underline">$1</a>',
-                e($post->contenidoPost),
-            ) !!}
-        </div>
-    @endif
+                        @if ($post->contenidoPost)
+                            <div class="text-gray-700 whitespace-pre-line px-3 pb-3">
+                                {!! preg_replace(
+                                    '/(https?:\/\/[^\s]+)/',
+                                    '<a href="$1" target="_blank" class="text-blue-600 hover:underline">$1</a>',
+                                    e($post->contenidoPost),
+                                ) !!}
+                            </div>
+                        @endif
 
-    @if ($post->imagenPost)
-        <div class="w-full h-[400px] bg-black relative overflow-hidden">
-            <img src="{{ Storage::url($post->imagenPost) }}" alt="Post"
-                 class="w-full h-full object-cover">
-        </div>
-    @endif
+                        @if ($post->imagenPost)
+                            <div class="w-full h-[400px] bg-black relative overflow-hidden">
+                                <img src="{{ Storage::url($post->imagenPost) }}" alt="Post"
+                                    class="w-full h-full object-cover">
+                            </div>
+                        @endif
 
-    {{-- Botones Mobile --}}
-    <div class="flex justify-around items-center py-2 bg-white border-t border-gray-200 rounded-b-lg">
-        <!-- Me gusta -->
-        <button wire:click="reaccionar({{ $post->id }}, 'like')"
-                class="flex-1 flex justify-center items-center space-x-1 text-gray-600 hover:text-c-pri
+                        {{-- Botones Mobile --}}
+                        <div
+                            class="flex justify-around items-center py-2 bg-white border-t border-gray-200 rounded-b-lg">
+                            <!-- Me gusta -->
+                            <button wire:click="reaccionar({{ $post->id }}, 'like')"
+                                class="flex-1 flex justify-center items-center space-x-1 text-gray-600 hover:text-c-pri
                 {{ $post->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()? 'text-red-500 font-bold': '' }}">
-            <i class="fa-solid fa-heart"></i>
-            <span class="text-xs">{{ $post->reacciones->where('tipo', 'like')->count() }} Me gusta</span>
-        </button>
+                                <i class="fa-solid fa-heart"></i>
+                                <span class="text-xs">{{ $post->reacciones->where('tipo', 'like')->count() }} Me
+                                    gusta</span>
+                            </button>
 
-        <!-- Comentar -->
-        <button wire:click="abrirModalComentario({{ $post->id }})"
-                class="flex-1 flex justify-center items-center space-x-1 text-gray-600 hover:text-c-pri
+                            <!-- Comentar -->
+                            <button wire:click="abrirModalComentario({{ $post->id }})"
+                                class="flex-1 flex justify-center items-center space-x-1 text-gray-600 hover:text-c-pri
                 {{ $post->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()? 'text-blue-500 font-bold': '' }}">
-            <i class="fa-solid fa-comment"></i>
-            <span class="text-xs">{{ $post->comentarios->where('contenido', '!=', null)->count() }} Comentar</span>
-        </button>
+                                <i class="fa-solid fa-comment"></i>
+                                <span class="text-xs">{{ $post->comentarios->where('contenido', '!=', null)->count() }}
+                                    Comentar</span>
+                            </button>
 
-        <!-- Reportar -->
-        <button wire:click="reportar({{ $post->id }})"
-                class="flex-1 flex justify-center items-center space-x-1 text-gray-600 hover:text-c-pri">
-            <i class="fa-solid fa-flag"></i>
-            <span class="text-xs">Reportar</span>
-        </button>
-    </div>
-</div>
-
+                            <!-- Reportar -->   
+                            <button wire:click="reportar({{ $post->id }})"
+                                class="flex-1 flex justify-center items-center space-x-1 text-gray-600 hover:text-c-pri">
+                                <i class="fa-solid fa-flag"></i>
+                                <span class="text-xs">Reportar</span>
+                            </button>
+                        </div>
+                    </div>
                 @endforeach
             </div>
 

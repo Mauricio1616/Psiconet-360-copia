@@ -1,12 +1,4 @@
 <div class="flex h-screen overflow-hidden ">
-    {{-- boton para ocultar --}}
-    {{-- <button>
-        <i class="fa-solid fa-bars text-2xl m-4 cursor-pointer"  wire:click="$toggle('togleNav')"></i>
-    </button> --}}
-
-
-
-    @if ($togleNav == true)
         <aside class="w-88 bg-white text-c-pri p-6 flex flex-col overflow-auto">
             <!-- Perfil -->
             <a href="{{ route('estudiante.perfil') }}" class="block">
@@ -43,5 +35,4 @@
                 © 2025 Psiconet-360
             </div>
         </aside>
-    @endif
 </div>

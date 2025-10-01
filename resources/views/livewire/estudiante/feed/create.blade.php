@@ -9,7 +9,7 @@
 
             <h2 class="text-xl font-bold text-gray-800 mb-4">Crear publicación</h2>
 
-            <form wire:submit.prevent="createPublicacion" class="space-y-4" x-data="{ vistaPrevia: null }">
+            <form wire:submit.prevent="createPublicacion" class="space-y-2" x-data="{ vistaPrevia: null }">
                 <!-- Campo de texto -->
                 <div class="relative">
                     <textarea wire:model.debounce.100ms="contenidoPost" rows="4"
@@ -28,19 +28,20 @@
 
                 <!-- Subir imagen -->
                 <div>
-                    <label class="block text-gray-600 mb-2">Imagen (opcional)</label>
+                    <label class="block text-gray-600 ">Imagen (opcional)</label>
 
                     <!-- Botón custom para subir -->
-                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:bg-gray-50 transition relative"
-                        @click="$refs.imagenInput.click()">
-                        <i class="fa-solid fa-image text-4xl text-c-pri mb-2"></i>
-                        <p class="text-gray-500">Haz clic para subir una imagen</p>
-                        <input type="file" wire:model="imagenPost" accept="image/*" x-ref="imagenInput"
-                            class="hidden @error('imagenPost') border-red-500 @enderror" @change="vistaPrevia = URL.createObjectURL($refs.imagenInput.files[0])">
-                        @error('imagenPost')
-                            <span class="text-red-500 text-sm">{{ $message }}</span>
-                        @enderror
-                    </div>
+                    <div class="border-2 border-dashed border-gray-300 rounded-md p-1 text-center cursor-pointer hover:bg-gray-50 transition relative"
+     @click="$refs.imagenInput.click()">
+    <i class="fa-solid fa-image text-2xl text-c-pri mb-1"></i>
+    <p class="text-xs text-gray-500">Subir imagen</p>
+    <input type="file" wire:model="imagenPost" accept="image/*" x-ref="imagenInput"
+           class="hidden @error('imagenPost') border-red-500 @enderror"
+           @change="vistaPrevia = URL.createObjectURL($refs.imagenInput.files[0])">
+    @error('imagenPost')
+        <span class="text-red-500 text-xs">{{ $message }}</span>
+    @enderror
+</div>
 
                     <!-- Vista previa -->
                     <template x-if="vistaPrevia">
