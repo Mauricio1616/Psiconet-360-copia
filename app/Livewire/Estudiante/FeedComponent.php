@@ -33,8 +33,6 @@ class FeedComponent extends Component
     public $selectedPost;
     public $comentario = '';
 
-    // botnoes
-  
 
     public function mount()
     {

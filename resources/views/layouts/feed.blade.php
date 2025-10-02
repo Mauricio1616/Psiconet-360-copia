@@ -17,7 +17,8 @@
     <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
     {{-- text necrita --}}
     <link rel="stylesheet" href="//unpkg.com/jodit@4.1.16/es2021/jodit.min.css">
-
+{{-- pwa --}}
+    @laravelPWA
     @livewireStyles
 </head>
 

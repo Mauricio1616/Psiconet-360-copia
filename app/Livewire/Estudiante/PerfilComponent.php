@@ -8,8 +8,15 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Storage;
-use Intervention\Image\Facades\Image;
+
+// modelo de publicaciones
+use App\Models\Publicacion;
+use App\Models\User;
+use App\Models\Comentario;
+use App\Models\Reaccion;
+
+
+
 
 class PerfilComponent extends Component
 {
@@ -121,7 +128,14 @@ class PerfilComponent extends Component
 
     public function render()
     {
-        return view('livewire.estudiante.perfil.index')
+        // mostrar las publicaciones del usuario
+        $user = Auth::user();
+        $publicaciones = Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])
+            ->where('user_id', $user->id)
+            ->latest()
+            ->get();
+
+        return view('livewire.estudiante.perfil.index', compact('publicaciones'))
             ->layout('layouts.feed')
             ->title('Perfil - Psiconet 360');
     }

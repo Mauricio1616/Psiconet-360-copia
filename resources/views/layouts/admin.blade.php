@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? config('app.name') }}</title>
-  {{-- CSS principal --}}
+    {{-- CSS principal --}}
     <link rel="stylesheet" href="{{ asset('build/assets/app-C6b6ztwU.css') }}">
 
     {{-- JS principal --}}
@@ -16,7 +16,8 @@
 
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
+    {{-- pwa --}}
+    @laravelPWA
     @livewireStyles
 </head>
 
@@ -56,8 +57,8 @@
     <div class="flex-1 flex flex-col">
 
         <!-- Navbar superior -->
-       {{-- @include('livewire.adm-nav-layout') --}}
-       <livewire:adm-nav-layout />
+        {{-- @include('livewire.adm-nav-layout') --}}
+        <livewire:adm-nav-layout />
 
         <!-- Contenido de página -->
         <main class="flex-1 p-4 md:p-6 overflow-y-auto">

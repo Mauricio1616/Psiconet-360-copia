@@ -16,6 +16,7 @@
         "livewire/livewire": "^3.6.4",
         "mantix/livewire-jodit-text-editor": "^1.6",
         "nesbot/carbon": "^3.10",
+        "silviolleite/laravelpwa": "^2.0",
         "spatie/laravel-image-optimizer": "^1.8",
         "spatie/laravel-permission": "^6.21"
     },
@@ -79,6 +80,6 @@
             "php-http/discovery": true
         }
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true
 }

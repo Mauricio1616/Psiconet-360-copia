@@ -111,4 +111,6 @@ class ConsultasComponent extends Component
         $this->openModal = false;
         $this->selectedConsulta = null;
     }
+    
+
 }

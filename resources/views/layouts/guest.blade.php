@@ -18,6 +18,8 @@
     <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    {{-- pwa --}}
+    @laravelPWA
 
     <!-- Styles -->
     @livewireStyles

@@ -59,3 +59,8 @@ Route::middleware([
     Route::get('/consultas', AdmConsultasComponent::class)->name('consultas');
     Route::get('/documentos-formales', DocumentosFormalesComponent::class)->name('documentos.formales');
 });
+// PWA offline
+
+Route::get('/offline', function () {
+    return view('offline');
+});
