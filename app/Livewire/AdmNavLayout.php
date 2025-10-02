@@ -21,12 +21,14 @@ class AdmNavLayout extends Component
 
     public function cargarNotificaciones(): void
     {
+        /*
         $user = Auth::user();
         if (!$user) {
             $this->unread = collect();
             $this->read = collect();
             return;
         }
+        */
 
         $allUnread = $user->unreadNotifications;
         $allRead = $user->readNotifications;
@@ -60,7 +62,7 @@ class AdmNavLayout extends Component
     {
         // quiero que me lleve a la ruta admin/consultas
 
-        return redirect()->route('admin.consultas'); 
+        return redirect()->route('admin.consultas');
 
 
         // $user = Auth::user();
