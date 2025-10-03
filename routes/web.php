@@ -3,12 +3,13 @@
 use Illuminate\Support\Facades\Route;
 use App\Livewire\AdminPanel;
 // estudiante
-use App\Livewire\Estudiante\FeedComponent;
-use App\Livewire\Estudiante\AmigosComponent;
-use App\Livewire\Estudiante\ConsultasComponent;
-use App\Livewire\Estudiante\BuscarAmigosComponent;
-use App\Livewire\Estudiante\DocumentoFormalComponent as EstudianteDocumentoFormalComponent;
-use App\Livewire\Estudiante\PerfilComponent;
+use App\Livewire\Estudiante\Feed;
+use App\Livewire\Estudiante\Amigos;
+use App\Livewire\Estudiante\Consultas;
+use App\Livewire\Estudiante\BuscarAmigos;
+use App\Livewire\Estudiante\DocumentoFormal as EstDocumentoFormal;
+use App\Livewire\Estudiante\Perfil;
+use App\Livewire\Estudiante\Biblioteca;
 // layouts
 use App\Livewire\EstMenuLayoutMobile;
 
@@ -30,13 +31,15 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ])-> prefix('estudiante')->name('estudiante.')->group(function () {
-    Route::get('/feed', FeedComponent::class)->name('feed');
-    Route::get('/amigos', AmigosComponent::class)->name('amigos');
-    Route::get('/consultas', ConsultasComponent::class)->name('consultas');
-    Route::get('/buscar-amigos', BuscarAmigosComponent::class)->name('buscar');
-    Route::get('/documentos-formales', EstudianteDocumentoFormalComponent::class)->name('documentos.formales');
-    Route::get('/perfil', PerfilComponent::class)->name('perfil');
+    Route::get('/feed', Feed::class)->name('feed');
+    Route::get('/amigos', Amigos::class)->name('amigos');
+    Route::get('/consultas', Consultas::class)->name('consultas');
+    Route::get('/buscar-amigos', BuscarAmigos::class)->name('buscar');
+    Route::get('/documentos-formales', EstDocumentoFormal::class)->name('documentos.formales');
+    Route::get('/perfil', Perfil::class)->name('perfil');
     Route::get('/menu', EstMenuLayoutMobile::class)->name('menu');
+    Route::get('/biblioteca', Biblioteca::class)->name('biblioteca');
+
 });
 
 Route::middleware([

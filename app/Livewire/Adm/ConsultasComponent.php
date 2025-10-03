@@ -6,6 +6,7 @@ use Livewire\Component;
 use App\Models\Consulta;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use App\Notifications\NuevaConsulta;
 
 class ConsultasComponent extends Component
 {
@@ -73,6 +74,20 @@ class ConsultasComponent extends Component
             ]);
 
             session()->flash('success', 'Respuesta enviada correctamente ✅');
+
+
+            // enviar notificación únicamente al estudiante que realizó la consulta
+            $this->selectedConsulta->user->notify(new NuevaConsulta($this->selectedConsulta));
+            // enviar notificación al usuario que realizó la consulta
+            $this->selectedConsulta->user->notify(new NuevaConsulta($this->selectedConsulta));
+        
+
+
+
+
+            // Reiniciar los campos del formulario después de enviar
+            $this->reset(['respuesta', 'estadoRespuesta']);
+
 
             $this->cerrarModal();
         }

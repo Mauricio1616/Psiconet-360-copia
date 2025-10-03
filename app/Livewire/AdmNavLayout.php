@@ -21,14 +21,14 @@ class AdmNavLayout extends Component
 
     public function cargarNotificaciones(): void
     {
-        /*
+
         $user = Auth::user();
         if (!$user) {
             $this->unread = collect();
             $this->read = collect();
             return;
         }
-        */
+
 
         $allUnread = $user->unreadNotifications;
         $allRead = $user->readNotifications;

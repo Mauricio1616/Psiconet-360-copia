@@ -18,7 +18,7 @@ use App\Models\Reaccion;
 
 
 
-class PerfilComponent extends Component
+class Perfil extends Component
 {
     use WithFileUploads;
 

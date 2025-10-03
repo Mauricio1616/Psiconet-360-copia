@@ -9,7 +9,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Notifications\NuevaConsulta;
 
-class ConsultasComponent extends Component
+class Consultas extends Component
 {
     public $userId;
     public $semestreActual;
@@ -111,6 +111,6 @@ class ConsultasComponent extends Component
         $this->openModal = false;
         $this->selectedConsulta = null;
     }
-    
+
 
 }

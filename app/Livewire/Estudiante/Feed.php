@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
 use Spatie\ImageOptimizer\OptimizerChainFactory;
 use Spatie\ImageOptimizer\Optimizers\Jpegoptim;
 
-class FeedComponent extends Component
+class Feed extends Component
 {
     use WithFileUploads;
 

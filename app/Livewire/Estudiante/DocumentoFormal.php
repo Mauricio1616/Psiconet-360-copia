@@ -2,11 +2,11 @@
 
 namespace App\Livewire\Estudiante;
 
-use App\Models\DocumentoFormal;
+use App\Models\DocumentoFormal as ModelDocumentoFormal;
 
 use Livewire\Component;
 
-class DocumentoFormalComponent extends Component
+class DocumentoFormal extends Component
 {
 
     public $openModal = false;
@@ -29,7 +29,7 @@ public $verDetalleId = null;
 
         // documentos formales con estado 'publicado'
 
-        $docs = DocumentoFormal::where('estadoDF', 'publicado')->latest()->get();
+        $docs = ModelDocumentoFormal::where('estadoDF', 'publicado')->latest()->get();
         return view('livewire.estudiante.documentoFormal.index', compact('docs'))
             ->layout('layouts.feed')
             ->title('Documentos Formales | Plataforma Estudiantes');
@@ -38,7 +38,7 @@ public $verDetalleId = null;
     // modal
     public function abrirModal($id)
     {
-        $doc = DocumentoFormal::findOrFail($id);
+        $doc = ModelDocumentoFormal::findOrFail($id);
         $user = $doc->user;
         $this->pdfUrl = \Storage::url($doc->documentoDF);
         // titulo y descripcion
