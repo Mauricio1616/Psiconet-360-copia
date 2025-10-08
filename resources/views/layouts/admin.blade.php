@@ -17,7 +17,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     {{-- pwa --}}
-    @laravelPWA
+    {{-- @laravelPWA --}}
     @livewireStyles
 </head>
 
@@ -47,12 +47,16 @@
                 class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-file-alt w-5"></i> Usuarios            </a> --}}
             @can('ver roles')
-<a href="{{ route('admin.roles') }}"
-                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                <i class="fas fa-file-alt w-5"></i> Roles
-            </a>
+                <a href="{{ route('admin.roles') }}"
+                    class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                    <i class="fas fa-file-alt w-5"></i> Roles
+                </a>
             @endcan
 
+            <a href="{{ route('admin.libros') }}"
+                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                <i class="fas fa-book w-5"></i> Biblioteca
+            </a>
         </nav>
         <form method="POST" action="{{ route('logout') }}" x-data class="p-4">
             @csrf

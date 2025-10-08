@@ -17,11 +17,10 @@ use App\Livewire\Adm\Consultas as AdmConsultas;
 use App\Livewire\Adm\DocumentosFormales as AdmDocumentosFormales;
 use App\Livewire\Adm\Estudiante as AdmEstudiante;
 use App\Livewire\Adm\Roles;
+use App\Livewire\Adm\Libro;
 
 // layouts
 use App\Livewire\EstMenuLayoutMobile;
-//admin
-
 
 
 Route::get('/', function () {
@@ -60,7 +59,9 @@ Route::middleware([
         Route::get('/consultas', AdmConsultas::class)->name('consultas');
         Route::get('/documentos-formales', AdmDocumentosFormales::class)->name('documentos.formales');
         Route::get('/roles', Roles::class)->name('roles');
+        Route::get('/libros', Libro::class)->name('libros');
     });
+
 
 // PWA offline
 Route::get('/offline', function () {
