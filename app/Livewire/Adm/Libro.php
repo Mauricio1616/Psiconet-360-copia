@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Livewire\Adm;
+
+use Livewire\Component;
+use App\Models\Libro as modelLibro;
+use Livewire\WithFileUploads;
+
+class Libro extends Component
+{
+    use WithFileUploads;
+
+    public $archivoLibro, $portadaLibro, $tituloLibro, $autorLibro, $categoriaLibro, $descripcionLibro, $estadoLibro;
+    public $openModalCreate = false;
+
+    public $categorias = [
+        'Educación',
+        'Psicología',
+        'Pedagogía',
+        'Tecnología',
+        'Ciencias Sociales',
+        'Lengua y Literatura',
+        'Matemáticas',
+        'Historia',
+        'Cultura y Sociedad',
+        'Infantil',
+        'Salud',
+        'Desarrollo Personal',
+        'Investigación',
+        'Arte y Creatividad',
+        'Cuentos y Relatos',
+        'Manualidades y Recursos Didácticos',
+    ];
+
+
+    public function render()
+    {
+        $libros = modelLibro::with('user')->orderBy('created_at', 'desc')->get();
+
+
+        return view('livewire.admin.biblioteca.index', compact('libros'))
+            ->layout('layouts.admin')
+            ->title('Biblioteca - Psiconet 360');
+    }
+
+    public function create()
+    {
+        $this->validate([
+            'tituloLibro'      => 'required|string|max:255',
+            'autorLibro'       => 'required|string|max:255',
+            'categoriaLibro'   => 'nullable|string|max:255',
+            'descripcionLibro' => 'nullable|string',
+            'estadoLibro'      => 'required|in:borrador,publicado,archivado',
+            'archivoLibro'     => 'required|file|mimes:pdf|max:10240', // 10 MB
+            'portadaLibro'     => 'nullable|image|max:2048', // 2 MB
+        ]);
+
+        $pdfPath   = $this->archivoLibro->store('biblioteca/libros', 'public');
+        $imagePath = $this->portadaLibro
+            ? $this->portadaLibro->store('biblioteca/portadas', 'public')
+            : null;
+
+        modelLibro::create([
+            'user_id'          => auth()->id(),
+            'tituloLibro'      => $this->tituloLibro,
+            'autorLibro'       => $this->autorLibro,
+            'categoriaLibro'   => $this->categoriaLibro,
+            'descripcionLibro' => $this->descripcionLibro,
+            'estadoLibro'      => $this->estadoLibro,
+            'archivoLibro'     => $pdfPath,
+            'portadaLibro'     => $imagePath,
+        ]);
+
+        session()->flash('success', '📚 Libro registrado correctamente.');
+        $this->reset([
+            'tituloLibro',
+            'autorLibro',
+            'categoriaLibro',
+            'descripcionLibro',
+            'estadoLibro',
+            'archivoLibro',
+            'portadaLibro',
+            'openModalCreate'
+        ]);
+    }
+
+    public function updateEstado($id, $nuevoEstado)
+    {
+        $libro = modelLibro::findOrFail($id);
+        $libro->estadoLibro = $nuevoEstado;
+        $libro->save();
+
+        session()->flash('success', 'Estado del libro actualizado correctamente ✅');
+    }
+}

@@ -16,6 +16,7 @@ use App\Livewire\EstMenuLayoutMobile;
 //RUTAS ADMIN
 use App\Livewire\Adm\ConsultasComponent as AdmConsultasComponent;
 use App\Livewire\Adm\DocumentosFormalesComponent;
+use App\Livewire\Adm\Libro;
 
 
 //admin
@@ -61,6 +62,8 @@ Route::middleware([
     Route::get('/estudiantes', EstudianteComponent::class)->name('estudiantes');
     Route::get('/consultas', AdmConsultasComponent::class)->name('consultas');
     Route::get('/documentos-formales', DocumentosFormalesComponent::class)->name('documentos.formales');
+    Route::get('/libros', Libro::class)->name('libros');
+
 });
 // PWA offline
 

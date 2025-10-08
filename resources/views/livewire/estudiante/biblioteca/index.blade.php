@@ -1,3 +1,58 @@
-<div>
-    {{-- To attain knowledge, add things every day; To attain wisdom, subtract things every day. --}}
+<div class="max-w-7xl mx-auto p-6">
+    {{-- Título --}}
+    <div class="text-center mb-8">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-indigo-800 mb-2">📚 Biblioteca Digital</h2>
+        <p class="text-gray-600 text-sm sm:text-base">
+            Explora nuestros libros y recursos digitales. Encuentra lo que buscas fácilmente.
+        </p>
+    </div>
+
+    {{-- Buscador --}}
+    <div class="flex justify-center mb-8">
+        <input type="text"
+               wire:model.live="search"
+               placeholder="Buscar por título, autor o categoría..."
+               class="w-full sm:w-96 px-4 py-2 border border-gray-300 rounded-lg shadow-sm
+                      focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+    </div>
+
+    {{-- Galería responsiva --}}
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+        @forelse ($libros as $libro)
+            <div class="relative group cursor-pointer border border-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition">
+                {{-- Portada --}}
+                @if($libro->portadaLibro)
+                    <img src="{{ Storage::url($libro->portadaLibro) }}" alt="{{ $libro->tituloLibro }}"
+                         class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105">
+                @else
+                    <div class="w-full h-64 flex items-center justify-center bg-gray-200 text-gray-700 font-bold">
+                        Sin Portada
+                    </div>
+                @endif
+
+                {{-- Overlay hover --}}
+                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50
+                            flex items-center justify-center opacity-0 group-hover:opacity-100
+                            transition duration-300">
+                    <button wire:click="abrirModal({{ $libro->id }})"
+                            class="text-white text-lg font-bold px-4 py-2 rounded-lg bg-indigo-600 bg-opacity-80 hover:bg-indigo-700 transition">
+                        Leer 👁
+                    </button>
+                </div>
+
+                {{-- Título --}}
+                <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 text-white
+                            text-sm font-semibold p-2 text-center truncate">
+                    {{ $libro->tituloLibro }}
+                </div>
+            </div>
+        @empty
+            <div class="col-span-full text-center text-gray-600 py-10">
+                No hay libros disponibles.
+            </div>
+        @endforelse
+    </div>
+
+    {{-- Modal para ver libro --}}
+    @include('livewire.estudiante.biblioteca.view')
 </div>

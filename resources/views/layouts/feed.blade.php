@@ -12,12 +12,13 @@
     <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>
     {{-- CSS principal --}}
     <link rel="stylesheet" href="{{ asset('build/assets/app-C6b6ztwU.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.2.12/pdfobject.min.js"></script>
 
     {{-- JS principal --}}
     <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
     {{-- text necrita --}}
     <link rel="stylesheet" href="//unpkg.com/jodit@4.1.16/es2021/jodit.min.css">
-{{-- pwa --}}
+    {{-- pwa --}}
     @laravelPWA
     @livewireStyles
 </head>
@@ -87,27 +88,28 @@
 
 
 
-   {{-- Navbar cuando esté en modo móvil --}}
-@livewire('est-nav-layout-mobile')
+    {{-- Navbar cuando esté en modo móvil --}}
+    @livewire('est-nav-layout-mobile')
 
-{{-- Contenedor principal: sidebar escritorio + contenido --}}
-<div class="flex h-screen overflow-hidden">
+    {{-- Contenedor principal: sidebar escritorio + contenido --}}
+    <div class="flex h-screen overflow-hidden">
 
-    {{-- Sidebar: solo visible en escritorio --}}
-    <aside class="hidden sm:flex sm:w-100 bg-white text-c-pri flex-col rounded-xl shadow-sm border border-gray-200
+        {{-- Sidebar: solo visible en escritorio --}}
+        <aside
+            class="hidden sm:flex sm:w-100 bg-white text-c-pri flex-col rounded-xl shadow-sm border border-gray-200
           transition hover:bg-gray-100">
-        @livewire('sidebar-layout')
-    </aside>
+            @livewire('sidebar-layout')
+        </aside>
 
-    {{-- Contenido dinámico --}}
-    <main class="flex-1 bg-gray-100 overflow-auto">
-        {{ $slot }}
-    </main>
-    {{-- Contenido dinámico --}}
-    {{-- <main class="flex-1 bg-gray-100 p-6 overflow-auto">
+        {{-- Contenido dinámico --}}
+        <main class="flex-1 bg-gray-100 overflow-auto">
+            {{ $slot }}
+        </main>
+        {{-- Contenido dinámico --}}
+        {{-- <main class="flex-1 bg-gray-100 p-6 overflow-auto">
         {{ $slot }}
     </main> --}}
-</div>
+    </div>
 
 
     @livewireScripts
