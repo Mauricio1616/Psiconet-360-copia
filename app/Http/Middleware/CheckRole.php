@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Auth;
 
+
+
 class CheckRole
 {
     /**
@@ -20,10 +22,10 @@ class CheckRole
             return redirect('/login');
         }
 
-        if (!Auth::user()->hasRole($role)) {
-            return redirect()->route('estudiante.feed')->with('error', 'No tienes permisos para acceder a esta página.');
+        if (!Auth::user()->hasAnyRole(['administrador', 'administrativo'])) {
+            return redirect()->route('estudiante.feed')
+                ->with('error', 'No tienes permisos para acceder a esta página✅.');
         }
-
         return $next($request);
     }
 }

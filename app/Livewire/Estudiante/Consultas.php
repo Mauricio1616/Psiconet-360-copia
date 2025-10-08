@@ -41,7 +41,9 @@ class Consultas extends Component
 
     public function render()
     {
-        $consultas = Consulta::where('userId', Auth::id())->get();
+        $consultas = Consulta::where('userId', Auth::id())->orderByRaw("CASE WHEN estadoConsulta = 'pendiente' THEN 0 ELSE 1 END")
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         return view('livewire.estudiante.consultas.index', ['consultas' => $consultas])
             ->layout('layouts.feed')
@@ -81,7 +83,7 @@ class Consultas extends Component
 
         $estadoConsulta = 'pendiente';
 
-       $consulta = Consulta::create([
+        $consulta = Consulta::create([
             'userId' => $this->userId,
             'semestreActual' => $this->semestreActual,
             'categoriaConsulta' => $this->categoriaConsulta,
@@ -91,9 +93,9 @@ class Consultas extends Component
             'confirmarConsulta' => $this->confirmarConsulta,
         ]);
         // ➜➜➜ ENVIAR NOTIFICACIÓN
-        $consulta->user->notify(new NuevaConsulta($consulta));
+        // $consulta->user->notify(new NuevaConsulta($consulta));
 
-        User::role(['administrador', 'administrativo'])->each(fn ($user) => $user->notify(new NuevaConsulta($consulta)));
+        User::role(['administrador', 'administrativo'])->each(fn($user) => $user->notify(new NuevaConsulta($consulta)));
 
         // Reiniciar los campos del formulario después de enviar
         $this->reset(['semestreActual', 'categoriaConsulta', 'detalleMotivo', 'estadoConsulta']);
@@ -104,13 +106,24 @@ class Consultas extends Component
     public function verDetalle($id)
     {
         $this->selectedConsulta = Consulta::find($id);
-        $this->openModal = true;
+
+        if ($this->selectedConsulta) {
+            // buscar la notificación relacionada con esta consulta
+            $notification = auth()->user()->unreadNotifications()
+                ->where('data->consulta_id', $id)
+                ->first();
+
+            if ($notification) {
+                $notification->markAsRead(); // marcar como leída
+            }
+
+            $this->openModal = true;
+        }
     }
+
     public function cerrarModal()
     {
         $this->openModal = false;
         $this->selectedConsulta = null;
     }
-
-
 }

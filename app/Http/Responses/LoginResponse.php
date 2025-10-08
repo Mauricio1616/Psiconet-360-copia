@@ -10,13 +10,13 @@ class LoginResponse implements LoginResponseContract
     {
         $user = $request->user();
 
-        if ($user->hasRole('administrador')) {
-            $home = route('admin.panel'); // Ruta del panel admin
-        } elseif ($user->hasRole('estudiante')) {
-            $home = route('estudiante.feed'); // Ruta del feed estudiante
-        } else {
-            $home = 'estudiante.feed'; // fallback
-        }
+        $home = match (true) {
+            $user->hasRole('administrador') => route('admin.panel'),
+            $user->hasRole('administrativo') => route('admin.panel'),
+            $user->hasRole('docente')       => route('docente.feed'),
+            $user->hasRole('estudiante')    => route('estudiante.feed'),
+            default                         => route('estudiante.feed'),
+        };
 
         return redirect()->intended($home);
     }

@@ -6,7 +6,7 @@ use App\Models\DocumentoFormal as ModelDocumentoFormal;
 
 use Livewire\Component;
 
-class DocumentoFormal extends Component
+class DocumentosFormales extends Component
 {
 
     public $openModal = false;

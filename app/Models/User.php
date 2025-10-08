@@ -20,6 +20,8 @@ class User extends Authenticatable
     use HasProfilePhoto;
     use Notifiable;
     use TwoFactorAuthenticatable;
+    protected $guard_name = 'web'; // ← Importante si usas Sanctum
+
 
     protected $fillable = [
         'name',

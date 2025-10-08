@@ -43,6 +43,16 @@
                 class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-file-alt w-5"></i> Documentos Formales
             </a>
+            {{-- <a href="{{ route('admin.documentos.formales') }}"
+                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                <i class="fas fa-file-alt w-5"></i> Usuarios            </a> --}}
+            @can('ver roles')
+<a href="{{ route('admin.roles') }}"
+                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                <i class="fas fa-file-alt w-5"></i> Roles
+            </a>
+            @endcan
+
         </nav>
         <form method="POST" action="{{ route('logout') }}" x-data class="p-4">
             @csrf
@@ -57,7 +67,6 @@
     <div class="flex-1 flex flex-col">
 
         <!-- Navbar superior -->
-        {{-- @include('livewire.adm-nav-layout') --}}
         <livewire:adm-nav-layout />
 
         <!-- Contenido de página -->

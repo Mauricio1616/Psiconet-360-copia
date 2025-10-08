@@ -8,7 +8,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Notifications\NuevaConsulta;
 
-class ConsultasComponent extends Component
+class Consultas extends Component
 {
     // modal
     public $selectedConsulta = null; // consulta seleccionada para el modal
@@ -78,9 +78,9 @@ class ConsultasComponent extends Component
 
             // enviar notificación únicamente al estudiante que realizó la consulta
             $this->selectedConsulta->user->notify(new NuevaConsulta($this->selectedConsulta));
-            // enviar notificación al usuario que realizó la consulta
-            $this->selectedConsulta->user->notify(new NuevaConsulta($this->selectedConsulta));
-        
+            // // enviar notificación al usuario que realizó la consulta
+            // $this->selectedConsulta->user->notify(new NuevaConsulta($this->selectedConsulta));
+
 
 
 

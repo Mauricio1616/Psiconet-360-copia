@@ -6,7 +6,7 @@ use Livewire\Component;
 use App\Models\DocumentoFormal;
 use Livewire\WithFileUploads;
 
-class DocumentosFormalesComponent extends Component
+class DocumentosFormales extends Component
 {
     use WithFileUploads;
 

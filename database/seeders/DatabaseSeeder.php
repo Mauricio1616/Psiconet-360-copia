@@ -15,12 +15,5 @@ class DatabaseSeeder extends Seeder
     {
         // Ejecutar seeder de roles y permisos
         $this->call(RolesAndPermissionsSeeder::class);
-
-        // User::factory(10)->create();
-
-        // User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
     }
 }

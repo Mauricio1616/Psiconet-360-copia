@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 
 use Livewire\Component;
 
-class EstudianteComponent extends Component
+class Estudiante extends Component
 {
     // modal
     public $openModal = false;
