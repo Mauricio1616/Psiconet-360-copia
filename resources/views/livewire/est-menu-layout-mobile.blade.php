@@ -45,6 +45,11 @@
                         'label' => 'Documentos',
                         'color' => 'bg-indigo-100 text-indigo-600',
                     ],
+                    'estudiante.biblioteca' => [
+                        'icon' => 'fa-book',
+                        'label' => 'Biblioteca',
+                        'color' => 'bg-indigo-100 text-indigo-600',
+                    ],
                 ];
             @endphp
 

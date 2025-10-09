@@ -12,12 +12,9 @@
     <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>
-
-
-
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     {{-- pwa --}}
-    {{-- @laravelPWA --}}
+    @laravelPWA
     @livewireStyles
 </head>
 

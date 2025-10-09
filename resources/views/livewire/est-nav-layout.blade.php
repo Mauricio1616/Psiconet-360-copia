@@ -26,7 +26,7 @@
                         <span class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full ring-2 ring-white"></span>
                     </button>
 
-                    {{-- campana y menu --}}
+                    {{-- Campana y menú --}}
                     <div class="relative">
                         <!-- Botón campana -->
                         <button wire:click="toggleDropdown"
@@ -43,21 +43,34 @@
 
                         <!-- Dropdown Notificaciones -->
                         @if ($openDropdown)
+                            <!-- Fondo oscuro (solo móvil) -->
+                            <div class="fixed inset-0 bg-black bg-opacity-40 z-40 sm:hidden"
+                                wire:click="toggleDropdown"></div>
+
+                            <!-- Panel -->
                             <div
-                                class="absolute right-0 mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
-                                <div class="p-3">
+                                class="fixed sm:absolute right-0 top-0 sm:top-auto sm:mt-2 w-full sm:w-80 h-full sm:h-auto bg-white border border-gray-200 rounded-none sm:rounded-lg shadow-lg z-50 transition-all duration-300">
+                                <div class="p-3 flex justify-between items-center border-b border-gray-200">
                                     <h2 class="text-base font-semibold">🔔 Notificaciones</h2>
+
+                                    <!-- Botón cerrar -->
+                                    <button class="sm:hidden text-gray-500 hover:text-gray-800"
+                                        wire:click="toggleDropdown">
+                                        ✖
+                                    </button>
                                 </div>
 
                                 @if ($allNotifications->isEmpty())
-                                    <p class="text-gray-500 text-sm px-3 pb-3">No tienes notificaciones pendientes.</p>
+                                    <p class="text-gray-500 text-sm px-3 pb-3">
+                                        No tienes notificaciones pendientes.
+                                    </p>
                                 @else
-                                    <ul class="max-h-60 overflow-y-auto divide-y divide-gray-200">
+                                    <ul
+                                        class="max-h-[calc(100vh-80px)] sm:max-h-60 overflow-y-auto divide-y divide-gray-200">
                                         @foreach ($allNotifications as $notification)
                                             <li wire:click="mostrarRespuesta('{{ $notification->id }}')"
                                                 class="px-3 py-2 text-sm cursor-pointer hover:bg-gray-50
-            {{ is_null($notification->read_at) ? 'bg-blue-50 font-semibold' : 'text-gray-500' }}">
-
+                            {{ is_null($notification->read_at) ? 'bg-blue-50 font-semibold' : 'text-gray-500' }}">
                                                 <b>Respuesta a su consulta:</b>
                                                 {{ $notification->data['mensaje'] ?? 'Tienes una nueva consulta respondida' }}
                                                 <br>
@@ -66,12 +79,13 @@
                                             </li>
                                         @endforeach
                                     </ul>
-
                                 @endif
                             </div>
                         @endif
                     </div>
-                    {{-- campana y menu --}}
+                    {{-- Fin campana y menú --}}
+
+
 
 
                     <div class="relative" x-data="{ open: false }">
