@@ -5,7 +5,17 @@
     @include('livewire.estudiante.documentoFormal.viewPdf')
     @include('livewire.estudiante.documentoFormal.viewTextCompleto')
     {{-- Contenido principal --}}
-    <h2 class="text-2xl font-bold text-indigo-800 mb-8 text-center">Repositorio de Documentos de Psicología</h2>
+    <div class="text-center mb-12 px-4 sm:px-0">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-indigo-700 mb-4 drop-shadow-md">
+            Repositorio de Documentos de Psicología
+        </h2>
+        <p class="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto">
+            Encuentra artículos, investigaciones, guías y material académico de psicología organizados para tu consulta.
+            Explora recursos confiables que te ayudarán a profundizar en tus estudios y proyectos.
+        </p>
+    </div>
+
+
 
 
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-6">
