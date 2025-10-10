@@ -2,15 +2,17 @@
 
 namespace App\Livewire\Adm;
 
-use Illuminate\Support\Facades\Auth;
 use App\Models\User;
-use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Hash;
+use Livewire\WithFileUploads;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\UsersImport;
 
 use Livewire\Component;
 
 class Estudiante extends Component
 {
+    use WithFileUploads;
     // modal
     public $openModal = false;
     // Campos del formulario
@@ -20,6 +22,13 @@ class Estudiante extends Component
     public $email;
     public $registroUniversitario;
     public $numeroCi;
+
+    // registro Masivo
+    public $openModalMasivo = false;
+    public $archivoExcel;
+    public $errores = []; // declaras esta propiedad en tu componente
+
+
     public function render()
     {
 
@@ -32,7 +41,7 @@ class Estudiante extends Component
     }
 
     // registrar estudiante
-     public function registrarEstudiante()
+    public function registrarEstudiante()
     {
         // Validaciones
         $this->validate([
@@ -63,5 +72,32 @@ class Estudiante extends Component
 
         // Resetear campos y cerrar modal
         $this->reset(['name', 'apellido', 'numWhatsapp', 'email', 'registroUniversitario', 'numeroCi', 'openModal']);
+    }
+    // registro masivo
+    public function abrirModalMasivo()
+    {
+        $this->reset('archivoExcel');
+        $this->openModalMasivo = true;
+    }
+    public function cerrarModalMasivo()
+    {
+        $this->openModalMasivo = false;
+    }
+    public function importar()
+    {
+        $this->validate([
+            'archivoExcel' => 'required|mimes:xlsx,xls',
+        ]);
+
+        $import = new UsersImport();
+        Excel::import($import, $this->archivoExcel->getRealPath());
+
+        // Guardar los errores del import en tu propiedad Livewire
+        $this->errores = $import->errores;
+
+        // Mensaje de éxito solo si no hay errores
+        if (empty($this->errores)) {
+            session()->flash('success', 'Usuarios importados correctamente.');
+        }
     }
 }

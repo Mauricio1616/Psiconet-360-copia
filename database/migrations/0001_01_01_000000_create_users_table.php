@@ -16,9 +16,13 @@ return new class extends Migration
             $table->string('name');
             $table->string('apellido');
             $table->string('numWhatsapp')->nullable();
-            $table->string('email')->unique();
+            $table->string('email')->nullable();
             $table->string('registroUniversitario')->unique();
             $table->string('numeroCi')->unique();
+            $table->string('genero')->nullable();
+            $table->string('fechaNacimiento')->nullable();
+            $table->string('presentacion')->nullable();
+
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();

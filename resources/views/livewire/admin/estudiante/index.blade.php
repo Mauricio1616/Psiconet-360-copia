@@ -1,6 +1,7 @@
 <div class=" mx-auto px-4 sm:px-12 lg:px-8 mt-6">
     @include('components.alert')
     @include('livewire.admin.estudiante.create')
+    @include('livewire.admin.estudiante.createMasivo')
     <h1 class="text-2xl font-bold text-gray-800 mb-6">Gestión de Estudiantes</h1>
     <!-- Botones de acción -->
     <div class="flex justify-end mb-4 space-x-3">
@@ -11,7 +12,8 @@
         </a>
 
         <!-- Registro masivo -->
-        <a class="cursor-pointer bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition transform hover:scale-110">
+        <a wire:click="abrirModalMasivo"
+            class="cursor-pointer bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition transform hover:scale-110 inline-block">
             Registro Masivo
         </a>
     </div>

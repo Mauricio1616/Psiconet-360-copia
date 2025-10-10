@@ -1,0 +1,85 @@
+@if ($openModalMasivo)
+    <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+        <div class="bg-white w-11/12 md:w-2/3 lg:w-1/2 xl:w-2/5 p-8 rounded-2xl shadow-2xl relative">
+            <button wire:click="$set('openModalMasivo', false)"
+                class="absolute top-3 right-3 text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+
+            <h2 class="text-2xl font-bold mb-4 text-gray-800 text-center">
+                📥 Importar Usuarios (Rol Estudiante)
+            </h2>
+
+            <div class="bg-blue-50 border-l-4 border-blue-400 text-blue-800 p-4 rounded-md mb-6">
+                <p class="font-semibold mb-2">Instrucciones para el archivo Excel:</p>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                    <li>El archivo debe tener formato <strong>.xlsx</strong>, <strong>.xls</strong> o
+                        <strong>.csv</strong>.
+                    </li>
+                    <li>Incluye en la primera fila los siguientes encabezados (exactamente con estos nombres):</li>
+                </ul>
+                <div class="bg-white border border-blue-300 p-3 mt-2 rounded text-sm font-mono overflow-x-auto">
+                    nombre | apellido | whatsapp | email | registroUniversitario | numeroCi
+                </div>
+                <p class="text-xs text-gray-600 mt-2">
+                    ⚠️ Asegúrate de que cada columna tenga los datos correctos. Todos los usuarios se registrarán con el
+                    rol <strong>Estudiante</strong>.
+                </p>
+            </div>
+
+            @if (!empty($errores))
+                <div class="bg-red-100 text-red-700 p-4 rounded mb-4">
+                    <h3 class="font-bold mb-3">Errores en la importación:</h3>
+                    <ul class="list-disc list-inside space-y-2">
+                        @foreach ($errores as $error)
+                            @php
+                                // Separar mensaje del JSON si lo tiene
+                                preg_match('/^(.*?):\s*(\{.*\})$/', $error, $matches);
+                                $tipoError = $matches[1] ?? $error;
+                                $json = $matches[2] ?? null;
+                                $data = $json ? json_decode($json, true) : null;
+                            @endphp
+
+                            @if ($data)
+                                <li>
+                                    <strong>{{ $tipoError }}:</strong><br>
+                                    Nombre: {{ $data['nombre'] ?? 'N/A' }} <br>
+                                    Apellido: {{ $data['apellido'] ?? 'N/A' }} <br>
+                                    WhatsApp: {{ $data['whatsapp'] ?? 'N/A' }} <br>
+                                    Email: {{ $data['email'] ?? 'N/A' }} <br>
+                                    Registro: {{ $data['registrouniversitario'] ?? 'N/A' }} <br>
+                                    Número CI: {{ $data['numeroci'] ?? 'N/A' }}
+                                </li>
+                            @else
+                                <li>{{ $error }}</li>
+                            @endif
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+
+
+
+            <form wire:submit.prevent="importar" class="space-y-6">
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">Seleccionar archivo Excel</label>
+                    <input type="file" wire:model="archivoExcel" accept=".xlsx, .csv, .xls"
+                        class="w-full border border-gray-300 p-3 rounded-md focus:ring focus:ring-blue-200">
+                    @error('archivoExcel')
+                        <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="flex justify-end space-x-3">
+                    <button type="button" wire:click="$set('openModalMasivo', false)"
+                        class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 py-2 rounded-lg font-semibold">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-semibold">
+                        Importar Excel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+@endif

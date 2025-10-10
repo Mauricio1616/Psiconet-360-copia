@@ -31,6 +31,11 @@ class User extends Authenticatable
         'password',
         'registroUniversitario',
         'numeroCi',
+        'genero',
+        'fechaNacimiento',
+        'presentacion',
+        'profile_photo_path',
+        'portada_photo_path',
     ];
 
     public function consultas()

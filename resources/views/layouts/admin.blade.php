@@ -28,10 +28,6 @@
                 class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-tachometer-alt w-5"></i> Dashboard
             </a>
-            <a href="{{ route('admin.estudiantes') }}"
-                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                <i class="fas fa-user-graduate w-5"></i> Estudiantes
-            </a>
             <a href="{{ route('admin.consultas') }}"
                 class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-file-alt w-5"></i> Consultas
@@ -39,6 +35,15 @@
             <a href="{{ route('admin.documentos.formales') }}"
                 class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-file-alt w-5"></i> Documentos Formales
+            </a>
+            <a href="{{ route('admin.libros') }}"
+                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                <i class="fas fa-book w-5"></i> Biblioteca
+            </a>
+
+            <a href="{{ route('admin.estudiantes') }}"
+                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                <i class="fas fa-user-graduate w-5"></i> Estudiantes
             </a>
             {{-- <a href="{{ route('admin.documentos.formales') }}"
                 class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
@@ -50,10 +55,7 @@
                 </a>
             @endcan
 
-            <a href="{{ route('admin.libros') }}"
-                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                <i class="fas fa-book w-5"></i> Biblioteca
-            </a>
+
         </nav>
         <form method="POST" action="{{ route('logout') }}" x-data class="p-4">
             @csrf
