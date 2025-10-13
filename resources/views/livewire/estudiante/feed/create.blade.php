@@ -1,7 +1,6 @@
 @if ($openModal)
-   <div class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
-    <div
-        class="bg-white rounded-none md:rounded-2xl shadow-lg w-full h-full md:h-auto md:max-w-lg p-6 relative overflow-y-auto">
+<div class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+    <div class="bg-white rounded-none md:rounded-2xl shadow-lg w-full h-full md:h-auto md:max-w-lg p-6 relative overflow-y-auto">
 
         <!-- Botón cerrar -->
         <button wire:click="cerrarModal"
@@ -11,7 +10,7 @@
 
         <h2 class="text-xl font-bold text-gray-800 mb-4">Crear publicación</h2>
 
-        <form wire:submit.prevent="createPublicacion" class="space-y-2" x-data="{ vistaPrevia: null }">
+        <form wire:submit.prevent="createPublicacion" class="space-y-2">
             <!-- Campo de texto -->
             <div class="relative">
                 <textarea wire:model.debounce.100ms="contenidoPost" rows="4"
@@ -37,25 +36,24 @@
                     <i class="fa-solid fa-image text-2xl text-c-pri mb-1"></i>
                     <p class="text-xs text-gray-500">Subir imagen</p>
                     <input type="file" wire:model="imagenPost" accept="image/*" x-ref="imagenInput"
-                        class="hidden @error('imagenPost') border-red-500 @enderror"
-                        @change="vistaPrevia = URL.createObjectURL($refs.imagenInput.files[0])">
+                        class="hidden @error('imagenPost') border-red-500 @enderror">
                     @error('imagenPost')
                         <span class="text-red-500 text-xs">{{ $message }}</span>
                     @enderror
                 </div>
 
-                <!-- Vista previa -->
-                <template x-if="vistaPrevia">
+                <!-- Vista previa usando Livewire -->
+                @if ($imagenPost)
                     <div class="mt-4 relative">
-                        <img :src="vistaPrevia" alt="Vista previa"
+                        <img src="{{ $imagenPost->temporaryUrl() }}" alt="Vista previa"
                             class="w-full aspect-square object-cover rounded-lg shadow">
                         <!-- Botón para quitar imagen -->
-                        <button type="button" @click="vistaPrevia = null; $refs.imagenInput.value = ''"
+                        <button type="button" wire:click="$set('imagenPost', null)"
                             class="absolute top-2 right-2 bg-black bg-opacity-60 text-white rounded-full px-2 py-1 text-xs">
                             ✕
                         </button>
                     </div>
-                </template>
+                @endif
             </div>
 
             <!-- Botón publicar -->
@@ -66,5 +64,4 @@
         </form>
     </div>
 </div>
-
 @endif

@@ -44,7 +44,7 @@
                     <!-- Botón (sin acción por ahora) -->
                      <button
                     class="mt-4 w-full bg-c-pri text-white font-medium px-4 py-2 rounded-xl hover:bg-opacity-90 transition">
-                    Agregar Amigo
+                    Seguir
                 </button>
                 </div>
             </div>

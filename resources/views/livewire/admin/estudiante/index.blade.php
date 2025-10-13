@@ -1,59 +1,75 @@
-<div class=" mx-auto px-4 sm:px-12 lg:px-8 mt-6">
+<div class="p-6 space-y-6">
     @include('components.alert')
     @include('livewire.admin.estudiante.create')
     @include('livewire.admin.estudiante.createMasivo')
-    <h1 class="text-2xl font-bold text-gray-800 mb-6">Gestión de Estudiantes</h1>
-    <!-- Botones de acción -->
-    <div class="flex justify-end mb-4 space-x-3">
-        <!-- Registrar estudiante individual -->
-        <a wire:click="$set('openModal', true)"
-            class="cursor-pointer bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition transform hover:scale-110">
-            Registrar Estudiante
-        </a>
 
-        <!-- Registro masivo -->
-        <a wire:click="abrirModalMasivo"
-            class="cursor-pointer bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition transform hover:scale-110 inline-block">
-            Registro Masivo
-        </a>
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b pb-3 mb-4">
+        <!-- Título y descripción -->
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <i class="fa-solid fa-graduation-cap text-indigo-600"></i>
+                Gestión de Estudiantes
+            </h1>
+            <p class="text-gray-500 text-sm">Administra los estudiantes del sistema.</p>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="flex gap-2">
+            <button wire:click="$set('openModal', true)"
+                class="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg shadow hover:bg-indigo-700 transition">
+                <i class="fa-solid fa-user-plus"></i>
+                <span class="hidden sm:inline">Registrar Estudiante</span>
+            </button>
+
+            <button wire:click="abrirModalMasivo"
+                class="flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg shadow hover:bg-green-700 transition">
+                <i class="fa-solid fa-users"></i>
+                <span class="hidden sm:inline">Registro Masivo</span>
+            </button>
+        </div>
     </div>
 
-    <!-- Tabla de usuarios -->
-    <table class="min-w-full divide-y divide-gray-200 rounded-lg shadow">
-        <thead class="bg-gray-50">
-            <tr>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">#</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nombre</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Registro</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
-            </tr>
-        </thead>
-
-        <tbody class="bg-white divide-y divide-gray-200">
-            @foreach ($usuarios as $index => $row)
-                <tr class="hover:bg-gray-50 transition-colors">
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ $index + 1 }}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $row->name }}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $row->registroUniversitario }}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $row->email }}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm space-x-3">
-                        {{-- Editar (icono lápiz) --}}
-                        <a href=""
-                            class="text-indigo-600 hover:text-indigo-900 transition transform hover:scale-110"
-                            title="Editar">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                        </a>
-
-                        {{-- Eliminar (icono basura) --}}
-                        <button onclick="confirmDelete({{ $row->id }})"
-                            class="text-red-600 hover:text-red-900 transition transform hover:scale-110"
-                            title="Eliminar">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </td>
+    <!-- Tabla Estudiantes -->
+    <div class="bg-white shadow-lg rounded-xl overflow-hidden border border-gray-100">
+        <table class="min-w-full text-sm text-left text-gray-700">
+            <thead class="bg-gray-50 border-b border-gray-200">
+                <tr>
+                    <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider w-16">#</th>
+                    <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Nombre</th>
+                    <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Registro</th>
+                    <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Email</th>
+                    <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider text-center w-32">Acciones</th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
+            </thead>
+
+            <tbody class="divide-y divide-gray-100">
+                @forelse($usuarios as $index => $estudiante)
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-6 py-4 font-medium text-gray-800">{{ $index + 1 }}</td>
+                        <td class="px-6 py-4 text-gray-900">{{ $estudiante->name }}</td>
+                        <td class="px-6 py-4 text-gray-600">{{ $estudiante->registroUniversitario }}</td>
+                        <td class="px-6 py-4 text-gray-600">{{ $estudiante->email }}</td>
+                        <td class="px-6 py-4 text-center space-x-3">
+                            <button class="text-blue-600 hover:text-blue-800 transition transform hover:scale-110"
+                                title="Editar">
+                                <i class="fa-solid fa-pen-to-square text-lg"></i>
+                            </button>
+                            <button onclick="confirmDelete({{ $estudiante->id }})"
+                                class="text-red-600 hover:text-red-800 transition transform hover:scale-110"
+                                title="Eliminar">
+                                <i class="fa-solid fa-trash-can text-lg"></i>
+                            </button>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="text-center py-6 text-gray-500 italic">
+                            No hay estudiantes registrados.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 </div>

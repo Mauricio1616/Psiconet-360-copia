@@ -25,11 +25,11 @@
                         'label' => 'Muro',
                         'color' => 'bg-blue-100 text-blue-600',
                     ],
-                    'estudiante.amigos' => [
-                        'icon' => 'fa-user-friends',
-                        'label' => 'Amigos',
-                        'color' => 'bg-green-100 text-green-600',
-                    ],
+                    // 'estudiante.amigos' => [
+                    //     'icon' => 'fa-user-friends',
+                    //     'label' => 'Amigos',
+                    //     'color' => 'bg-green-100 text-green-600',
+                    // ],
                     'estudiante.buscar' => [
                         'icon' => 'fa-magnifying-glass',
                         'label' => 'Buscar amigos',

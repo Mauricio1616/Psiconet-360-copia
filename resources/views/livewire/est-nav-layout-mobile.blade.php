@@ -3,7 +3,7 @@
         @php
             $links = [
                 'estudiante.feed' => ['icon' => 'fa-house', 'label' => 'Muro'],
-                'estudiante.amigos' => ['icon' => 'fa-user-friends', 'label' => 'Amigos'],
+                // 'estudiante.amigos' => ['icon' => 'fa-user-friends', 'label' => 'Amigos'],
                 'estudiante.buscar' => ['icon' => 'fa-magnifying-glass', 'label' => 'Buscar'],
                 'estudiante.consultas' => ['icon' => 'fa-comment-dots', 'label' => 'Consultas'],
                 'estudiante.documentos.formales' => ['icon' => 'fa-file-alt', 'label' => 'Docs'],

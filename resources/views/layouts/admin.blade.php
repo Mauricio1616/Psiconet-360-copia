@@ -45,9 +45,9 @@
                 class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-user-graduate w-5"></i> Estudiantes
             </a>
-            {{-- <a href="{{ route('admin.documentos.formales') }}"
+            <a href="{{ route('admin.usuarios') }}"
                 class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                <i class="fas fa-file-alt w-5"></i> Usuarios            </a> --}}
+                <i class="fas fa-user w-5"></i> Usuarios </a>
             @can('ver roles')
                 <a href="{{ route('admin.roles') }}"
                     class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">

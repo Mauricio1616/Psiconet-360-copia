@@ -18,6 +18,8 @@ use App\Livewire\Adm\DocumentosFormales as AdmDocumentosFormales;
 use App\Livewire\Adm\Estudiante as AdmEstudiante;
 use App\Livewire\Adm\Roles;
 use App\Livewire\Adm\Libro;
+use App\Livewire\Adm\Usuario;
+
 
 // layouts
 use App\Livewire\EstMenuLayoutMobile;
@@ -60,6 +62,7 @@ Route::middleware([
         Route::get('/documentos-formales', AdmDocumentosFormales::class)->name('documentos.formales');
         Route::get('/roles', Roles::class)->name('roles');
         Route::get('/libros', Libro::class)->name('libros');
+        Route::get('/usuarios', Usuario::class)->name('usuarios');
     });
 
 
