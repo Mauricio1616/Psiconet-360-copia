@@ -43,6 +43,7 @@ Route::middleware([
     Route::get('/perfil', Perfil::class)->name('perfil');
     Route::get('/menu', EstMenuLayoutMobile::class)->name('menu');
     Route::get('/biblioteca', Biblioteca::class)->name('biblioteca');
+    Route::get('/encuestas', \App\Livewire\Estudiante\Encuestas::class)->name('encuestas');
 });
 
 
@@ -63,6 +64,7 @@ Route::middleware([
         Route::get('/roles', Roles::class)->name('roles');
         Route::get('/libros', Libro::class)->name('libros');
         Route::get('/usuarios', Usuario::class)->name('usuarios');
+        Route::get('/encuestas', \App\Livewire\Adm\Encuestas::class)->name('encuestas');
     });
 
 

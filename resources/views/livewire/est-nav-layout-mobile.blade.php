@@ -6,7 +6,7 @@
                 // 'estudiante.amigos' => ['icon' => 'fa-user-friends', 'label' => 'Amigos'],
                 'estudiante.buscar' => ['icon' => 'fa-magnifying-glass', 'label' => 'Buscar'],
                 'estudiante.consultas' => ['icon' => 'fa-comment-dots', 'label' => 'Consultas'],
-                'estudiante.documentos.formales' => ['icon' => 'fa-file-alt', 'label' => 'Docs'],
+                'estudiante.encuestas' => ['icon' => 'fa-poll', 'label' => 'Encuestas'],
                 'estudiante.menu' => ['icon' => 'fa-solid fa-bars', 'label' => 'Menú'],
             ];
         @endphp
