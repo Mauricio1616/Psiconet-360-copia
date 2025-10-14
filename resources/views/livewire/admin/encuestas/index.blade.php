@@ -8,7 +8,7 @@
                         <h1 class="text-3xl font-bold text-gray-900">Gestión de Encuestas</h1>
                         <p class="mt-2 text-gray-600">Crea y administra encuestas para los estudiantes</p>
                     </div>
-                    <button wire:click="create" 
+                    <button wire:click="create"
                         class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2">
                         <i class="fas fa-plus"></i>
                         Nueva Encuesta
@@ -43,7 +43,6 @@
                                 @if($encuesta->descripcion)
                                     <p class="text-gray-600 mb-3">{{ $encuesta->descripcion }}</p>
                                 @endif
-                                
                                 <!-- Información de la encuesta -->
                                 <div class="flex flex-wrap gap-4 text-sm text-gray-500 mb-3">
                                     <span class="flex items-center gap-1">
@@ -89,22 +88,22 @@
                             <!-- Estado y acciones -->
                             <div class="flex flex-col items-end gap-2">
                                 <span class="px-3 py-1 rounded-full text-xs font-medium
-                                    {{ $encuesta->estado === 'activa' ? 'bg-green-100 text-green-800' : 
+                                    {{ $encuesta->estado === 'activa' ? 'bg-green-100 text-green-800' :
                                        ($encuesta->estado === 'cerrada' ? 'bg-red-100 text-red-800' : 'bg-gray-100 text-gray-800') }}">
                                     {{ ucfirst($encuesta->estado) }}
                                 </span>
-                                
+
                                 <div class="flex gap-2">
-                                    <button wire:click="edit({{ $encuesta->id }})" 
+                                    <button wire:click="edit({{ $encuesta->id }})"
                                         class="text-blue-600 hover:text-blue-800 text-sm">
                                         <i class="fas fa-edit"></i> Editar
                                     </button>
-                                    <button wire:click="toggleEstado({{ $encuesta->id }})" 
+                                    <button wire:click="toggleEstado({{ $encuesta->id }})"
                                         class="text-green-600 hover:text-green-800 text-sm">
                                         <i class="fas fa-toggle-{{ $encuesta->estado === 'activa' ? 'on' : 'off' }}"></i>
                                         {{ $encuesta->estado === 'activa' ? 'Cerrar' : 'Activar' }}
                                     </button>
-                                    <button wire:click="delete({{ $encuesta->id }})" 
+                                    <button wire:click="delete({{ $encuesta->id }})"
                                         wire:confirm="¿Estás seguro de eliminar esta encuesta?"
                                         class="text-red-600 hover:text-red-800 text-sm">
                                         <i class="fas fa-trash"></i> Eliminar
@@ -120,7 +119,7 @@
                 <i class="fas fa-poll text-6xl text-gray-300 mb-4"></i>
                 <h3 class="text-lg font-medium text-gray-900 mb-2">No hay encuestas creadas</h3>
                 <p class="text-gray-500 mb-4">Comienza creando tu primera encuesta</p>
-                <button wire:click="create" 
+                <button wire:click="create"
                     class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
                     Crear Encuesta
                 </button>
@@ -147,14 +146,14 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Título *</label>
-                                <input type="text" wire:model="titulo" 
+                                <input type="text" wire:model="titulo"
                                     class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                                 @error('titulo') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Estado</label>
-                                <select wire:model="estado" 
+                                <select wire:model="estado"
                                     class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                                     <option value="borrador">Borrador</option>
                                     <option value="activa">Activa</option>
@@ -174,13 +173,13 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Fecha de Inicio</label>
-                                <input type="datetime-local" wire:model="fecha_inicio" 
+                                <input type="datetime-local" wire:model="fecha_inicio"
                                     class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                             </div>
 
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Fecha de Fin</label>
-                                <input type="datetime-local" wire:model="fecha_fin" 
+                                <input type="datetime-local" wire:model="fecha_fin"
                                     class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                             </div>
                         </div>
@@ -188,13 +187,13 @@
                         <!-- Opciones de configuración -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                             <div class="flex items-center">
-                                <input type="checkbox" wire:model="permite_multiple_voto" 
+                                <input type="checkbox" wire:model="permite_multiple_voto"
                                     class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
                                 <label class="ml-2 text-sm text-gray-700">Permitir múltiples votos</label>
                             </div>
 
                             <div class="flex items-center">
-                                <input type="checkbox" wire:model="es_anonima" 
+                                <input type="checkbox" wire:model="es_anonima"
                                     class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
                                 <label class="ml-2 text-sm text-gray-700">Votos anónimos</label>
                             </div>
@@ -204,7 +203,7 @@
                         <div class="mb-6">
                             <div class="flex justify-between items-center mb-4">
                                 <h3 class="text-lg font-medium text-gray-900">Opciones de la Encuesta *</h3>
-                                <button type="button" wire:click="agregarOpcionVacia" 
+                                <button type="button" wire:click="agregarOpcionVacia"
                                     class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm">
                                     <i class="fas fa-plus"></i> Agregar Opción
                                 </button>
@@ -214,18 +213,18 @@
                                 @foreach($opciones as $index => $opcion)
                                     <div class="flex items-center gap-3">
                                         <span class="text-sm text-gray-500 w-8">{{ $index + 1 }}.</span>
-                                        <input type="text" wire:model="opciones.{{ $index }}.texto" 
-                                            placeholder="Escribe la opción..." 
+                                        <input type="text" wire:model="opciones.{{ $index }}.texto"
+                                            placeholder="Escribe la opción..."
                                             class="flex-1 border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                                         @if(count($opciones) > 2)
-                                            <button type="button" wire:click="eliminarOpcion({{ $index }})" 
+                                            <button type="button" wire:click="eliminarOpcion({{ $index }})"
                                                 class="text-red-600 hover:text-red-800">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         @endif
                                     </div>
-                                    @error('opciones.'.$index.'.texto') 
-                                        <span class="text-red-500 text-sm">{{ $message }}</span> 
+                                    @error('opciones.'.$index.'.texto')
+                                        <span class="text-red-500 text-sm">{{ $message }}</span>
                                     @enderror
                                 @endforeach
                             </div>
@@ -234,11 +233,11 @@
 
                         <!-- Botones -->
                         <div class="flex justify-end gap-3">
-                            <button type="button" wire:click="closeModal" 
+                            <button type="button" wire:click="closeModal"
                                 class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
                                 Cancelar
                             </button>
-                            <button type="submit" 
+                            <button type="submit"
                                 class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
                                 {{ $editing ? 'Actualizar' : 'Crear' }} Encuesta
                             </button>
