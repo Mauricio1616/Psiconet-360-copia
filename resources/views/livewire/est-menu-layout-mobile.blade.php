@@ -50,6 +50,16 @@
                         'label' => 'Biblioteca',
                         'color' => 'bg-indigo-100 text-indigo-600',
                     ],
+                    'estudiante.encuestas' => [
+                        'icon' => 'fa-poll',
+                        'label' => 'Encuestas/Votación',
+                        'color' => 'bg-indigo-100 text-indigo-600',
+                    ],
+                    'estudiante.herramienta' => [
+                        'icon' => 'fa-solid fa-layer-group',
+                        'label' => 'Herramientas',
+                        'color' => 'bg-indigo-100 text-indigo-600',
+                    ],
                 ];
             @endphp
 

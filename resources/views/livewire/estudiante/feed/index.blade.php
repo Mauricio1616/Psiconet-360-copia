@@ -143,32 +143,34 @@
 
                         {{-- Botones Mobile --}}
                         <div
-                            class="flex justify-around items-center py-2 bg-white border-t border-gray-200 rounded-b-lg">
+                            class="flex justify-around items-center py-4 bg-white border-t border-gray-200 rounded-b-lg">
                             <!-- Me gusta -->
                             <button wire:click="reaccionar({{ $post->id }}, 'like')"
-                                class="flex-1 flex justify-center items-center space-x-1 text-gray-600 hover:text-c-pri
-                {{ $post->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()? 'text-red-500 font-bold': '' }}">
-                                <i class="fa-solid fa-heart"></i>
-                                <span class="text-xs">{{ $post->reacciones->where('tipo', 'like')->count() }} Me
+                                class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3
+        {{ $post->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()? 'text-red-500 font-bold': '' }}">
+                                <i class="fa-solid fa-heart fa-lg"></i>
+                                <span class="text-base">{{ $post->reacciones->where('tipo', 'like')->count() }} Me
                                     gusta</span>
                             </button>
 
                             <!-- Comentar -->
                             <button wire:click="abrirModalComentario({{ $post->id }})"
-                                class="flex-1 flex justify-center items-center space-x-1 text-gray-600 hover:text-c-pri
-                {{ $post->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()? 'text-blue-500 font-bold': '' }}">
-                                <i class="fa-solid fa-comment"></i>
-                                <span class="text-xs">{{ $post->comentarios->where('contenido', '!=', null)->count() }}
+                                class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3
+        {{ $post->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()? 'text-blue-500 font-bold': '' }}">
+                                <i class="fa-solid fa-comment fa-lg"></i>
+                                <span
+                                    class="text-base">{{ $post->comentarios->where('contenido', '!=', null)->count() }}
                                     Comentar</span>
                             </button>
 
-                            <!-- Reportar -->   
+                            <!-- Reportar -->
                             <button wire:click="reportar({{ $post->id }})"
-                                class="flex-1 flex justify-center items-center space-x-1 text-gray-600 hover:text-c-pri">
-                                <i class="fa-solid fa-flag"></i>
-                                <span class="text-xs">Reportar</span>
+                                class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3">
+                                <i class="fa-solid fa-flag fa-lg"></i>
+                                <span class="text-base">Reportar</span>
                             </button>
                         </div>
+
                     </div>
                 @endforeach
             </div>

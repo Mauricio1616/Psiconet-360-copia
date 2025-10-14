@@ -41,11 +41,13 @@
                 <div class="flex justify-between items-center mb-2 flex-shrink-0">
                     <h3 class="text-md font-bold">Comentarios</h3>
                     <button wire:click="cerrarModalComentario"
-                        class="text-gray-500 hover:text-red-500 text-xl font-bold">×</button>
+                        class="text-white bg-red-500 hover:bg-red-600 w-8 h-8 flex items-center justify-center rounded-full text-xl font-bold shadow-lg transition-transform transform hover:scale-110">
+                        ×
+                    </button>
                 </div>
 
                 <!-- Lista de comentarios + input -->
-               <div class="flex-1 overflow-y-auto space-y-3 text-sm h-0 min-h-0">
+                <div class="flex-1 overflow-y-auto space-y-3 text-sm h-0 min-h-0">
 
                     <!-- Lista con scroll -->
                     <div class="flex-1 overflow-y-auto space-y-3 text-sm">
@@ -66,14 +68,16 @@
                     </div>
 
                     <!-- Input fijo abajo -->
+                    <!-- Input fijo abajo -->
                     <div class="flex-shrink-0 mt-2 flex space-x-2 pt-2 border-t border-gray-200">
                         <input type="text" wire:model.defer="comentario" placeholder="Escribe un comentario"
                             class="flex-1 border rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
                         <button wire:click="crearComentarioModal"
-                            class="bg-blue-500 text-white px-3 py-1.5 rounded text-sm hover:bg-blue-600 transition">
+                            class="bg-gradient-to-r from-blue-500 to-cyan-400 text-white px-4 py-2 rounded-lg font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-transform">
                             Comentar
                         </button>
                     </div>
+
 
                     @error('comentario')
                         <span class="text-red-500 text-sm mt-1">{{ $message }}</span>

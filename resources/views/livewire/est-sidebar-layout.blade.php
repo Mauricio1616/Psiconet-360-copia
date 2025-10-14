@@ -22,6 +22,7 @@
         'estudiante.documentos.formales' => ['icon' => 'fa-file-alt', 'label' => 'Documentos Formales'],
         'estudiante.biblioteca' => ['icon' => 'fa-book', 'label' => 'Biblioteca'],
         'estudiante.encuestas' => ['icon' => 'fa-poll', 'label' => 'Encuestas'],
+        'estudiante.herramienta' => ['icon' => 'fa-solid fa-layer-group', 'label' => 'Herramientas'],
     ] as $ruta => $info)
                 <li>
                     <a href="{{ route($ruta) }}" wire:navigate

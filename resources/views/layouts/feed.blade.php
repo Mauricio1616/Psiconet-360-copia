@@ -11,7 +11,7 @@
     {{-- <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> --}}
     <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>
     {{-- CSS principal --}}
-    <link rel="stylesheet" href="{{ asset('build/assets/app-C6b6ztwU.css') }}">
+    <link rel="stylesheet" href="{{ asset('build/assets/app-BLQnzmJG.css') }}">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.2.12/pdfobject.min.js"></script>
 
     {{-- JS principal --}}

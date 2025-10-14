@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet">
     {{-- CSS principal --}}
-    <link rel="stylesheet" href="{{ asset('build/assets/app-rZrIxLzV.css') }}">
+    <link rel="stylesheet" href="{{ asset('build/assets/app-BLQnzmJG.css') }}">
 
     {{-- JS principal --}}
     <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
@@ -43,6 +43,8 @@
             font-weight: 600;
             box-shadow: 0 8px 20px -6px var(--accent);
             transition: background .25s;
+            display: inline-block;
+            text-align: center;
         }
 
         .btn:hover {
@@ -53,7 +55,6 @@
             object-fit: cover;
             width: 100%;
             height: 100vh;
-            /* siempre altura completa */
             max-height: 100vh;
         }
     </style>
@@ -63,41 +64,48 @@
 
     {{-- MITAD IZQUIERDA: FOTO --}}
     <figure class="w-full lg:w-1/2 order-first lg:order-none">
-        <img src="https://i.ibb.co/1GkXdJV9/assets-task-01k5c1xfdvege85ps8bz8rszpw-1758120163-img-0.jpg"
-            alt="Psicología" class="half-img">
+        <img src="https://i.ibb.co/9HT8rZQs/561655017-122212604918267909-1596460493110961722-n.jpg"
+            alt="Psicología"
+            class="w-full h-64 sm:h-80 md:h-96 lg:h-screen object-cover">
     </figure>
 
     {{-- MITAD DERECHA: CONTENIDO --}}
-    <section class="w-full lg:w-1/2 flex items-center justify-center px-8 py-12 lg:px-16">
-        <div class="max-w-xl space-y-6">
+    <section class="w-full lg:w-1/2 flex items-center justify-center px-4 py-8 sm:px-8 sm:py-12 lg:px-16 lg:py-12">
+        <div class="max-w-xl space-y-6 text-center lg:text-left">
 
-            <h1 class="text-4xl lg:text-5xl font-bold leading-tight">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
                 Tú cuidas la mente de otros.<br>
                 <span class="text-[#BF0413]">Nosotros cuidamos tu formación.</span>
             </h1>
 
-            <p class="text-lg text-[#706f6c] leading-relaxed">
+            <p class="text-base sm:text-lg text-[#706f6c] leading-relaxed">
                 Carrera de Psicología con enfoque humano, científico y actual. Desarrollo personal continuo, prácticas
                 desde el primer año y salida laboral real.
             </p>
 
-            <ul class="space-y-2 text-[#1b1b18]">
+            <ul class="space-y-1 sm:space-y-2 text-[#1b1b18] text-sm sm:text-base">
                 <li>✔ Psicología 360°: clínica, educativa, organizacional</li>
                 <li>✔ Laboratorio propio y centro de prácticas</li>
                 <li>✔ Titulación oficial + habilitación profesional</li>
             </ul>
 
-            <div class="pt-4">
+            <div class="pt-4 flex flex-col sm:flex-row sm:space-x-4 space-y-2 sm:space-y-0 justify-center lg:justify-start">
                 @if (Route::has('login'))
                     @auth
-                        <script>
-                            window.location = "{{ url('/admin/estudiantes') }}";
-                        </script>
+                        <script>window.location = "{{ url('/admin/estudiantes') }}";</script>
                     @else
-                        <a href="{{ route('login') }}" class="btn inline-block">Iniciar sesión</a>
+                        <!-- Botón iniciar sesión -->
+                        <a href="{{ route('login') }}" class="btn w-full sm:w-auto">Iniciar sesión</a>
+
+                        <!-- Botón descargar app -->
+                        <a href="https://drive.google.com/uc?export=download&id=1JFPGeqnQQlZoaDKKqaV2tKxIcW-Cn1zd"
+                           class="btn w-full sm:w-auto bg-green-600 hover:bg-green-700">
+                            Descargar App para Android
+                        </a>
                     @endauth
                 @endif
             </div>
+
         </div>
     </section>
 

@@ -6,10 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? config('app.name') }}</title>
     {{-- CSS principal --}}
-    <link rel="stylesheet" href="{{ asset('build/assets/app-C6b6ztwU.css') }}">
+    <link rel="stylesheet" href="{{ asset('build/assets/app-BLQnzmJG.css') }}">
 
     {{-- JS principal --}}
     <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -40,6 +41,10 @@
                 class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-book w-5"></i> Biblioteca
             </a>
+            <a href="{{ route('admin.encuestas') }}"
+                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                <i class="fas fa-poll w-5"></i> Encuestas
+            </a>
 
             <a href="{{ route('admin.estudiantes') }}"
                 class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
@@ -54,14 +59,7 @@
                     <i class="fas fa-file-alt w-5"></i> Roles
                 </a>
             @endcan
-            <a href="{{ route('admin.libros') }}"
-                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                <i class="fas fa-book w-5"></i> Biblioteca
-            </a>
-            <a href="{{ route('admin.encuestas') }}"
-                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                <i class="fas fa-poll w-5"></i> Encuestas
-            </a>
+
         </nav>
         <form method="POST" action="{{ route('logout') }}" x-data class="p-4">
             @csrf

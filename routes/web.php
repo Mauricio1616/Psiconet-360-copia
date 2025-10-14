@@ -10,6 +10,8 @@ use App\Livewire\Estudiante\BuscarAmigos;
 use App\Livewire\Estudiante\DocumentosFormales;
 use App\Livewire\Estudiante\Perfil;
 use App\Livewire\Estudiante\Biblioteca;
+use App\Livewire\Estudiante\Herramienta;
+
 
 
 // ADMIN - ADM ADMINISTRATIVOS
@@ -44,6 +46,7 @@ Route::middleware([
     Route::get('/menu', EstMenuLayoutMobile::class)->name('menu');
     Route::get('/biblioteca', Biblioteca::class)->name('biblioteca');
     Route::get('/encuestas', \App\Livewire\Estudiante\Encuestas::class)->name('encuestas');
+    Route::get('/herramienta', Herramienta::class)->name('herramienta');
 });
 
 
