@@ -50,6 +50,18 @@ class User extends Authenticatable
     {
         return $this->hasMany(Libro::class);
     }
+    
+    // relacion con encuestas creadas
+    public function encuestas()
+    {
+        return $this->hasMany(Encuesta::class);
+    }
+    
+    // relacion con votos realizados
+    public function votosEncuestas()
+    {
+        return $this->hasMany(VotoEncuesta::class);
+    }
 
 
 
