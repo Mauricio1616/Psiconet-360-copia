@@ -32,6 +32,8 @@ class Perfil extends Component
     public $password_confirmation;
     public $profile_photo;
 
+     public $editMode = false; // ← variable para activar/desactivar edición
+
     public function mount()
     {
         $user = Auth::user();
@@ -122,6 +124,7 @@ class Perfil extends Component
         }
 
         $user->save();
+        $this->editMode = false;
 
         session()->flash('success', 'Perfil actualizado correctamente.');
     }

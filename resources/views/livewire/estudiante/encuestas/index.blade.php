@@ -1,4 +1,5 @@
 <div>
+    @include('livewire.estudiante.encuestas.modalVotar')
     <!-- Header -->
     <div class="bg-white shadow">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -23,194 +24,104 @@
     @endif
 
     <!-- Lista de Encuestas -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        @if($encuestas->count() > 0)
-            <div class="grid gap-6">
-                @foreach($encuestas as $encuesta)
-                    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="flex-1">
-                                <h3 class="text-xl font-semibold text-gray-900 mb-2">{{ $encuesta->titulo }}</h3>
-                                @if($encuesta->descripcion)
-                                    <p class="text-gray-600 mb-3">{{ $encuesta->descripcion }}</p>
-                                @endif
-                                
-                                <!-- Información de la encuesta -->
-                                <div class="flex flex-wrap gap-4 text-sm text-gray-500 mb-3">
-                                    <span class="flex items-center gap-1">
-                                        <i class="fas fa-user"></i>
-                                        Por: {{ $encuesta->user->name }}
-                                    </span>
-                                    <span class="flex items-center gap-1">
-                                        <i class="fas fa-calendar"></i>
-                                        {{ $encuesta->created_at->format('d/m/Y H:i') }}
-                                    </span>
-                                    <span class="flex items-center gap-1">
-                                        <i class="fas fa-poll"></i>
-                                        {{ $encuesta->total_votos }} votos
-                                    </span>
-                                    @if($encuesta->fecha_inicio)
-                                        <span class="flex items-center gap-1">
-                                            <i class="fas fa-play"></i>
-                                            Inicio: {{ $encuesta->fecha_inicio->format('d/m/Y H:i') }}
-                                        </span>
-                                    @endif
-                                    @if($encuesta->fecha_fin)
-                                        <span class="flex items-center gap-1">
-                                            <i class="fas fa-stop"></i>
-                                            Fin: {{ $encuesta->fecha_fin->format('d/m/Y H:i') }}
-                                        </span>
-                                    @endif
-                                </div>
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        @if ($encuestas->count() > 0)
+            @foreach ($encuestas as $encuesta)
+                <div
+                    class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-2xl transition-shadow duration-300">
 
-                                <!-- Resultados de la encuesta -->
-                                @if($encuesta->total_votos > 0)
-                                    <div class="mb-4">
-                                        <h4 class="font-medium text-gray-700 mb-2">Resultados:</h4>
-                                        <div class="space-y-2">
-                                            @foreach($encuesta->opciones as $opcion)
-                                                @php
-                                                    $porcentaje = $encuesta->total_votos > 0 ? round(($opcion->votos / $encuesta->total_votos) * 100, 1) : 0;
-                                                @endphp
-                                                <div class="flex items-center justify-between">
-                                                    <span class="text-sm text-gray-600">{{ $opcion->opcion }}</span>
-                                                    <div class="flex items-center gap-2">
-                                                        <div class="w-32 bg-gray-200 rounded-full h-2">
-                                                            <div class="bg-blue-600 h-2 rounded-full" style="width: {{ $porcentaje }}%"></div>
-                                                        </div>
-                                                        <span class="text-xs text-gray-500 w-12">{{ $porcentaje }}%</span>
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                @endif
-
-                                <!-- Opciones de la encuesta (si no hay votos) -->
-                                @if($encuesta->total_votos === 0)
-                                    <div class="mb-4">
-                                        <h4 class="font-medium text-gray-700 mb-2">Opciones:</h4>
-                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                                            @foreach($encuesta->opciones as $opcion)
-                                                <div class="p-2 bg-gray-50 rounded text-sm">
-                                                    {{ $opcion->opcion }}
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                @endif
-                            </div>
-
-                            <!-- Estado y botón de acción -->
-                            <div class="flex flex-col items-end gap-3">
-                                <span class="px-3 py-1 rounded-full text-xs font-medium
-                                    {{ $encuesta->estaActiva() ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' }}">
-                                    {{ $encuesta->estaActiva() ? 'Activa' : 'Cerrada' }}
-                                </span>
-                                
-                                @if($encuesta->votos->count() > 0)
-                                    <span class="text-sm text-green-600 flex items-center gap-1">
-                                        <i class="fas fa-check-circle"></i>
-                                        Ya votaste
-                                    </span>
-                                @elseif($encuesta->estaActiva())
-                                    <button wire:click="verEncuesta({{ $encuesta->id }})" 
-                                        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm">
-                                        <i class="fas fa-vote-yea"></i>
-                                        Votar
-                                    </button>
-                                @else
-                                    <span class="text-sm text-gray-500 flex items-center gap-1">
-                                        <i class="fas fa-lock"></i>
-                                        Cerrada
-                                    </span>
-                                @endif
-                            </div>
+                    <!-- Header: Usuario -->
+                    <div class="flex items-center gap-3 p-4 border-b border-gray-100">
+                        <img src="{{ $encuesta->user->foto_perfil ?? 'https://i.ibb.co/WNXVHhT9/perfil1.png' }}"
+                            alt="{{ $encuesta->user->name }}" class="w-10 h-10 rounded-full object-cover">
+                        <div class="flex flex-col">
+                            <span class="font-semibold text-gray-900">{{ $encuesta->user->name }}</span>
+                            <span class="text-xs text-gray-500">{{ $encuesta->created_at->diffForHumans() }}</span>
                         </div>
                     </div>
-                @endforeach
-            </div>
-        @else
-            <div class="text-center py-12">
-                <i class="fas fa-poll text-6xl text-gray-300 mb-4"></i>
-                <h3 class="text-lg font-medium text-gray-900 mb-2">No hay encuestas activas</h3>
-                <p class="text-gray-500">Vuelve más tarde para participar en nuevas encuestas</p>
-            </div>
-        @endif
-    </div>
 
-    <!-- Modal de Votar -->
-    @if($openModal && $encuestaSeleccionada)
-        <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div class="bg-white rounded-lg max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
-                <div class="p-6">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="text-2xl font-bold text-gray-900">Votar en Encuesta</h2>
-                        <button wire:click="cerrarModal" class="text-gray-400 hover:text-gray-600">
-                            <i class="fas fa-times text-xl"></i>
-                        </button>
-                    </div>
-
-                    <!-- Información de la encuesta -->
-                    <div class="mb-6">
-                        <h3 class="text-xl font-semibold text-gray-900 mb-2">{{ $encuestaSeleccionada->titulo }}</h3>
-                        @if($encuestaSeleccionada->descripcion)
-                            <p class="text-gray-600 mb-4">{{ $encuestaSeleccionada->descripcion }}</p>
+                    <!-- Pregunta -->
+                    <div class="p-4 space-y-3">
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900">{{ $encuesta->titulo }}</h3>
+                        @if ($encuesta->descripcion)
+                            <p class="text-gray-600 text-sm sm:text-base line-clamp-3">{{ $encuesta->descripcion }}</p>
                         @endif
-                        
-                        @if($encuestaSeleccionada->permite_multiple_voto)
-                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
-                                <p class="text-blue-800 text-sm">
-                                    <i class="fas fa-info-circle"></i>
-                                    Puedes seleccionar múltiples opciones
-                                </p>
-                            </div>
-                        @endif
-                    </div>
 
-                    <!-- Opciones de votación -->
-                    <form wire:submit.prevent="votar">
-                        <div class="space-y-3 mb-6">
-                            @foreach($encuestaSeleccionada->opciones as $opcion)
-                                <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
-                                    @if($encuestaSeleccionada->permite_multiple_voto)
-                                        <!-- Voto múltiple -->
-                                        <label class="flex items-center cursor-pointer">
-                                            <input type="checkbox" 
-                                                wire:model="votosMultiples" 
-                                                value="{{ $opcion->id }}"
-                                                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
-                                            <span class="ml-3 text-gray-700">{{ $opcion->opcion }}</span>
-                                        </label>
-                                    @else
-                                        <!-- Voto único -->
-                                        <label class="flex items-center cursor-pointer">
-                                            <input type="radio" 
-                                                wire:model="votoSeleccionado" 
-                                                value="{{ $opcion->id }}"
-                                                class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
-                                            <span class="ml-3 text-gray-700">{{ $opcion->opcion }}</span>
-                                        </label>
+                        <!-- Opciones -->
+                        <div class="space-y-2 mt-2">
+                            @foreach ($encuesta->opciones as $opcion)
+                                @php
+                                    $porcentaje =
+                                        $encuesta->total_votos > 0
+                                            ? round(($opcion->votos / $encuesta->total_votos) * 100, 1)
+                                            : 0;
+                                @endphp
+                                <div
+                                    class="bg-gray-100 rounded-full min-h-[2rem] flex items-center px-4 justify-between hover:bg-gray-200 transition-colors cursor-pointer">
+                                    <span class="text-gray-800 truncate max-w-[80%]">{{ $opcion->opcion }}</span>
+                                    @if ($encuesta->total_votos > 0)
+                                        <span class="text-xs text-gray-600 ml-2">{{ $porcentaje }}%</span>
                                     @endif
                                 </div>
                             @endforeach
                         </div>
 
-                        <!-- Botones -->
-                        <div class="flex justify-end gap-3">
-                            <button type="button" wire:click="cerrarModal" 
-                                class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
-                                Cancelar
+
+                        <!-- Info final -->
+                        <div class="flex justify-between items-center mt-3 text-xs text-gray-500">
+                            <span>{{ $encuesta->total_votos }} voto{{ $encuesta->total_votos > 1 ? 's' : '' }}</span>
+                            @if ($encuesta->fecha_fin)
+                                <span>Finaliza en {{ $encuesta->fecha_fin->diffForHumans() }}</span>
+                            @endif
+                        </div>
+
+                        <!-- Botones sociales -->
+                        <div class="flex border-t border-gray-100 mt-3 pt-2 gap-2">
+                            <!-- Me gusta -->
+                            <button
+                                class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg hover:bg-gray-100 transition">
+                                <i class="fas fa-thumbs-up"></i> Me gusta
                             </button>
-                            <button type="submit" 
-                                class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg">
-                                <i class="fas fa-vote-yea"></i>
-                                Votar
+
+                            <!-- Votar / Ya votaste / Cerrada -->
+                            @if ($encuesta->votos->count() > 0)
+                                <button
+                                    class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-green-100 text-green-800 cursor-default">
+                                    <i class="fas fa-check-circle"></i> Ya votaste
+                                </button>
+                            @elseif($encuesta->estaActiva())
+                                <button wire:click="verEncuesta({{ $encuesta->id }})"
+                                    class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition transform hover:scale-105">
+                                    <i class="fas fa-vote-yea"></i> Votar
+                                </button>
+                            @else
+                                <button
+                                    class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-gray-100 text-gray-500 cursor-not-allowed">
+                                    <i class="fas fa-lock"></i> Cerrada
+                                </button>
+                            @endif
+
+                            <!-- Comentar -->
+                            <button
+                                class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg hover:bg-gray-100 transition">
+                                <i class="fas fa-comment"></i> Comentar
                             </button>
                         </div>
-                    </form>
+
+                    </div>
                 </div>
+            @endforeach
+        @else
+            <div class="text-center py-12">
+                <i class="fas fa-poll text-6xl text-gray-300 mb-4 animate-bounce"></i>
+                <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2">No hay encuestas activas</h3>
+                <p class="text-gray-500">Vuelve más tarde para participar en nuevas encuestas</p>
             </div>
-        </div>
-    @endif
+        @endif
+    </div>
+
+
+
+
+
 </div>
