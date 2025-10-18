@@ -74,7 +74,7 @@
         <div class="max-w-xl space-y-6 text-center lg:text-left">
 
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
-                Tú cuidas la mente de otros.<br>
+                Tú cuidas la salud mental de otros.<br>
                 <span class="text-[#BF0413]">Nosotros cuidamos tu formación.</span>
             </h1>
 
