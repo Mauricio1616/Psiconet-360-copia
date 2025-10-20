@@ -13,7 +13,7 @@ class LoginResponse implements LoginResponseContract
         $home = match (true) {
             $user->hasRole('administrador') => route('admin.panel'),
             $user->hasRole('administrativo') => route('admin.panel'),
-            $user->hasRole('docente')       => route('docente.feed'),
+            $user->hasRole('docente')       => route('estudiante.feed'),
             $user->hasRole('estudiante')    => route('estudiante.feed'),
             default                         => route('estudiante.feed'),
         };

@@ -13,6 +13,7 @@ use Illuminate\Support\Str;
 use Spatie\ImageOptimizer\OptimizerChainFactory;
 use Spatie\ImageOptimizer\Optimizers\Jpegoptim;
 
+
 class Feed extends Component
 {
     use WithFileUploads;
@@ -36,9 +37,8 @@ class Feed extends Component
 
     public function mount()
     {
-        // Verificar que el usuario sea estudiante
-        if (!Auth::user()->hasRole('estudiante')) {
-            abort(403, 'Acceso denegado. Solo los estudiantes pueden acceder al feed.');
+        if (!Auth::user()->hasAnyRole(['estudiante', 'docente', 'administrador', 'administrativo'])) {
+            abort(403, 'Acceso denegado. Solo estudiantes y docentes pueden acceder al feed.');
         }
     }
 

@@ -7,14 +7,10 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Auth;
 
-
-
 class CheckRole
 {
     /**
      * Handle an incoming request.
-     *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle(Request $request, Closure $next, string $role): Response
     {
@@ -22,10 +18,20 @@ class CheckRole
             return redirect('/login');
         }
 
-        if (!Auth::user()->hasAnyRole(['administrador', 'administrativo'])) {
-            return redirect()->route('estudiante.feed')
-                ->with('error', 'No tienes permisos para acceder a esta página✅.');
+        $user = Auth::user();
+
+        // Administradores y administrativos pasan directo
+        if ($user->hasAnyRole(['administrador', 'administrativo'])) {
+            return $next($request);
         }
-        return $next($request);
+
+        // Estudiantes y docentes van al feed con mensaje de bienvenida
+        if ($user->hasAnyRole(['estudiante', 'docente'])) {
+            return redirect()->route('estudiante.feed')
+                ->with('success', '¡Bienvenido a Psiconet✅.');
+        }
+
+        // Cualquier otro rol no permitido
+        abort(403, 'Acceso denegado.');
     }
 }

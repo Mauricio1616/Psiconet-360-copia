@@ -15,8 +15,8 @@
         {{-- perfil --}}
         <ul class="space-y-2 flex-1">
             @foreach ([
+        'admin.panel' => ['icon' => 'fa-solid fa-globe', 'label' => 'Portal (Admin)'],
         'estudiante.feed' => ['icon' => 'fa-house', 'label' => 'Muro'],
-        // 'estudiante.amigos' => ['icon' => 'fa-user-friends', 'label' => 'Amigos'],
         'estudiante.buscar' => ['icon' => 'fa-magnifying-glass', 'label' => 'Buscar Amigos'],
         'estudiante.consultas' => ['icon' => 'fa-comment-dots', 'label' => 'Consultas'],
         'estudiante.documentos.formales' => ['icon' => 'fa-file-alt', 'label' => 'Documentos Formales'],
@@ -24,15 +24,29 @@
         'estudiante.encuestas' => ['icon' => 'fa-poll', 'label' => 'Encuestas'],
         'estudiante.herramienta' => ['icon' => 'fa-solid fa-layer-group', 'label' => 'Herramientas'],
     ] as $ruta => $info)
-                <li>
-                    <a href="{{ route($ruta) }}" wire:navigate
-                        class="w-full flex items-center px-4 py-2 rounded-lg transition
-                      {{ request()->routeIs($ruta) ? 'bg-c-pri text-white font-semibold' : 'hover:bg-gray-100' }}">
-                        <i class="fa-solid {{ $info['icon'] }} mr-3"></i>
-                        {{ $info['label'] }}
-                    </a>
-                </li>
+                @if ($ruta === 'admin.panel')
+                    @can('cambiar-panel-admin')
+                        <li>
+                            <a href="{{ route($ruta) }}" wire:navigate
+                                class="w-full flex items-center px-4 py-2 rounded-lg transition
+                        {{ request()->routeIs($ruta) ? 'bg-c-pri text-white font-semibold' : 'hover:bg-gray-100' }}">
+                                <i class="fa-solid {{ $info['icon'] }} mr-3"></i>
+                                {{ $info['label'] }}
+                            </a>
+                        </li>
+                    @endcan
+                @else
+                    <li>
+                        <a href="{{ route($ruta) }}" wire:navigate
+                            class="w-full flex items-center px-4 py-2 rounded-lg transition
+                    {{ request()->routeIs($ruta) ? 'bg-c-pri text-white font-semibold' : 'hover:bg-gray-100' }}">
+                            <i class="fa-solid {{ $info['icon'] }} mr-3"></i>
+                            {{ $info['label'] }}
+                        </a>
+                    </li>
+                @endif
             @endforeach
+
         </ul>
         <!-- Pie de Sidebar -->
         <div class="mt-auto text-sm text-gray-400">

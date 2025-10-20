@@ -61,10 +61,13 @@
             @endcan
 
         </nav>
+        <a href="{{ route('estudiante.feed') }}"
+            class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+            <i class="fa-solid fa-globe"></i> Portal (Estudiante)
+        </a>
         <form method="POST" action="{{ route('logout') }}" x-data class="p-4">
             @csrf
-            <button type="submit"
-                class="w-full flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+            <button type="submit" class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-sign-out-alt w-5"></i> Cerrar sesión
             </button>
         </form>

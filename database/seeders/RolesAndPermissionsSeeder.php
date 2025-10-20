@@ -22,6 +22,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         // Crear permisos con descripción
         $permisos = [
+            'cambiar-panel-admin' => 'Permite cambiar al panel de administración-estudiante',
             'ver usuarios'       => 'Permite visualizar la lista de usuarios',
             'crear usuarios'     => 'Permite agregar nuevos usuarios al sistema',
             'editar usuarios'    => 'Permite modificar los datos de los usuarios',

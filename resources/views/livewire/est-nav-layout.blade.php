@@ -101,6 +101,15 @@
                             class="absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-lg py-2 z-50">
                             <a href="{{ route('estudiante.perfil') }}" wire:navigate
                                 class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Mi perfil</a>
+                            @can('cambiar-panel-admin')
+                                <a href="{{ route('admin.panel') }}" wire:navigate
+                                    class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Administración</a>
+                            @endcan
+
+
+
+
+
                             {{-- <a href="{{ route('profile.show') }}" wire:navigate
                                 class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Mi perfil</a> --}}
                             <form method="POST" action="{{ route('logout') }}" x-data>
