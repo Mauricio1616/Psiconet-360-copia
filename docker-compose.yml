@@ -7,7 +7,7 @@ services:
       dockerfile: Dockerfile
     container_name: psiconet360-app
     ports:
-      - "80:9000"  # Puerto para acceder al proyecto
+      - "9000:9000"   # ⚠️ No pongas 80, PHP-FPM no sirve contenido HTTP directo
     volumes:
       - .:/var/www/html
     depends_on:
