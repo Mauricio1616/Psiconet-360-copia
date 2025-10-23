@@ -1,46 +1,77 @@
+version: '3.8'
+
 services:
-    laravel.test:
-        build:
-            context: './vendor/laravel/sail/runtimes/8.4'
-            dockerfile: Dockerfile
-            args:
-                WWWGROUP: '${WWWGROUP}'
-        image: 'sail-8.4/app'
-        extra_hosts:
-            - 'host.docker.internal:host-gateway'
-        ports:
-            - '${APP_PORT:-80}:80'
-            - '${VITE_PORT:-5173}:${VITE_PORT:-5173}'
-        environment:
-            WWWUSER: '${WWWUSER}'
-            LARAVEL_SAIL: 1
-            XDEBUG_MODE: '${SAIL_XDEBUG_MODE:-off}'
-            XDEBUG_CONFIG: '${SAIL_XDEBUG_CONFIG:-client_host=host.docker.internal}'
-            IGNITION_LOCAL_SITES_PATH: '${PWD}'
-        volumes:
-            - '.:/var/www/html'
-        networks:
-            - sail
-        depends_on:
-            - redis
-    redis:
-        image: 'redis:alpine'
-        ports:
-            - '${FORWARD_REDIS_PORT:-6379}:6379'
-        volumes:
-            - 'sail-redis:/data'
-        networks:
-            - sail
-        healthcheck:
-            test:
-                - CMD
-                - redis-cli
-                - ping
-            retries: 3
-            timeout: 5s
+  psiconet360-app:
+    build:
+      context: './vendor/laravel/sail/runtimes/8.4'
+      dockerfile: Dockerfile
+      args:
+        WWWGROUP: '${WWWGROUP}'
+    image: 'sail-8.4/psiconet360-app'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    ports:
+      - '${APP_PORT:-80}:80'
+      - '${VITE_PORT:-5173}:${VITE_PORT:-5173}'
+    environment:
+      WWWUSER: '${WWWUSER}'
+      LARAVEL_SAIL: 1
+      XDEBUG_MODE: '${SAIL_XDEBUG_MODE:-off}'
+      XDEBUG_CONFIG: '${SAIL_XDEBUG_CONFIG:-client_host=host.docker.internal}'
+      IGNITION_LOCAL_SITES_PATH: '${PWD}'
+      DB_CONNECTION: pgsql
+      DB_HOST: psiconet360-db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-psiconet360}
+      DB_USERNAME: ${DB_USERNAME:-psiconet360}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+      REDIS_HOST: psiconet360-redis
+      REDIS_PASSWORD: ''
+      REDIS_PORT: 6379
+    volumes:
+      - '.:/var/www/html'
+    networks:
+      - psiconet360-net
+    depends_on:
+      - psiconet360-redis
+      - psiconet360-db
+
+  psiconet360-redis:
+    image: 'redis:alpine'
+    ports:
+      - '${FORWARD_REDIS_PORT:-6379}:6379'
+    volumes:
+      - 'psiconet360-redis-data:/data'
+    networks:
+      - psiconet360-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      retries: 3
+      timeout: 5s
+
+  psiconet360-db:
+    image: postgres:15-alpine
+    ports:
+      - '${FORWARD_PG_PORT:-5432}:5432'
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-psiconet360}
+      POSTGRES_USER: ${DB_USERNAME:-psiconet360}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+    volumes:
+      - 'psiconet360-db-data:/var/lib/postgresql/data'
+    networks:
+      - psiconet360-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-psiconet360}"]
+      interval: 5s
+      retries: 5
+
 networks:
-    sail:
-        driver: bridge
+  psiconet360-net:
+    driver: bridge
+
 volumes:
-    sail-redis:
-        driver: local
+  psiconet360-redis-data:
+    driver: local
+  psiconet360-db-data:
+    driver: local
