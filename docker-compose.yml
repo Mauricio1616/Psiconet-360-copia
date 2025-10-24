@@ -7,6 +7,7 @@ services:
       dockerfile: Dockerfile
     container_name: psiconet360-app
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
     ports:
       - "9000:9000"   # ⚠️ No pongas 80, PHP-FPM no sirve contenido HTTP directo
     volumes:
@@ -14,6 +15,9 @@ services:
     depends_on:
       - psiconet360-db
       - psiconet360-redis
+=======
+    restart: unless-stopped
+>>>>>>> Stashed changes
 =======
     restart: unless-stopped
 >>>>>>> Stashed changes
