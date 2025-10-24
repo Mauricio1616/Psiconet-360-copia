@@ -15,9 +15,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.2.12/pdfobject.min.js"></script>
 
     {{-- JS principal --}}
-    <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
+    {{-- <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script> --}}
     {{-- text necrita --}}
-    <link rel="stylesheet" href="//unpkg.com/jodit@4.1.16/es2021/jodit.min.css">
+    {{-- <link rel="stylesheet" href="//unpkg.com/jodit@4.1.16/es2021/jodit.min.css"> --}}
     {{-- pwa --}}
     @laravelPWA
     @livewireStyles

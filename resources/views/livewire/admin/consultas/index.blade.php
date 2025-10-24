@@ -1,5 +1,5 @@
 <div>
-     @include('components.alert')
+    @include('components.alert')
     @include('livewire.admin.consultas.detalles')
     <div class="max-w-12xl mx-auto bg-white rounded-3xl shadow-2xl p-6 sm:p-8 lg:p-10">
 
@@ -14,7 +14,7 @@
                         <th class="px-6 py-3 text-left text-sm font-medium text-indigo-700 uppercase tracking-wider">
                             Cod.</th>
                         <th class="px-6 py-3 text-left text-sm font-medium text-indigo-700 uppercase tracking-wider">
-                           Fecha</th>
+                            Fecha</th>
                         <th class="px-6 py-3 text-left text-sm font-medium text-indigo-700 uppercase tracking-wider">
                             Nombre Completo</th>
                         <th class="px-6 py-3 text-left text-sm font-medium text-indigo-700 uppercase tracking-wider">
@@ -39,10 +39,10 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">
                                 {{ \Carbon\Carbon::parse($row->created_at)->translatedFormat('d \d\e F \d\e Y \a \l\a\s h:i A') }}
 
-                            {{-- nombre del estudiante --}}
+                                {{-- nombre del estudiante --}}
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">
                                 {{ $row->user->name }} {{ $row->user->apellido }}
-                            <!-- Semestre -->
+                                <!-- Semestre -->
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">{{ $row->semestreActual }}
                             </td>
 

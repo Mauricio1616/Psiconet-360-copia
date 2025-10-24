@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? config('app.name') }}</title>
     {{-- CSS principal --}}
-    <link rel="stylesheet" href="{{ asset('build/assets/app-BLQnzmJG.css') }}">
+    <link rel="stylesheet" href="{{ asset('build/assets/app-8VDtpqYX.css') }}">
 
     {{-- JS principal --}}
-    <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
+    <script src="{{ asset('build/assets/app-DV3-Tt1I.js') }}" defer></script>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>

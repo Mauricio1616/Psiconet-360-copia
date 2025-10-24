@@ -6,6 +6,7 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: psiconet360-app
+<<<<<<< Updated upstream
     ports:
       - "9000:9000"   # ⚠️ No pongas 80, PHP-FPM no sirve contenido HTTP directo
     volumes:
@@ -13,38 +14,59 @@ services:
     depends_on:
       - psiconet360-db
       - psiconet360-redis
+=======
+    restart: unless-stopped
+>>>>>>> Stashed changes
     environment:
-      APP_ENV: local
-      APP_DEBUG: true
+      APP_ENV: production
+      APP_DEBUG: false
       APP_KEY: base64:VO1i0YoNBY7Ybepv3qjQTldBBLpHlOnfyNGw3xIVyOY=
       DB_CONNECTION: pgsql
-      DB_HOST: psiconet360-db
+      DB_HOST: db
       DB_PORT: 5432
       DB_DATABASE: psiconet360
       DB_USERNAME: psiconet360
       DB_PASSWORD: secret
       REDIS_CLIENT: phpredis
-      REDIS_HOST: psiconet360-redis
+      REDIS_HOST: redis
       REDIS_PASSWORD: null
       REDIS_PORT: 6379
+    volumes:
+      - storage-data:/var/www/html/storage
+      - cache-data:/var/www/html/bootstrap/cache
+    depends_on:
+      - db
+      - redis
 
-  psiconet360-db:
+  web:
+    image: nginx:alpine
+    container_name: psiconet360-web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - .:/var/www/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+
+  db:
     image: postgres:15
     container_name: psiconet360-db
+    restart: unless-stopped
     environment:
       POSTGRES_DB: psiconet360
       POSTGRES_USER: psiconet360
       POSTGRES_PASSWORD: secret
-    ports:
-      - "5432:5432"
     volumes:
       - pgsql-data:/var/lib/postgresql/data
 
-  psiconet360-redis:
+  redis:
     image: redis:alpine
     container_name: psiconet360-redis
-    ports:
-      - "6379:6379"
+    restart: unless-stopped
 
 volumes:
   pgsql-data:
+  storage-data:
+  cache-data:
