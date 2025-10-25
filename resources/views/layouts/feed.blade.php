@@ -8,7 +8,6 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    {{-- <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> --}}
     <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>
     {{-- CSS principal --}}
     <link rel="stylesheet" href="{{ asset('build/assets/app-BLQnzmJG.css') }}">
