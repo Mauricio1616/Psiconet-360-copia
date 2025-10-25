@@ -11,19 +11,24 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    {{-- CSS principal --}}
+    <link rel="stylesheet" href="{{ asset('build/assets/app-BLQnzmJG.css') }}">
 
-    <!-- Vite: CSS + JS -->
+    {{-- JS principal --}}
+    <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script>
+    <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    <!-- PWA -->
+    {{-- pwa --}}
     @laravelPWA
-
-    <!-- Livewire -->
+    <!-- Styles -->
     @livewireStyles
 </head>
 
-<body class="font-sans text-gray-900 antialiased">
-    {{ $slot }}
+<body>
+    <div class="font-sans text-gray-900 antialiased">
+        {{ $slot }}
+    </div>
+
 
     @livewireScripts
 </body>
