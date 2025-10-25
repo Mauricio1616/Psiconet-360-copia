@@ -41,9 +41,11 @@ class Consultas extends Component
 
     public function render()
     {
-        $consultas = Consulta::where('userId', Auth::id())->orderByRaw("CASE WHEN estadoConsulta = 'pendiente' THEN 0 ELSE 1 END")
+        $consultas = Consulta::where('userId', Auth::id())
+            ->orderByRaw('CASE WHEN "estadoConsulta" = ? THEN 0 ELSE 1 END', ['pendiente'])
             ->orderBy('created_at', 'desc')
             ->get();
+
 
         return view('livewire.estudiante.consultas.index', ['consultas' => $consultas])
             ->layout('layouts.feed')
