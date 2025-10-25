@@ -13,7 +13,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::prIKAWLSZEb3v4G5',
+            '_route' => 'generated::AtZBxFxmeN4MY2LM',
           ),
           1 => NULL,
           2 => 
@@ -498,7 +498,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::8MDHEfdJlKnyCoJt',
+            '_route' => 'generated::cVifXAS07wZ3IJpS',
           ),
           1 => NULL,
           2 => 
@@ -518,7 +518,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::tnqy7k08kbLJYaS3',
+            '_route' => 'generated::pSzTr99FqSQhx3oX',
           ),
           1 => NULL,
           2 => 
@@ -557,7 +557,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::MrGWIR532zHtWK10',
+            '_route' => 'generated::pHmsOkBTLkTUKNSu',
           ),
           1 => NULL,
           2 => 
@@ -577,7 +577,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::lEti0bu8wYb0EPJI',
+            '_route' => 'generated::IVNhFNbRnpUNsVyS',
           ),
           1 => NULL,
           2 => 
@@ -597,7 +597,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::hUbgNsyPPpJcRMka',
+            '_route' => 'generated::mchAHQ35kXOofC2j',
           ),
           1 => NULL,
           2 => 
@@ -977,7 +977,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::EUVA42MXc342P27s',
+            '_route' => 'generated::V0a13vOG7bRErlFa',
           ),
           1 => NULL,
           2 => 
@@ -1102,7 +1102,7 @@ app('router')->setCompiledRoutes(
   ),
   'attributes' => 
   array (
-    'generated::prIKAWLSZEb3v4G5' => 
+    'generated::AtZBxFxmeN4MY2LM' => 
     array (
       'methods' => 
       array (
@@ -1114,7 +1114,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Aprendible\\StorageLinkRoute\\Http\\Controllers\\StorageLinkController@__invoke',
         'controller' => 'Aprendible\\StorageLinkRoute\\Http\\Controllers\\StorageLinkController',
-        'as' => 'generated::prIKAWLSZEb3v4G5',
+        'as' => 'generated::AtZBxFxmeN4MY2LM',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2131,7 +2131,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::8MDHEfdJlKnyCoJt' => 
+    'generated::cVifXAS07wZ3IJpS' => 
     array (
       'methods' => 
       array (
@@ -2143,7 +2143,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile',
         'controller' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile',
-        'as' => 'generated::8MDHEfdJlKnyCoJt',
+        'as' => 'generated::cVifXAS07wZ3IJpS',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2159,7 +2159,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::tnqy7k08kbLJYaS3' => 
+    'generated::pSzTr99FqSQhx3oX' => 
     array (
       'methods' => 
       array (
@@ -2171,7 +2171,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@maps',
         'controller' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@maps',
-        'as' => 'generated::tnqy7k08kbLJYaS3',
+        'as' => 'generated::pSzTr99FqSQhx3oX',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2242,7 +2242,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::MrGWIR532zHtWK10' => 
+    'generated::pHmsOkBTLkTUKNSu' => 
     array (
       'methods' => 
       array (
@@ -2265,7 +2265,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::MrGWIR532zHtWK10',
+        'as' => 'generated::pHmsOkBTLkTUKNSu',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2281,7 +2281,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::lEti0bu8wYb0EPJI' => 
+    'generated::IVNhFNbRnpUNsVyS' => 
     array (
       'methods' => 
       array (
@@ -2310,7 +2310,7 @@ app('router')->setCompiledRoutes(
                         \'exception\' => $exception,
                     ]), status: $exception ? 500 : 200);
                 }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"00000000000009560000000000000000";}}',
-        'as' => 'generated::lEti0bu8wYb0EPJI',
+        'as' => 'generated::IVNhFNbRnpUNsVyS',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2326,7 +2326,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::hUbgNsyPPpJcRMka' => 
+    'generated::mchAHQ35kXOofC2j' => 
     array (
       'methods' => 
       array (
@@ -2348,7 +2348,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::hUbgNsyPPpJcRMka',
+        'as' => 'generated::mchAHQ35kXOofC2j',
       ),
       'fallback' => false,
       'defaults' => 
@@ -3092,7 +3092,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::EUVA42MXc342P27s' => 
+    'generated::V0a13vOG7bRErlFa' => 
     array (
       'methods' => 
       array (
@@ -3114,7 +3114,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::EUVA42MXc342P27s',
+        'as' => 'generated::V0a13vOG7bRErlFa',
       ),
       'fallback' => false,
       'defaults' => 
