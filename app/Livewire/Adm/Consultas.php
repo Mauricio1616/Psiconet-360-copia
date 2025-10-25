@@ -21,7 +21,7 @@ class Consultas extends Component
 
     {
         $consultas = Consulta::with('user')
-            ->orderByRaw("CASE WHEN estadoConsulta = 'pendiente' THEN 0 ELSE 1 END")
+            ->orderByRaw('CASE WHEN "estadoConsulta" = \'pendiente\' THEN 0 ELSE 1 END')
             ->orderBy('created_at', 'desc')
             ->get();
 
