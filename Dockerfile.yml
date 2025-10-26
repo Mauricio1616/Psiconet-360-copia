@@ -29,6 +29,14 @@ COPY . .
 # Instalar dependencias de Composer
 RUN composer install --no-interaction --no-dev --optimize-autoloader
 
+# antes del RUN composer install
+ARG APP_TIMEZONE=UTC
+ARG CACHE_DRIVER=file
+ENV APP_TIMEZONE=${APP_TIMEZONE}
+ENV CACHE_DRIVER=${CACHE_DRIVER}
+# now composer install will see non-empty APP_TIMEZONE and CACHE_DRIVER
+RUN composer install --ignore-platform-reqs
+
 # Configurar permisos
 RUN chown -R www-data:www-data /var/www/html \
     && chmod -R 755 /var/www/html/storage
