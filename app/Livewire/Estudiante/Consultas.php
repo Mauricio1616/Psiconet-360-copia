@@ -112,9 +112,13 @@ class Consultas extends Component
         if ($this->selectedConsulta) {
             // Buscar la notificación relacionada con esta consulta
             // Usar whereRaw para PostgreSQL
+            // $notification = auth()->user()->unreadNotifications()
+            //     ->whereRaw("CAST(data->>'consulta_id' AS INTEGER) = ?", [$id])
+            //     ->first();
             $notification = auth()->user()->unreadNotifications()
-                ->whereRaw("CAST(data->>'consulta_id' AS INTEGER) = ?", [$id])
+                ->whereRaw("CAST(data::jsonb->>'consulta_id' AS INTEGER) = ?", [$id])
                 ->first();
+
 
             if ($notification) {
                 $notification->markAsRead(); // marcar como leída
