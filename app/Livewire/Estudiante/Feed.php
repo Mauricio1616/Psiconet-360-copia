@@ -133,13 +133,11 @@ class Feed extends Component
         $imagenPath = null;
 
         if ($this->imagenPost) {
-            // Asegurar que el directorio existe
-            Storage::disk('public')->makeDirectory('imagenes_posts');
+            Storage::disk('uploads')->makeDirectory('imagenes_posts');
 
             $filename = Str::random(20) . '.jpg';
             $image = imagecreatefromstring(file_get_contents($this->imagenPost->getRealPath()));
 
-            // Manejar PNG con transparencia
             if ($this->imagenPost->getClientOriginalExtension() === 'png') {
                 $jpg = imagecreatetruecolor(imagesx($image), imagesy($image));
                 $white = imagecolorallocate($jpg, 255, 255, 255);
@@ -149,22 +147,19 @@ class Feed extends Component
                 $image = $jpg;
             }
 
-            // Crear imagen temporal
             $tempPath = sys_get_temp_dir() . '/' . $filename;
             imagejpeg($image, $tempPath, 75);
             imagedestroy($image);
 
-            // Mover a storage
-            Storage::disk('public')->put(
+            Storage::disk('uploads')->put(
                 'imagenes_posts/' . $filename,
                 file_get_contents($tempPath)
             );
 
-            // Limpiar archivo temporal
             unlink($tempPath);
-
             $imagenPath = 'imagenes_posts/' . $filename;
         }
+
 
         Publicacion::create([
             'user_id' => auth()->id(),
