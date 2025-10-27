@@ -28,11 +28,10 @@ return [
         'uploads' => [
             'driver' => 'local',
             'root' => '/home/easypanel/volumes/sis-pisconet360-uploads',
-            'url' => env('APP_URL') . '/storage/imagenes_posts',
+            'url' => env('APP_URL') . '/storage', // <-- corregido
             'visibility' => 'public',
             'throw' => false,
         ],
-
 
         's3' => [
             'driver' => 's3',
