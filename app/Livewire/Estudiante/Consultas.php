@@ -110,9 +110,10 @@ class Consultas extends Component
         $this->selectedConsulta = Consulta::find($id);
 
         if ($this->selectedConsulta) {
-            // buscar la notificación relacionada con esta consulta
+            // Buscar la notificación relacionada con esta consulta
+            // Usar whereRaw para PostgreSQL
             $notification = auth()->user()->unreadNotifications()
-                ->where('data->consulta_id', $id)
+                ->whereRaw("CAST(data->>'consulta_id' AS INTEGER) = ?", [$id])
                 ->first();
 
             if ($notification) {
