@@ -133,30 +133,42 @@ class Feed extends Component
         $imagenPath = null;
 
         if ($this->imagenPost) {
+            // Crear carpeta si no existe
             Storage::disk('uploads')->makeDirectory('imagenes_posts');
 
-            $filename = Str::random(20) . '.jpg';
+            // Generar nombre aleatorio para el archivo
+            $extension = $this->imagenPost->getClientOriginalExtension();
+            $filename = Str::random(20) . '.' . $extension;
+
+            // Crear imagen desde el archivo subido
             $image = imagecreatefromstring(file_get_contents($this->imagenPost->getRealPath()));
 
-            if ($this->imagenPost->getClientOriginalExtension() === 'png') {
+            // Si es PNG, convertir a JPG manteniendo fondo blanco
+            if (strtolower($extension) === 'png') {
                 $jpg = imagecreatetruecolor(imagesx($image), imagesy($image));
                 $white = imagecolorallocate($jpg, 255, 255, 255);
                 imagefill($jpg, 0, 0, $white);
                 imagecopy($jpg, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
                 imagedestroy($image);
                 $image = $jpg;
+                $filename = pathinfo($filename, PATHINFO_FILENAME) . '.jpg'; // cambiar extensión a jpg
             }
 
+            // Guardar temporalmente la imagen
             $tempPath = sys_get_temp_dir() . '/' . $filename;
             imagejpeg($image, $tempPath, 75);
             imagedestroy($image);
 
+            // Guardar en el disco uploads (volumen persistente)
             Storage::disk('uploads')->put(
                 'imagenes_posts/' . $filename,
                 file_get_contents($tempPath)
             );
 
+            // Eliminar archivo temporal
             unlink($tempPath);
+
+            // Guardar la ruta relativa para la BD
             $imagenPath = 'imagenes_posts/' . $filename;
         }
 
