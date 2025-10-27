@@ -127,18 +127,41 @@ class Feed extends Component
 
         $this->validate([
             'contenidoPost' => 'required|string|max:500',
-             'imagenPost' => 'nullable|image|max:5120|mimes:jpeg,png', // 5120 KB = 5MB
+            'imagenPost' => 'nullable|image|max:5120|mimes:jpeg,png',
         ], $messages);
 
         $imagenPath = null;
 
         if ($this->imagenPost) {
-            $filename = Str::random(20) . '.' . $this->imagenPost->getClientOriginalExtension();
-            $path = storage_path('app/public/imagenes_posts/' . $filename);
+            // Asegurar que el directorio existe
+            Storage::disk('public')->makeDirectory('imagenes_posts');
 
+            $filename = Str::random(20) . '.jpg';
             $image = imagecreatefromstring(file_get_contents($this->imagenPost->getRealPath()));
-            imagejpeg($image, $path, 50); // 75% de calidad, sin metadatos
+
+            // Manejar PNG con transparencia
+            if ($this->imagenPost->getClientOriginalExtension() === 'png') {
+                $jpg = imagecreatetruecolor(imagesx($image), imagesy($image));
+                $white = imagecolorallocate($jpg, 255, 255, 255);
+                imagefill($jpg, 0, 0, $white);
+                imagecopy($jpg, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
+                imagedestroy($image);
+                $image = $jpg;
+            }
+
+            // Crear imagen temporal
+            $tempPath = sys_get_temp_dir() . '/' . $filename;
+            imagejpeg($image, $tempPath, 75);
             imagedestroy($image);
+
+            // Mover a storage
+            Storage::disk('public')->put(
+                'imagenes_posts/' . $filename,
+                file_get_contents($tempPath)
+            );
+
+            // Limpiar archivo temporal
+            unlink($tempPath);
 
             $imagenPath = 'imagenes_posts/' . $filename;
         }
@@ -149,20 +172,12 @@ class Feed extends Component
             'imagenPost' => $imagenPath
         ]);
 
-        // Resetear campos y cerrar modal
         $this->contenidoPost = '';
         $this->imagenPost = null;
         $this->cerrarModal();
 
-        // Reiniciar feed
-        // $this->readyToLoad = false;
-        // $this->perPage = 5;
-        // $this->hasMore = true;
-        // $this->loadPosts();
-
         session()->flash('success', 'Publicación creada exitosamente.');
     }
-
     // COMENTARIOS---------------------------------
 
     public function abrirModalComentario($postId)
