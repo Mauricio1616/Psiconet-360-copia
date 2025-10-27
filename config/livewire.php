@@ -66,7 +66,11 @@ return [
     'temporary_file_upload' => [
         'disk' => 'public',        // Cambia de null a 'public'
         // 'rules' => ['required', 'file', 'max:12288'], // Cambia de null a estas reglas
-        'rules' => ['required', 'image', 'max:5120'], // Reglas personalizadas: solo imágenes, máximo 5MB
+        'rules' => [
+            'required',
+            'mimes:jpg,jpeg,png,pdf,xls,xlsx',
+            'max:5120' // 5 MB máximo
+        ],
         'directory' => 'livewire-tmp',   // Cambia de null a 'livewire-tmp'
         'middleware' => 'throttle:60,1',  // Cambia de null a 'throttle:60,1'
         'preview_mimes' => [
