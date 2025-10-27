@@ -127,7 +127,7 @@ class Feed extends Component
 
         $this->validate([
             'contenidoPost' => 'required|string|max:500',
-            'imagenPost' => 'nullable|image|max:5048|mimes:jpeg,png',
+             'imagenPost' => 'nullable|image|max:5120|mimes:jpeg,png', // 5120 KB = 5MB
         ], $messages);
 
         $imagenPath = null;
