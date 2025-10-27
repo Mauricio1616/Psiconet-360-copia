@@ -62,13 +62,21 @@
                                     ) !!}
                                 </div>
 
-                                @if ($post->imagenPost)
+                                {{-- @if ($post->imagenPost)
                                     <div
                                         class="w-full aspect-square overflow-hidden rounded-lg shadow bg-black relative mt-2">
                                         <img src="{{ Storage::url($post->imagenPost) }}" alt="Post"
                                             class="w-full h-full object-contain">
                                     </div>
+                                @endif --}}
+                                @if ($post->imagenPost)
+                                    <div
+                                        class="w-full aspect-square overflow-hidden rounded-lg shadow bg-black relative mt-2">
+                                        <img src="{{ asset('storage/' . $post->imagenPost) }}" alt="Post"
+                                            class="w-full h-full object-contain">
+                                    </div>
                                 @endif
+
 
                                 {{-- Botones Desktop --}}
                                 <div
