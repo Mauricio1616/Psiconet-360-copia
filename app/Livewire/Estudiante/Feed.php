@@ -7,6 +7,7 @@ use App\Models\Publicacion;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Intervention\Image\ImageManagerStatic as Image;
 
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -133,45 +134,21 @@ class Feed extends Component
         $imagenPath = null;
 
         if ($this->imagenPost) {
-            // Crear carpeta si no existe
             Storage::disk('uploads')->makeDirectory('imagenes_posts');
 
-            // Generar nombre aleatorio para el archivo
-            $extension = $this->imagenPost->getClientOriginalExtension();
-            $filename = Str::random(20) . '.' . $extension;
+            $extension = strtolower($this->imagenPost->getClientOriginalExtension());
+            $filename = Str::random(20) . ($extension === 'png' ? '.jpg' : '.' . $extension);
 
-            // Crear imagen desde el archivo subido
-            $image = imagecreatefromstring(file_get_contents($this->imagenPost->getRealPath()));
+            $image = Image::make($this->imagenPost->getRealPath());
 
-            // Si es PNG, convertir a JPG manteniendo fondo blanco
-            if (strtolower($extension) === 'png') {
-                $jpg = imagecreatetruecolor(imagesx($image), imagesy($image));
-                $white = imagecolorallocate($jpg, 255, 255, 255);
-                imagefill($jpg, 0, 0, $white);
-                imagecopy($jpg, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
-                imagedestroy($image);
-                $image = $jpg;
-                $filename = pathinfo($filename, PATHINFO_FILENAME) . '.jpg'; // cambiar extensión a jpg
+            if ($extension === 'png') {
+                $image->encode('jpg', 75); // convierte a JPG con calidad 75
             }
 
-            // Guardar temporalmente la imagen
-            $tempPath = sys_get_temp_dir() . '/' . $filename;
-            imagejpeg($image, $tempPath, 75);
-            imagedestroy($image);
+            Storage::disk('uploads')->put('imagenes_posts/' . $filename, (string)$image->encode());
 
-            // Guardar en el disco uploads (volumen persistente)
-            Storage::disk('uploads')->put(
-                'imagenes_posts/' . $filename,
-                file_get_contents($tempPath)
-            );
-
-            // Eliminar archivo temporal
-            unlink($tempPath);
-
-            // Guardar la ruta relativa para la BD
             $imagenPath = 'imagenes_posts/' . $filename;
         }
-
 
         Publicacion::create([
             'user_id' => auth()->id(),
