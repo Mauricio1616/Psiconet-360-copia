@@ -5,6 +5,7 @@ namespace App\Livewire\Adm;
 use Livewire\Component;
 use App\Models\DocumentoFormal;
 use Livewire\WithFileUploads;
+use Illuminate\Support\Facades\Storage;
 
 class DocumentosFormales extends Component
 {
@@ -17,7 +18,7 @@ class DocumentosFormales extends Component
 
     public function render()
     {
-       $docs = DocumentoFormal::orderBy('created_at', 'desc')->get();
+        $docs = DocumentoFormal::orderBy('created_at', 'desc')->get();
 
 
         return view('livewire.admin.documentoFormal.index', compact('docs'))
@@ -36,10 +37,18 @@ class DocumentosFormales extends Component
             'caratulaDF'      => 'nullable|image|max:2048',           // 2 MB
         ]);
 
-        // 2. Almacenar archivos
-        $pdfPath   = $this->documentoDF->store('documentos_formales', 'public');
+        // // 2. Almacenar archivos
+        // $pdfPath   = $this->documentoDF->store('documentos_formales', 'public');
+        // $imagePath = $this->caratulaDF
+        //     ? $this->caratulaDF->store('caratulas', 'public')
+        //     : null;
+
+        // Guardar PDF en 'uploads/documentos_formales'
+        $pdfPath = $this->documentoDF->store('documentos_formales', 'uploads');
+
+        // Guardar imagen en 'uploads/caratulas' si existe
         $imagePath = $this->caratulaDF
-            ? $this->caratulaDF->store('caratulas', 'public')
+            ? $this->caratulaDF->store('caratulas', 'uploads')
             : null;
 
         // 3. Crear registro
