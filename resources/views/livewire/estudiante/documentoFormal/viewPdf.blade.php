@@ -10,12 +10,17 @@
             <div class="grid grid-cols-1 md:grid-cols-2 flex-1 h-full">
 
                 {{-- Lado Izquierdo: Visor PDF --}}
+                {{-- <div class="border-b md:border-b-0 md:border-r border-gray-200 h-full">
+                    <iframe
+                        src="{{ asset('pdfjs/web/viewer.html') }}?file={{ urlencode($pdfUrl) }}#toolbar=0&view=FitH&navpanes=0&scrollbar=0&statusbar=0&messages=0"
+                        class="w-full h-full" allowfullscreen frameborder="0">
+                    </iframe>
+                </div> --}}
                 <div class="border-b md:border-b-0 md:border-r border-gray-200 h-full">
-                <iframe
-                    src="{{ asset('pdfjs/web/viewer.html') }}?file={{ urlencode($pdfUrl) }}#toolbar=0&view=FitH&navpanes=0&scrollbar=0&statusbar=0&messages=0"
-                    class="w-full h-full" allowfullscreen frameborder="0">
-                </iframe>
-            </div>
+                    <iframe src="{{ $pdfUrl }}" class="w-full h-[80vh]" frameborder="0" allowfullscreen>
+                    </iframe>
+                </div>
+
 
                 {{-- Lado Derecho: Comentarios --}}
                 <div class="flex flex-col h-full">

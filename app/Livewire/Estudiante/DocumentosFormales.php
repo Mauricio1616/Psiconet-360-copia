@@ -49,7 +49,6 @@ public $verDetalleId = null;
         $this->apellido = $user->apellido;
         $this->img = $user->profile_photo_path;
 
-
         $this->openModal = true;
     }
 
