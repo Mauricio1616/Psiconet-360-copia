@@ -3,6 +3,7 @@
 namespace App\Livewire\Estudiante;
 
 use App\Models\DocumentoFormal as ModelDocumentoFormal;
+use Illuminate\Support\Facades\Storage;
 
 use Livewire\Component;
 
@@ -40,7 +41,7 @@ public $verDetalleId = null;
     {
         $doc = ModelDocumentoFormal::findOrFail($id);
         $user = $doc->user;
-        $this->pdfUrl = \Storage::url($doc->documentoDF);
+        $this->pdfUrl = Storage::url($doc->documentoDF);
         // titulo y descripcion
         $this->titulo = $doc->tituloDF;
         $this->descripcion = $doc->descripcionDF;

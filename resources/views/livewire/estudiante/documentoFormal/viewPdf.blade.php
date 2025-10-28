@@ -10,22 +10,12 @@
             <div class="grid grid-cols-1 md:grid-cols-2 flex-1 h-full">
 
                 {{-- Lado Izquierdo: Visor PDF --}}
-                @php
-                    $pdfUrl = Storage::url($doc->documentoDF); // URL pública
-                @endphp
-
                 <div class="border-b md:border-b-0 md:border-r border-gray-200 h-full">
-                    <iframe
-                        src="{{ asset('pdfjs/web/viewer.html') }}?file={{ urlencode($pdfUrl) }}#toolbar=0&view=FitH&navpanes=0&scrollbar=0&statusbar=0&messages=0"
-                        class="w-full h-full" allowfullscreen frameborder="0">
-                    </iframe>
-                </div>
-                {{-- <div class="border-b md:border-b-0 md:border-r border-gray-200 h-full">
                 <iframe
                     src="{{ asset('pdfjs/web/viewer.html') }}?file={{ urlencode($pdfUrl) }}#toolbar=0&view=FitH&navpanes=0&scrollbar=0&statusbar=0&messages=0"
                     class="w-full h-full" allowfullscreen frameborder="0">
                 </iframe>
-            </div> --}}
+            </div>
 
                 {{-- Lado Derecho: Comentarios --}}
                 <div class="flex flex-col h-full">
