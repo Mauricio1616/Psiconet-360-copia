@@ -64,7 +64,7 @@
                                 @if ($post->imagenPost)
                                     <div
                                         class="w-full aspect-square overflow-hidden rounded-lg shadow bg-black relative mt-2">
-                                        <img src="{{ asset('storage/' . $post->imagenPost) }}" alt="Post"
+                                        <img src="{{ Storage::disk('uploads')->url($post->imagenPost) }}" alt="Post"
                                             class="w-full h-full object-contain">
                                     </div>
                                 @endif
@@ -136,7 +136,7 @@
 
                         @if ($post->imagenPost)
                             <div class="w-full h-[400px] bg-black relative overflow-hidden">
-                                <img src="{{ asset('storage/' . $post->imagenPost) }}" alt="Post"
+                                <img src="{{ Storage::disk('uploads')->url($post->imagenPost) }}" alt="Post"
                                     class="w-full h-full object-cover">
                             </div>
                         @endif

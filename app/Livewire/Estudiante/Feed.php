@@ -131,7 +131,7 @@ class Feed extends Component
 
         if ($this->imagenPost) {
             // Crear carpeta si no existe
-            Storage::disk('public')->makeDirectory('imagenes_posts');
+            Storage::disk('uploads')->makeDirectory('imagenes_posts');
 
             // Generar nombre aleatorio
             $extension = $this->imagenPost->getClientOriginalExtension();
@@ -157,7 +157,7 @@ class Feed extends Component
             imagedestroy($image);
 
             // Subir al disco público
-            Storage::disk('public')->put('imagenes_posts/' . $filename, file_get_contents($tempPath));
+            Storage::disk('uploads')->put('imagenes_posts/' . $filename, file_get_contents($tempPath));
 
             // Eliminar temporal
             unlink($tempPath);
