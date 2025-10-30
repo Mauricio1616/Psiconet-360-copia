@@ -19,7 +19,6 @@ return [
         'uploads' => [
             'driver' => 'local',
             'root' => '/home/easypanel/volumes/sis-pisconet360-uploads',
-            // 'url' => env('APP_URL') . '/storage',
             'url' => env('APP_URL') . '/uploads',
             'visibility' => 'public',
         ],

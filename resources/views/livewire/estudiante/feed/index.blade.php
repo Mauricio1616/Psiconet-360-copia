@@ -77,7 +77,7 @@
                                     </div> --}}
                                     <div
                                         class="w-full aspect-square overflow-hidden rounded-lg shadow bg-black relative mt-2">
-                                        <img src="{{ asset('uploads/' . $post->imagenPost) }}" alt="Post"
+                                        <img src="{{ asset('storage/imagenes_posts/' . $post->imagenPost) }}" alt="Post"
                                             class="w-full h-full object-contain">
                                     </div>
                                 @endif
@@ -149,7 +149,7 @@
 
                         @if ($post->imagenPost)
                             <div class="w-full h-[400px] bg-black relative overflow-hidden">
-                                <img src="{{ asset('uploads/' . $post->imagenPost) }}" alt="Post"
+                                <img src="{{ asset('storage/imagenes_posts/' . $post->imagenPost) }}" alt="Post"
                                     class="w-full h-full object-cover">
                             </div>
                         @endif
