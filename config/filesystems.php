@@ -23,12 +23,12 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            'root' => '/home/easypanel/volumes/sis-pisconet360-uploads',
+
             'url' => env('APP_URL') . '/storage',
             'visibility' => 'public',
         ],
 
-        // Puedes agregar aquí otros discos (ej: s3)
     ],
 
     /*
@@ -38,7 +38,7 @@ return [
     | Estos enlaces se crean con "php artisan storage:link"
     */
     'links' => [
-        public_path('storage') => storage_path('app/public'),
+        public_path('storage') => '/home/easypanel/volumes/sis-pisconet360-uploads',
     ],
 
 ];
