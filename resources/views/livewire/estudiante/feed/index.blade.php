@@ -149,7 +149,7 @@
 
                         @if ($post->imagenPost)
                             <div class="w-full h-[400px] bg-black relative overflow-hidden">
-                                <img src="{{ Storage::url($post->imagenPost) }}" alt="Post"
+                                <img src="{{ asset('uploads/' . $post->imagenPost) }}" alt="Post"
                                     class="w-full h-full object-cover">
                             </div>
                         @endif
