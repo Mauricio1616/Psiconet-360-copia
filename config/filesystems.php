@@ -19,15 +19,17 @@ return [
         'uploads' => [
             'driver' => 'local',
             'root' => '/home/easypanel/volumes/sis-pisconet360-uploads',
-            'url' => env('APP_URL') . '/uploads',
+            'url' => env('APP_URL') . '/storage', // cambiar de /uploads a /storage
             'visibility' => 'public',
         ],
+
 
     ],
 
 
     'links' => [
-        public_path('storage') => storage_path('app/public'),
+        public_path('storage') => '/home/easypanel/volumes/sis-pisconet360-uploads',
     ],
+
 
 ];
