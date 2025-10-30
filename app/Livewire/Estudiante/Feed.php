@@ -86,10 +86,6 @@ class Feed extends Component
 
     public function render()
     {
-        // $posts = $this->readyToLoad
-        //     ? Publicacion::with('user')->latest()->simplePaginate($this->perPage)
-        //     : collect();
-
         $posts = $this->readyToLoad
             ? Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])
             ->latest()
@@ -135,16 +131,16 @@ class Feed extends Component
 
         if ($this->imagenPost) {
             // Crear carpeta si no existe
-            Storage::disk('uploads')->makeDirectory('imagenes_posts');
+            Storage::disk('public')->makeDirectory('imagenes_posts');
 
-            // Generar nombre aleatorio para el archivo
+            // Generar nombre aleatorio
             $extension = $this->imagenPost->getClientOriginalExtension();
             $filename = Str::random(20) . '.' . $extension;
 
-            // Crear imagen desde el archivo subido
+            // Crear imagen desde archivo
             $image = imagecreatefromstring(file_get_contents($this->imagenPost->getRealPath()));
 
-            // Si es PNG, convertir a JPG manteniendo fondo blanco
+            // Si es PNG → convertir a JPG con fondo blanco
             if (strtolower($extension) === 'png') {
                 $jpg = imagecreatetruecolor(imagesx($image), imagesy($image));
                 $white = imagecolorallocate($jpg, 255, 255, 255);
@@ -152,40 +148,39 @@ class Feed extends Component
                 imagecopy($jpg, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
                 imagedestroy($image);
                 $image = $jpg;
-                $filename = pathinfo($filename, PATHINFO_FILENAME) . '.jpg'; // cambiar extensión a jpg
+                $filename = pathinfo($filename, PATHINFO_FILENAME) . '.jpg'; // cambiar extensión
             }
 
-            // Guardar temporalmente la imagen
+            // Guardar temporalmente
             $tempPath = sys_get_temp_dir() . '/' . $filename;
             imagejpeg($image, $tempPath, 75);
             imagedestroy($image);
 
-            // Guardar en el disco uploads (volumen persistente)
-            Storage::disk('uploads')->put(
-                'imagenes_posts/' . $filename,
-                file_get_contents($tempPath)
-            );
+            // Subir al disco público
+            Storage::disk('public')->put('imagenes_posts/' . $filename, file_get_contents($tempPath));
 
-            // Eliminar archivo temporal
+            // Eliminar temporal
             unlink($tempPath);
 
-            // Guardar la ruta relativa para la BD
+            // Guardar ruta relativa (sin /storage)
             $imagenPath = 'imagenes_posts/' . $filename;
         }
 
-
+        // Crear publicación
         Publicacion::create([
             'user_id' => auth()->id(),
             'contenidoPost' => $this->contenidoPost,
             'imagenPost' => $imagenPath
         ]);
 
+        // Resetear formulario
         $this->contenidoPost = '';
         $this->imagenPost = null;
         $this->cerrarModal();
 
         session()->flash('success', 'Publicación creada exitosamente.');
     }
+
     // COMENTARIOS---------------------------------
 
     public function abrirModalComentario($postId)
