@@ -183,7 +183,18 @@ class Feed extends Component
 
     public function eliminarPost()
     {
-        dd('Eliminar publicación');
+        // Eliminar imagen si existe
+        if ($this->selectedPost->imagenPost) {
+            Storage::disk('uploads')->delete($this->selectedPost->imagenPost);
+        }
+
+        // Eliminar publicación
+        $this->selectedPost->delete();
+
+        // Cerrar modal y resetear
+        $this->cerrarModalComentario();
+
+        session()->flash('success', 'Publicación eliminada exitosamente.');
     }
 
     // COMENTARIOS---------------------------------
