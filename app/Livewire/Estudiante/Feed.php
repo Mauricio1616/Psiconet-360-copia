@@ -181,6 +181,11 @@ class Feed extends Component
         session()->flash('success', 'Publicación creada exitosamente.');
     }
 
+    public function eliminarPost()
+    {
+        dd('Eliminar publicación');
+    }
+
     // COMENTARIOS---------------------------------
 
     public function abrirModalComentario($postId)
