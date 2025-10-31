@@ -7,7 +7,7 @@ Red Social de Psicologia
 storage-link
 
 # usuario
-✅ Usuario que ejecuta Laravel/PHP:
+PHP-FPM
 Usuario: nobody
 Grupo: nogroup
 Eso significa que los directorios storage y bootstrap/cache deben pertenecer al usuario nobody dentro del contenedor para que Laravel pueda escribir.
