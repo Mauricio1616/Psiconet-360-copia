@@ -78,7 +78,8 @@ Route::get('/offline', function () {
 
 Route::get('/phpinfo', function() {
     return response()->json([
+        'php_ini_path' => php_ini_loaded_file(),
         'upload_max_filesize' => ini_get('upload_max_filesize'),
-        'post_max_size' => ini_get('post_max_size'),
+        'post_max_size' => ini_get('post_max_size')
     ]);
 });
