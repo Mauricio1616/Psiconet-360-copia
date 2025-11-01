@@ -37,11 +37,6 @@ class DocumentosFormales extends Component
             'caratulaDF'      => 'nullable|image|max:2048',           // 2 MB
         ]);
 
-        // // 2. Almacenar archivos
-        // $pdfPath   = $this->documentoDF->store('documentos_formales', 'public');
-        // $imagePath = $this->caratulaDF
-        //     ? $this->caratulaDF->store('caratulas', 'public')
-        //     : null;
 
         // Guardar PDF en 'uploads/documentos_formales'
         $pdfPath = $this->documentoDF->store('documentos_formales', 'uploads');

@@ -55,9 +55,9 @@ class Libro extends Component
             'portadaLibro'     => 'nullable|image|max:2048', // 2 MB
         ]);
 
-        $pdfPath   = $this->archivoLibro->store('biblioteca/libros', 'public');
+        $pdfPath   = $this->archivoLibro->store('biblioteca/libros', 'uploads');
         $imagePath = $this->portadaLibro
-            ? $this->portadaLibro->store('biblioteca/portadas', 'public')
+            ? $this->portadaLibro->store('biblioteca/portadas', 'uploads')
             : null;
 
         modelLibro::create([
