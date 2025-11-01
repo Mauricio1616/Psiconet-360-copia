@@ -14,7 +14,6 @@ use Illuminate\Support\Str;
 use Spatie\ImageOptimizer\OptimizerChainFactory;
 use Spatie\ImageOptimizer\Optimizers\Jpegoptim;
 
-
 class Feed extends Component
 {
     use WithFileUploads;
@@ -180,7 +179,6 @@ class Feed extends Component
 
         session()->flash('success', 'Publicación creada exitosamente.');
     }
-
     public function eliminarPost($id)
     {
         $post = Publicacion::findOrFail($id);
