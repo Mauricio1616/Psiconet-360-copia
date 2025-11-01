@@ -1,6 +1,6 @@
 <div>
     @include('components.alert')
-    
+
     <div class="max-w-12xl mx-auto bg-white rounded-3xl shadow-2xl p-6 sm:p-8 lg:p-10">
 
         <h2 class="text-xl font-bold text-indigo-800 mb-6 text-center">Documentos Formales</h2>
@@ -42,7 +42,7 @@
                             {{-- caratula --}}
                             <td class="px-6 py-4 whitespace-nowrap">
                                 @if ($doc->caratulaDF)
-                                    <img src="{{ Storage::url($doc->caratulaDF) }}" alt="Caratula"
+                                    <img src="{{ asset('storage/'.$doc->caratulaDF) }}" alt="Caratula"
                                         class="h-20 w-16 object-cover rounded-md border border-gray-300">
                                 @else
                                     <div
@@ -79,9 +79,8 @@
                             </td>
 
 
-
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800 space-x-3">
-                                <a href="{{ Storage::url($doc->documentoDF) }}" target="_blank"
+                                <a href="{{ asset('storage/'.$doc->documentoDF) }}" target="_blank"
                                     class="bg-indigo-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-indigo-700 transition">
                                     Ver PDF
                                 </a>

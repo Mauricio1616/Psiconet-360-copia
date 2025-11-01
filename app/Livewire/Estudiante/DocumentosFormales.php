@@ -22,8 +22,8 @@ class DocumentosFormales extends Component
     public $apellido = '';
     public $img = '';
 
-//    MODAL PEQUEÑO
-public $verDetalleId = null;
+    //    MODAL PEQUEÑO
+    public $verDetalleId = null;
     public function render()
     {
 
@@ -41,7 +41,7 @@ public $verDetalleId = null;
     {
         $doc = ModelDocumentoFormal::findOrFail($id);
         $user = $doc->user;
-        $this->pdfUrl = Storage::url($doc->documentoDF);
+        $this->pdfUrl = $doc->documentoDF;
         // titulo y descripcion
         $this->titulo = $doc->tituloDF;
         $this->descripcion = $doc->descripcionDF;

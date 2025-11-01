@@ -23,7 +23,7 @@
             <div class="max-w-4xl mx-auto flex flex-col sm:flex-row gap-6">
                 <!-- Portada del libro -->
                 <div class="flex-shrink-0 w-full sm:w-48">
-                    <img src="{{ Storage::url($libroSeleccionado->portadaLibro) }}"
+                    <img src="{{ asset('storage/'.$libro->portadaLibro) }}"
                          alt="Portada {{ $libroSeleccionado->tituloLibro }}"
                          class="rounded-lg w-full h-auto aspect-[2/3] object-cover shadow-md">
                 </div>

@@ -34,7 +34,7 @@
                             <td class="px-6 py-4 text-sm">{{ $index + 1 }}</td>
                             <td class="px-6 py-4">
                                 @if ($libro->portadaLibro)
-                                    <img src="{{ Storage::url($libro->portadaLibro) }}"
+                                    <img src="{{ asset('storage/'.$libro->portadaLibro) }}"
                                         class="h-20 w-16 object-cover rounded-md border border-gray-300">
                                 @else
                                     <div

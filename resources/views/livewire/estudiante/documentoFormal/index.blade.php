@@ -3,7 +3,6 @@
     @include('components.alert')
     {{-- modal --}}
     @include('livewire.estudiante.documentoFormal.viewPdf')
-    @include('livewire.estudiante.documentoFormal.viewTextCompleto')
     {{-- Contenido principal --}}
     <div class="text-center mb-12 px-4 sm:px-0">
         <h2 class="text-3xl sm:text-4xl font-extrabold text-indigo-700 mb-4 drop-shadow-md">
@@ -26,7 +25,7 @@
                 <div wire:click="abrirModal({{ $doc->id }})" class="cursor-pointer block">
                     <div class="w-full aspect-[5/7]">
                         @if ($doc->caratulaDF)
-                            <img src="{{ Storage::url($doc->caratulaDF) }}" alt="Carátula"
+                            <img src="{{ asset('storage/' . $doc->caratulaDF) }}" alt="Carátula"
                                 class="w-full h-full object-cover">
                         @else
                             <div class="w-full h-full bg-indigo-100 flex items-center justify-center">

@@ -28,7 +28,7 @@
                 class="relative group cursor-pointer border-4 border-white rounded-xl shadow-xl overflow-hidden hover:shadow-lg transition ">
                 {{-- Portada --}}
                 @if ($libro->portadaLibro)
-                    <img src="{{ Storage::url($libro->portadaLibro) }}" alt="{{ $libro->tituloLibro }}"
+                    <img src="{{ asset('storage/'.$libro->portadaLibro) }}" alt="{{ $libro->tituloLibro }}"
                         class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105">
                 @else
                     <div class="w-full h-64 flex items-center justify-center bg-gray-200 text-gray-700 font-bold">
