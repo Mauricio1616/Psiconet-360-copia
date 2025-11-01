@@ -37,11 +37,24 @@
                     <!-- Desktop Card -->
                     <div class="hidden sm:block bg-white shadow rounded-lg p-6 relative">
                         <!-- Botón eliminar (arriba a la derecha) -->
-                        <button wire:click="eliminarPost({{ $post->id }})"
-                            class="absolute top-2 right-2 text-gray-400 hover:text-red-600 transition"
-                            title="Eliminar publicación">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
+
+                        <!-- Dropdown opciones (desktop) -->
+                        <div x-data="{ dropdownOpen: false }" @click.outside="dropdownOpen = false"
+                            class="absolute top-2 right-2 inline-block text-left z-10">
+                            <button @click="dropdownOpen = !dropdownOpen"
+                                class="text-gray-400 hover:text-gray-600 transition">
+                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                            </button>
+
+                            <div :class="dropdownOpen ? 'top-full opacity-100 visible' : 'top-[110%] invisible opacity-0'"
+                                class="absolute right-0 mt-2 w-32 rounded-md bg-white py-1 shadow-lg transition-all">
+                                <button wire:click="eliminarPost({{ $post->id }})"
+                                    class="block w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-50">
+                                    Eliminar
+                                </button>
+                            </div>
+                        </div>
+
 
                         <div class="flex items-start space-x-3">
                             {{-- Avatar --}}
@@ -72,8 +85,10 @@
                                 @if ($post->imagenPost)
                                     <div
                                         class="w-full aspect-square overflow-hidden rounded-lg shadow bg-black relative mt-2">
-                                        <img src="{{ Storage::disk('uploads')->url($post->imagenPost) }}"
-                                            alt="Post" class="w-full h-full object-contain">
+                                        {{-- <img src="{{ Storage::disk('uploads')->url($post->imagenPost) }}"
+                                            alt="Post" class="w-full h-full object-contain"> --}}
+                                        <img src="{{ asset('storage/' . $post->imagenPost) }}" alt="Post"
+                                            class="w-full h-full object-contain">
                                     </div>
                                 @endif
 
@@ -241,7 +256,7 @@
             </div>
         @endif
     </div>
-    {{-- feed --}}
+
 
 </div>
 
