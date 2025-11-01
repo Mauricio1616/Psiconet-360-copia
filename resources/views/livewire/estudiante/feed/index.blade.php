@@ -3,6 +3,7 @@
     @include('components.alert')
     @include('livewire.estudiante.feed.create')
     @include('livewire.estudiante.feed.comentario')
+    @include('livewire.estudiante.feed.delete')
 
     <!-- Bienvenida -->
     <div class="bg-white shadow">
@@ -39,21 +40,32 @@
                         <!-- Botón eliminar (arriba a la derecha) -->
 
                         <!-- Dropdown opciones (desktop) -->
-                        <div x-data="{ dropdownOpen: false }" @click.outside="dropdownOpen = false"
-                            class="absolute top-2 right-2 inline-block text-left z-10">
-                            <button @click="dropdownOpen = !dropdownOpen"
-                                class="text-gray-400 hover:text-gray-600 transition">
-                                <i class="fa-solid fa-ellipsis-vertical"></i>
-                            </button>
+                        @auth
+                            @if ($post->user_id === auth()->id())
+                                <div x-data="{ dropdownOpen: false }" @click.outside="dropdownOpen = false"
+                                    class="absolute top-2 right-4 inline-block text-left z-10">
 
-                            <div :class="dropdownOpen ? 'top-full opacity-100 visible' : 'top-[110%] invisible opacity-0'"
-                                class="absolute right-0 mt-2 w-32 rounded-md bg-white py-1 shadow-lg transition-all">
-                                <button wire:click="eliminarPost({{ $post->id }})"
-                                    class="block w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-50">
-                                    Eliminar
-                                </button>
-                            </div>
-                        </div>
+                                    {{-- Botón 3 puntos --}}
+                                    <button @click="dropdownOpen = !dropdownOpen"
+                                        class="text-gray-400 hover:text-gray-600 transition">
+                                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                                    </button>
+
+                                    {{-- Menú desplegable --}}
+                                    <div :class="dropdownOpen ? 'top-full opacity-100 visible' : 'top-[110%] invisible opacity-0'"
+                                        class="absolute right-0 mt-2 w-32 rounded-xl bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm
+                        shadow-lg shadow-black/10 dark:shadow-black/30
+                        border border-white/20 dark:border-gray-700/30
+                        transition-all duration-200 ease-out">
+
+                                        <button @click="$dispatch('confirm-delete', { id: {{ $post->id }} })"
+                                            class="block w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg">
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+                            @endif
+                        @endauth
 
 
                         <div class="flex items-start space-x-3">
@@ -170,7 +182,7 @@
 
                         @if ($post->imagenPost)
                             <div class="w-full h-[400px] bg-black relative overflow-hidden">
-                                <img src="{{ Storage::disk('uploads')->url($post->imagenPost) }}" alt="Post"
+                                <img src="{{ asset('storage/' . $post->imagenPost) }}" alt="Post"
                                     class="w-full h-full object-cover">
                             </div>
                         @endif

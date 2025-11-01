@@ -76,7 +76,7 @@ class Feed extends Component
 
     public function loadPosts()
     {
-        sleep(2);
+        sleep(1);
         $this->readyToLoad = true;
 
         // Verificar si hay posts para mostrar el infinite scroll
@@ -181,18 +181,14 @@ class Feed extends Component
         session()->flash('success', 'Publicación creada exitosamente.');
     }
 
-    public function eliminarPost()
+    public function eliminarPost($id)
     {
+        $post = Publicacion::findOrFail($id);
         // Eliminar imagen si existe
-        if ($this->selectedPost->imagenPost) {
-            Storage::disk('uploads')->delete($this->selectedPost->imagenPost);
+        if ($post->imagenPost) {
+            Storage::disk('uploads')->delete($post->imagenPost);
         }
-
-        // Eliminar publicación
-        $this->selectedPost->delete();
-
-        // Cerrar modal y resetear
-        $this->cerrarModalComentario();
+        $post->delete();
 
         session()->flash('success', 'Publicación eliminada exitosamente.');
     }
