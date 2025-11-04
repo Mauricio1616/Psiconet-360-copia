@@ -4,9 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Encuesta extends Model
 {
+    use SoftDeletes;
     use HasFactory;
 
     protected $fillable = [
@@ -56,7 +58,7 @@ class Encuesta extends Model
     public function calcularPorcentajes()
     {
         $totalVotos = $this->total_votos;
-        
+
         if ($totalVotos === 0) {
             return [];
         }
@@ -78,7 +80,7 @@ class Encuesta extends Model
         }
 
         $ahora = now();
-        
+
         if ($this->fecha_inicio && $ahora < $this->fecha_inicio) {
             return false;
         }

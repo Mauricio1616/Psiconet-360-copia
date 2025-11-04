@@ -7,16 +7,26 @@
         </p>
     </div>
 
-    {{-- Buscador --}}
-    <div class="flex justify-center mb-8">
-        <div class="flex w-full sm:w-96 shadow-sm">
-            <input type="text" wire:model.defer="search" placeholder="Buscar por título, autor o categoría..."
-                class="flex-1 px-4 py-2 border border-gray-300 border-r-0 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+    <div class="flex flex-col sm:flex-row justify-center mb-8 gap-3">
+        {{-- Filtro por Área --}}
+        <div class="flex w-full sm:w-80 shadow-sm">
+            <select wire:model="selectedArea"
+                wire:change="filtrarLibros" 
+                class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                <option value="">Todas las áreas</option>
+                @foreach ($areaLibros as $row)
+                    <option value="{{ $row->areaLibro }}">{{ $row->areaLibro }}</option>
+                @endforeach
+            </select>
+        </div>
 
-            <button wire:click="buscar"
-                class="bg-indigo-600 text-white px-4 py-2 rounded-r-lg hover:bg-indigo-700 transition">
-                Buscar
-            </button>
+
+        {{-- Buscador por texto --}}
+        <div class="flex w-full sm:w-96 shadow-sm"> <input type="text" wire:model.debounce.500ms="search"
+                placeholder="Buscar por título, autor o categoría..."
+                class="flex-1 px-4 py-2 border border-gray-300 border-r-0 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+            {{-- Opcional: botón, pero ya no es necesario para filtrar --}} <button wire:click="filtrarLibros"
+                class="bg-indigo-600 text-white px-4 py-2 rounded-r-lg hover:bg-indigo-700 transition"> Buscar </button>
         </div>
     </div>
 
@@ -28,8 +38,8 @@
                 class="relative group cursor-pointer border-4 border-white rounded-xl shadow-xl overflow-hidden hover:shadow-lg transition ">
                 {{-- Portada --}}
                 @if ($libro->portadaLibro)
-                    <img src="{{ asset('storage/'.$libro->portadaLibro) }}" alt="{{ $libro->tituloLibro }}"
-                        class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105">
+                    <img src="{{ asset('storage/' . $libro->portadaLibro) }}" alt="{{ $libro->tituloLibro }}"
+                        class="w-full h-80 object-cover transition-transform duration-300 group-hover:scale-105">
                 @else
                     <div class="w-full h-64 flex items-center justify-center bg-gray-200 text-gray-700 font-bold">
                         Sin Portada

@@ -46,35 +46,29 @@
 
 
             @if (!empty($errores))
-                <div class="bg-red-100 text-red-700 p-4 rounded mb-4">
+                <div class="bg-red-100 text-red-700 p-4 rounded mb-4 max-h-64 overflow-y-auto">
                     <h3 class="font-bold mb-3">Errores en la importación:</h3>
                     <ul class="list-disc list-inside space-y-2">
                         @foreach ($errores as $error)
-                            @php
-                                // Separar mensaje del JSON si lo tiene
-                                preg_match('/^(.*?):\s*(\{.*\})$/', $error, $matches);
-                                $tipoError = $matches[1] ?? $error;
-                                $json = $matches[2] ?? null;
-                                $data = $json ? json_decode($json, true) : null;
-                            @endphp
-
-                            @if ($data)
-                                <li>
-                                    <strong>{{ $tipoError }}:</strong><br>
-                                    Nombre: {{ $data['nombre'] ?? 'N/A' }} <br>
-                                    Apellido: {{ $data['apellido'] ?? 'N/A' }} <br>
-                                    WhatsApp: {{ $data['whatsapp'] ?? 'N/A' }} <br>
-                                    Email: {{ $data['email'] ?? 'N/A' }} <br>
-                                    Registro: {{ $data['registrouniversitario'] ?? 'N/A' }} <br>
-                                    Número CI: {{ $data['numeroci'] ?? 'N/A' }}
-                                </li>
-                            @else
-                                <li>{{ $error }}</li>
-                            @endif
+                            <li>
+                                <strong>Fila {{ $error['fila'] }}:</strong><br>
+                                Errores: {{ implode(', ', $error['errores']) }}<br>
+                                Datos:
+                                Nombre: {{ $error['datos']['nombre'] ?? 'N/A' }} <br>
+                                Apellido: {{ $error['datos']['apellido'] ?? 'N/A' }} <br>
+                                WhatsApp: {{ $error['datos']['whatsapp'] ?? 'N/A' }} <br>
+                                Email: {{ $error['datos']['email'] ?? 'N/A' }} <br>
+                                Registro:
+                                {{ $error['datos']['registrouniversitario'] ?? ($error['datos']['registro_universitario'] ?? 'N/A') }}
+                                <br>
+                                Número CI: {{ $error['datos']['numeroci'] ?? ($error['datos']['numero_ci'] ?? 'N/A') }}
+                            </li>
                         @endforeach
                     </ul>
                 </div>
             @endif
+
+
 
 
 

@@ -13,7 +13,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::Xkpmu0elso9iUlDK',
+            '_route' => 'generated::moSUmmdFpiHRGwsD',
           ),
           1 => NULL,
           2 => 
@@ -492,13 +492,13 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      '/livewire/livewire.min.js' => 
+      '/livewire/livewire.js' => 
       array (
         0 => 
         array (
           0 => 
           array (
-            '_route' => 'generated::7pRlIzHtft73lXRd',
+            '_route' => 'generated::UWSN825X7Hicdiye',
           ),
           1 => NULL,
           2 => 
@@ -518,7 +518,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::Mvc4XNgLBtrDW9cT',
+            '_route' => 'generated::mWi118bNopdE2JK4',
           ),
           1 => NULL,
           2 => 
@@ -557,7 +557,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::FqcwBo0X12dtiYUt',
+            '_route' => 'generated::0qB9UtznqtRDVvB7',
           ),
           1 => NULL,
           2 => 
@@ -577,7 +577,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::OU4X43DGivXuDH4o',
+            '_route' => 'generated::dPrhJOUmnyjrVOTC',
           ),
           1 => NULL,
           2 => 
@@ -597,7 +597,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::d8Qws0FOiFdpzDfb',
+            '_route' => 'generated::1g5V3OuRdkfSeM4R',
           ),
           1 => NULL,
           2 => 
@@ -977,7 +977,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::RgZmH8PSowvTIDxL',
+            '_route' => 'generated::C2mfwkSGzl1dEYd4',
           ),
           1 => NULL,
           2 => 
@@ -997,7 +997,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::PsbPPOeHJxI9Zrxc',
+            '_route' => 'generated::XWn570ULGDIqmiw9',
           ),
           1 => NULL,
           2 => 
@@ -1122,7 +1122,7 @@ app('router')->setCompiledRoutes(
   ),
   'attributes' => 
   array (
-    'generated::Xkpmu0elso9iUlDK' => 
+    'generated::moSUmmdFpiHRGwsD' => 
     array (
       'methods' => 
       array (
@@ -1134,7 +1134,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Aprendible\\StorageLinkRoute\\Http\\Controllers\\StorageLinkController@__invoke',
         'controller' => 'Aprendible\\StorageLinkRoute\\Http\\Controllers\\StorageLinkController',
-        'as' => 'generated::Xkpmu0elso9iUlDK',
+        'as' => 'generated::moSUmmdFpiHRGwsD',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2151,19 +2151,19 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::7pRlIzHtft73lXRd' => 
+    'generated::UWSN825X7Hicdiye' => 
     array (
       'methods' => 
       array (
         0 => 'GET',
         1 => 'HEAD',
       ),
-      'uri' => 'livewire/livewire.min.js',
+      'uri' => 'livewire/livewire.js',
       'action' => 
       array (
         'uses' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile',
         'controller' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile',
-        'as' => 'generated::7pRlIzHtft73lXRd',
+        'as' => 'generated::UWSN825X7Hicdiye',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2179,7 +2179,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::Mvc4XNgLBtrDW9cT' => 
+    'generated::mWi118bNopdE2JK4' => 
     array (
       'methods' => 
       array (
@@ -2191,7 +2191,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@maps',
         'controller' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@maps',
-        'as' => 'generated::Mvc4XNgLBtrDW9cT',
+        'as' => 'generated::mWi118bNopdE2JK4',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2262,7 +2262,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::FqcwBo0X12dtiYUt' => 
+    'generated::0qB9UtznqtRDVvB7' => 
     array (
       'methods' => 
       array (
@@ -2279,13 +2279,13 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:77:"function (\\Illuminate\\Http\\Request $request) {
     return $request->user();
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009450000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009570000000000000000";}}',
         'namespace' => NULL,
         'prefix' => 'api',
         'where' => 
         array (
         ),
-        'as' => 'generated::FqcwBo0X12dtiYUt',
+        'as' => 'generated::0qB9UtznqtRDVvB7',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2301,7 +2301,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::OU4X43DGivXuDH4o' => 
+    'generated::dPrhJOUmnyjrVOTC' => 
     array (
       'methods' => 
       array (
@@ -2329,8 +2329,8 @@ app('router')->setCompiledRoutes(
                     return response(\\Illuminate\\Support\\Facades\\View::file(\'C:\\\\Users\\\\wild-sis\\\\Documents\\\\MI REPOSITORIO\\\\Psiconet-360\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Configuration\'.\'/../resources/health-up.blade.php\', [
                         \'exception\' => $exception,
                     ]), status: $exception ? 500 : 200);
-                }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"00000000000009430000000000000000";}}',
-        'as' => 'generated::OU4X43DGivXuDH4o',
+                }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"00000000000009550000000000000000";}}',
+        'as' => 'generated::dPrhJOUmnyjrVOTC',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2346,7 +2346,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::d8Qws0FOiFdpzDfb' => 
+    'generated::1g5V3OuRdkfSeM4R' => 
     array (
       'methods' => 
       array (
@@ -2362,13 +2362,13 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:44:"function () {
     return \\view(\'welcome\');
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009080000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"000000000000091a0000000000000000";}}',
         'namespace' => NULL,
         'prefix' => '',
         'where' => 
         array (
         ),
-        'as' => 'generated::d8Qws0FOiFdpzDfb',
+        'as' => 'generated::1g5V3OuRdkfSeM4R',
       ),
       'fallback' => false,
       'defaults' => 
@@ -3112,7 +3112,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::RgZmH8PSowvTIDxL' => 
+    'generated::C2mfwkSGzl1dEYd4' => 
     array (
       'methods' => 
       array (
@@ -3128,13 +3128,13 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:44:"function () {
     return \\view(\'offline\');
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"000000000000090e0000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009200000000000000000";}}',
         'namespace' => NULL,
         'prefix' => '',
         'where' => 
         array (
         ),
-        'as' => 'generated::RgZmH8PSowvTIDxL',
+        'as' => 'generated::C2mfwkSGzl1dEYd4',
       ),
       'fallback' => false,
       'defaults' => 
@@ -3150,7 +3150,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::PsbPPOeHJxI9Zrxc' => 
+    'generated::XWn570ULGDIqmiw9' => 
     array (
       'methods' => 
       array (
@@ -3170,13 +3170,13 @@ app('router')->setCompiledRoutes(
         \'upload_max_filesize\' => \\ini_get(\'upload_max_filesize\'),
         \'post_max_size\' => \\ini_get(\'post_max_size\')
     ]);
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009220000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009340000000000000000";}}',
         'namespace' => NULL,
         'prefix' => '',
         'where' => 
         array (
         ),
-        'as' => 'generated::PsbPPOeHJxI9Zrxc',
+        'as' => 'generated::XWn570ULGDIqmiw9',
       ),
       'fallback' => false,
       'defaults' => 
@@ -3242,7 +3242,7 @@ app('router')->setCompiledRoutes(
                         $config,
                         $isProduction
                     ))($request, $path);
-                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"00000000000009240000000000000000";}}',
+                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"00000000000009360000000000000000";}}',
         'as' => 'storage.local',
       ),
       'fallback' => false,

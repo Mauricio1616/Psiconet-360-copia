@@ -23,6 +23,11 @@ return new class extends Migration
             $table->integer('vistasLibro')->default(0);
             $table->integer('descargasLibro')->default(0);
             $table->enum('estadoLibro', ['borrador', 'publicado', 'archivado'])->nullable();
+            // area y asignatura
+            $table->string('areaLibro')->nullable();
+            $table->string('asignaturaLibro')->nullable();
+
+            $table->softDeletes();
             $table->timestamps();
         });
     }

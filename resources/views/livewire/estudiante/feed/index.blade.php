@@ -47,7 +47,10 @@
 
                                     {{-- Botón 3 puntos --}}
                                     <button @click="dropdownOpen = !dropdownOpen"
-                                        class="text-gray-400 hover:text-gray-600 transition">
+                                        class="relative flex items-center justify-center w-10 h-10
+               rounded-full bg-transparent text-gray-600
+               hover:bg-gray-300 hover:shadow-lg
+               transition-all duration-300">
                                         <i class="fa-solid fa-ellipsis-vertical"></i>
                                     </button>
 
@@ -97,8 +100,6 @@
                                 @if ($post->imagenPost)
                                     <div
                                         class="w-full aspect-square overflow-hidden rounded-lg shadow bg-black relative mt-2">
-                                        {{-- <img src="{{ Storage::disk('uploads')->url($post->imagenPost) }}"
-                                            alt="Post" class="w-full h-full object-contain"> --}}
                                         <img src="{{ asset('storage/' . $post->imagenPost) }}" alt="Post"
                                             class="w-full h-full object-contain">
                                     </div>

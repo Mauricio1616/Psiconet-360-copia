@@ -16,10 +16,12 @@ return new class extends Migration
             $table->foreignId('encuesta_id')->constrained()->onDelete('cascade');
             $table->foreignId('opcion_id')->constrained('opcion_encuestas')->onDelete('cascade');
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); // quien votó
-            $table->timestamps();
-            
+
+
             // Evitar votos duplicados por usuario en la misma encuesta
             $table->unique(['encuesta_id', 'user_id'], 'unique_user_encuesta');
+             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

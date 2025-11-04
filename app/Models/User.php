@@ -10,9 +10,11 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class User extends Authenticatable
 {
+    use SoftDeletes;
     use HasApiTokens;
     use HasRoles;
 
@@ -34,6 +36,7 @@ class User extends Authenticatable
         'genero',
         'fechaNacimiento',
         'presentacion',
+        'estadoCuenta',
         'profile_photo_path',
         'portada_photo_path',
     ];
@@ -55,13 +58,13 @@ class User extends Authenticatable
     {
         return $this->hasMany(Libro::class);
     }
-    
+
     // relacion con encuestas creadas
     public function encuestas()
     {
         return $this->hasMany(Encuesta::class);
     }
-    
+
     // relacion con votos realizados
     public function votosEncuestas()
     {

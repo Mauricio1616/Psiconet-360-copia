@@ -1,5 +1,6 @@
 <div>
     @include('components.alert')
+    @include('components.delete-modal')
 
     <div class="max-w-12xl mx-auto bg-white rounded-3xl shadow-2xl p-6 sm:p-8 lg:p-10">
 
@@ -19,7 +20,7 @@
                         <th class="px-6 py-3 text-left text-sm font-medium text-indigo-700 uppercase tracking-wider">#
                         </th>
                         <th class="px-6 py-3 text-left text-sm font-medium text-indigo-700 uppercase tracking-wider">
-                            Caratula</th>
+                            Caratula  </th>
                         <th class="px-6 py-3 text-left text-sm font-medium text-indigo-700 uppercase tracking-wider">
                             Título</th>
                         <th class="px-6 py-3 text-left text-sm font-medium text-indigo-700 uppercase tracking-wider">
@@ -72,7 +73,9 @@
                                     <option value="borrador" @if ($doc->estadoDF === 'borrador') selected @endif>Borrador
                                     </option>
                                     <option value="publicado" @if ($doc->estadoDF === 'publicado') selected @endif>
-                                        Publicado</option>
+                                        Publicado <i class="fa-regular fa-circle-check"></i>
+
+                                    </option>
                                     <option value="archivado" @if ($doc->estadoDF === 'archivado') selected @endif>
                                         Archivado</option>
                                 </select>
@@ -84,7 +87,7 @@
                                     class="bg-indigo-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-indigo-700 transition">
                                     Ver PDF
                                 </a>
-                                <button onclick="confirmDelete({{ $doc->id }})"
+                                <button @click="$dispatch('confirm-delete', { id: {{ $doc->id }} })"
                                     class="bg-red-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-red-700 transition">
                                     Eliminar
                                 </button>

@@ -17,7 +17,9 @@ class Usuario extends Component
     public $numeroCi;
     public $email;
     public $registroUniversitario;
+    public $estadoCuenta;
     public $rol;
+      public $mostrarEliminados = false;
 
     protected $rules = [
         'name' => 'required|string|min:3',
@@ -89,7 +91,7 @@ class Usuario extends Component
     }
 
     // --- Eliminar usuario ---
-    public function eliminar($id)
+    public function delete($id)
     {
         $usuario = User::find($id);
         if ($usuario) {
@@ -110,5 +112,39 @@ class Usuario extends Component
             'registroUniversitario',
             'rol'
         ]);
+    }
+    public function updateEstado($id)
+    {
+        $usuario = User::find($id);
+        if ($usuario) {
+            $usuario->estadoCuenta = !$usuario->estadoCuenta;
+            $usuario->save();
+            session()->flash('success', 'Estado de cuenta actualizado correctamente.');
+        }
+    }
+
+    public function registrosEliminados()
+    {
+        $this->mostrarEliminados = true;
+    }
+
+    public function restaurar($id)
+    {
+        $user = User::withTrashed()->find($id);
+
+        if ($user && $user->trashed()) {
+            $user->restore();
+            session()->flash('success', 'Usuario restaurado correctamente.');
+        }
+        $this->mostrarEliminados = false;
+    }
+    public function eliminarPermanentemente($id)
+    {
+        $user = User::withTrashed()->find($id);
+
+        if ($user && $user->trashed()) {
+            $user->forceDelete();
+            session()->flash('success', 'Usuario eliminado permanentemente.');
+        }
     }
 }

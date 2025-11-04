@@ -6,67 +6,74 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? config('app.name') }}</title>
-    {{-- CSS principal --}}
-    {{-- <link rel="stylesheet" href="{{ asset('build/assets/app-BLQnzmJG.css') }}"> --}}
 
-    {{-- JS principal --}}
-    {{-- <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script> --}}
-
+    <!-- TailwindCSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome -->
     <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>
+
+    <!-- LibreIcons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wild-wild/LibreIcons/css/icons.css">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    {{-- pwa --}}
+
+    {{-- Soporte PWA --}}
     @laravelPWA
+
     @livewireStyles
 </head>
 
 <body class="bg-gray-100 flex h-full">
 
-    <!-- Sidebar (escritorio) -->
+    <!-- Botón menú móvil -->
+    <button id="menu-toggle" class="md:hidden p-4 text-gray-800 fixed z-50">
+        <i class="fas fa-bars text-2xl"></i>
+    </button>
+
+    <!-- Sidebar (desktop) -->
     <aside class="hidden md:flex w-64 bg-gray-800 text-white flex-col">
         <div class="p-6 text-2xl font-bold">AdminPanel</div>
         <nav class="flex-1 space-y-2 px-4">
-            <a href="{{ route('admin.panel') }}"
-                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                <i class="fas fa-tachometer-alt w-5"></i> Dashboard
-            </a>
-            <a href="{{ route('admin.consultas') }}"
-                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                <i class="fas fa-file-alt w-5"></i> Consultas
-            </a>
-            <a href="{{ route('admin.documentos.formales') }}"
-                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                <i class="fas fa-file-alt w-5"></i> Documentos Formales
-            </a>
-            <a href="{{ route('admin.libros') }}"
-                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                <i class="fas fa-book w-5"></i> Biblioteca
-            </a>
-            <a href="{{ route('admin.encuestas') }}"
-                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                <i class="fas fa-poll w-5"></i> Encuestas
-            </a>
+            @foreach([
+                ['icon' => 'fa-tachometer-alt', 'route' => 'admin.panel', 'label' => 'Dashboard'],
+                ['icon' => 'fa-file-alt', 'route' => 'admin.consultas', 'label' => 'Consultas'],
+                ['icon' => 'fa-file-alt', 'route' => 'admin.documentos.formales', 'label' => 'Documentos Formales'],
+                ['icon' => 'fa-book', 'route' => 'admin.libros', 'label' => 'Biblioteca'],
+                ['icon' => 'fa-poll', 'route' => 'admin.encuestas', 'label' => 'Encuestas'],
+                ['icon' => 'fa-user-graduate', 'route' => 'admin.estudiantes', 'label' => 'Estudiantes'],
+                ['icon' => 'fa-user', 'route' => 'admin.usuarios', 'label' => 'Usuarios'],
+            ] as $item)
+                @php
+                    $isActive = request()->routeIs($item['route'] . '*');
+                    $baseClasses = 'flex items-center gap-3 py-2 px-3 rounded transition';
+                    $activeClasses = $isActive ? 'bg-gray-700 border-l-4 border-blue-400' : 'hover:bg-gray-700';
+                @endphp
 
-            <a href="{{ route('admin.estudiantes') }}"
-                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                <i class="fas fa-user-graduate w-5"></i> Estudiantes
-            </a>
-            <a href="{{ route('admin.usuarios') }}"
-                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                <i class="fas fa-user w-5"></i> Usuarios </a>
+                <a href="{{ route($item['route']) }}" class="{{ $baseClasses }} {{ $activeClasses }}">
+                    <i class="fas {{ $item['icon'] }} w-5"></i> {{ $item['label'] }}
+                </a>
+            @endforeach
+
             @can('ver roles')
-                <a href="{{ route('admin.roles') }}"
-                    class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                    <i class="fas fa-file-alt w-5"></i> Roles
+                @php
+                    $isActive = request()->routeIs('admin.roles*');
+                    $baseClasses = 'flex items-center gap-3 py-2 px-3 rounded transition';
+                    $activeClasses = $isActive ? 'bg-gray-700 border-l-4 border-blue-400' : 'hover:bg-gray-700';
+                @endphp
+
+                <a href="{{ route('admin.roles') }}" class="{{ $baseClasses }} {{ $activeClasses }}">
+                    <i class="fas fa-tags w-5"></i> Roles
                 </a>
             @endcan
-
         </nav>
+
         <a href="{{ route('estudiante.feed') }}"
             class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-            <i class="fa-solid fa-globe"></i> Portal (Estudiante)
+            <i class="fas fa-globe w-5"></i> Portal (Estudiante)
         </a>
-        <form method="POST" action="{{ route('logout') }}" x-data class="p-4">
+
+        <form method="POST" action="{{ route('logout') }}" class="p-4">
             @csrf
             <button type="submit" class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                 <i class="fas fa-sign-out-alt w-5"></i> Cerrar sesión
@@ -80,40 +87,54 @@
         <!-- Navbar superior -->
         <livewire:adm-nav-layout />
 
-        <!-- Contenido de página -->
+        <!-- Contenido principal -->
         <main class="flex-1 p-4 md:p-6 overflow-y-auto">
             {{ $slot }}
         </main>
     </div>
 
-    <!-- Sidebar móvil (overlay) -->
+    <!-- Sidebar móvil -->
     <div id="mobile-sidebar" class="fixed inset-0 z-40 hidden">
-        <div class="absolute inset-0 bg-black bg-opacity-50" id="sidebar-overlay"></div>
-        <aside class="relative w-64 bg-gray-800 text-white h-full">
+        <div id="sidebar-overlay" class="absolute inset-0 bg-black bg-opacity-50 transition-opacity"></div>
+        <aside id="sidebar-panel"
+            class="relative w-64 bg-gray-800 text-white h-full transform -translate-x-full transition-transform duration-300">
             <div class="p-6 text-2xl font-bold flex items-center justify-between">
                 AdminPanel
                 <button id="close-menu" class="text-gray-300 hover:text-white">
                     <i class="fas fa-times text-xl"></i>
                 </button>
             </div>
+
             <nav class="flex-1 space-y-2 px-4">
-                <a href="{{ route('admin.panel') }}"
-                    class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                    <i class="fas fa-tachometer-alt w-5"></i> Dashboardb
-                </a>
-                <a href="{{ route('admin.estudiantes') }}"
-                    class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                    <i class="fa-regular fa-graduation-cap"></i> Estudiantes
-                </a>
-                <a href="{{ route('admin.consultas') }}"
-                    class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
-                    <i class="fa-regular fa-file-lines"></i> Consultas
-                </a>
+                @foreach([
+                    ['icon' => 'fa-tachometer-alt', 'route' => 'admin.panel', 'label' => 'Dashboard'],
+                    ['icon' => 'fa-file-alt', 'route' => 'admin.consultas', 'label' => 'Consultas'],
+                    ['icon' => 'fa-file-alt', 'route' => 'admin.documentos.formales', 'label' => 'Documentos Formales'],
+                    ['icon' => 'fa-book', 'route' => 'admin.libros', 'label' => 'Biblioteca'],
+                    ['icon' => 'fa-poll', 'route' => 'admin.encuestas', 'label' => 'Encuestas'],
+                    ['icon' => 'fa-user-graduate', 'route' => 'admin.estudiantes', 'label' => 'Estudiantes'],
+                    ['icon' => 'fa-user', 'route' => 'admin.usuarios', 'label' => 'Usuarios'],
+                ] as $item)
+                    @php
+                        $isActive = request()->routeIs($item['route'] . '*');
+                        $baseClasses = 'flex items-center gap-3 py-2 px-3 rounded transition';
+                        $activeClasses = $isActive ? 'bg-gray-700 border-l-4 border-blue-400' : 'hover:bg-gray-700';
+                    @endphp
+
+                    <a href="{{ route($item['route']) }}" class="{{ $baseClasses }} {{ $activeClasses }}">
+                        <i class="fas {{ $item['icon'] }} w-5"></i> {{ $item['label'] }}
+                    </a>
+                @endforeach
             </nav>
-            <form method="POST" action="{{ route('logout') }}" x-data class="p-4">
+
+            <a href="{{ route('estudiante.feed') }}"
+                class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                <i class="fas fa-globe w-5"></i> Portal (Estudiante)
+            </a>
+
+            <form method="POST" action="{{ route('logout') }}" class="p-4">
                 @csrf
-                <button type="submit"
-                    class="w-full flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
+                <button type="submit" class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
                     <i class="fas fa-sign-out-alt w-5"></i> Cerrar sesión
                 </button>
             </form>
@@ -125,12 +146,25 @@
         const menuToggle = document.getElementById('menu-toggle');
         const closeMenu = document.getElementById('close-menu');
         const sidebar = document.getElementById('mobile-sidebar');
+        const sidebarPanel = document.getElementById('sidebar-panel');
         const overlay = document.getElementById('sidebar-overlay');
 
-        [menuToggle, closeMenu, overlay].forEach(el =>
-            el.addEventListener('click', () => sidebar.classList.toggle('hidden'))
-        );
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.remove('hidden');
+            requestAnimationFrame(() => sidebarPanel.classList.remove('-translate-x-full'));
+        });
+
+        const closeSidebar = () => {
+            sidebarPanel.classList.add('-translate-x-full');
+            sidebarPanel.addEventListener('transitionend', () => {
+                sidebar.classList.add('hidden');
+            }, { once: true });
+        }
+
+        closeMenu.addEventListener('click', closeSidebar);
+        overlay.addEventListener('click', closeSidebar);
     </script>
+
     @stack('scripts')
 </body>
 

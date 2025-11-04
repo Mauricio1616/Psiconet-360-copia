@@ -68,4 +68,11 @@ class DocumentosFormales extends Component
 
         session()->flash('success', 'Estado del documento actualizado correctamente ✅');
     }
+     public function delete($id)
+    {
+        $doc = DocumentoFormal::findOrFail($id);
+        $doc->delete();
+        session()->flash('success', 'Documento formal eliminado correctamente 🗑️');
+    }
+
 }

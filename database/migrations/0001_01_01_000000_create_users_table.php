@@ -23,6 +23,11 @@ return new class extends Migration
             $table->string('fechaNacimiento')->nullable();
             $table->string('presentacion')->nullable();
 
+            // estados para los usuarios
+            $table->boolean('estadoCuenta')->default(true); // activo/inactivo
+
+
+
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
@@ -30,6 +35,7 @@ return new class extends Migration
             $table->string('profile_photo_path', 2048)->nullable();
             $table->string('portada_photo_path', 2048)->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

@@ -15,12 +15,22 @@ class Biblioteca extends Component
 
     public string $search = '';
     public $librosFiltrados; // Variable para almacenar resultados de búsqueda
+    public $areaLibros;
+    public $selectedArea = '';
 
     public function mount()
     {
+        $this->areaLibros = modelLibro::select('areaLibro')->distinct()->get();
+
         // Inicialmente mostrar todos los libros
         $this->librosFiltrados = modelLibro::with('user')
             ->orderBy('created_at', 'desc')
+            ->get();
+    }
+    public function filtrarLibros()
+    {
+        $this->librosFiltrados = modelLibro::when($this->selectedArea, fn($q) => $q->where('areaLibro', $this->selectedArea))
+            ->orderByDesc('created_at')
             ->get();
     }
 
@@ -29,8 +39,8 @@ class Biblioteca extends Component
         return view('livewire.estudiante.biblioteca.index', [
             'libros' => $this->librosFiltrados
         ])
-        ->layout('layouts.feed')
-        ->title('Feed - Psiconet 360');
+            ->layout('layouts.feed')
+            ->title('Feed - Psiconet 360');
     }
 
     public function abrirModal($id)

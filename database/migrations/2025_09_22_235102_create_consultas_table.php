@@ -29,6 +29,7 @@ return new class extends Migration
             // usuario que responde
             $table->text('adminResponder')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
