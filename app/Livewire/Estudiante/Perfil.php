@@ -14,9 +14,7 @@ use App\Models\Publicacion;
 use App\Models\User;
 use App\Models\Comentario;
 use App\Models\Reaccion;
-
-
-
+use Illuminate\Support\Facades\Storage;
 
 class Perfil extends Component
 {
@@ -73,8 +71,11 @@ class Perfil extends Component
             'password' => 'nullable|string|min:6|confirmed',
         ]);
         if ($this->profile_photo) {
+            Storage::disk('uploads')->makeDirectory('profile_photos');
+
             $filename = Str::random(20) . '.jpg'; // salida forzada a JPG
-            $path = storage_path('app/public/profile_photos/' . $filename);
+
+            $path = Storage::disk('uploads')->path('profile_photos/' . $filename);
 
             // Crear imagen desde el archivo subido
             $src = imagecreatefromstring(file_get_contents($this->profile_photo->getRealPath()));
