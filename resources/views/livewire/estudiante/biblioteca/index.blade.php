@@ -1,4 +1,5 @@
 <div class="max-w-7xl mx-auto p-6">
+
     {{-- Título --}}
     <div class="text-center mb-8">
         <h2 class="text-3xl sm:text-4xl font-extrabold text-indigo-800 mb-2">📚 Biblioteca Digital</h2>
@@ -8,10 +9,16 @@
     </div>
 
     <div class="flex flex-col sm:flex-row justify-center mb-8 gap-3">
+        <button wire:click="resetearSelect"
+            class="bg-red-600 text-stone-50 px-4 py-2 rounded-lg hover:bg-red-400 transition">
+            <i class="fa-solid fa-trash-can"></i>
+        </button>
+
+
+
         {{-- Filtro por Área --}}
         <div class="flex w-full sm:w-80 shadow-sm">
-            <select wire:model="selectedArea"
-                wire:change="filtrarLibros" 
+            <select wire:model="selectedArea" wire:change="filtrarLibros"
                 class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
                 <option value="">Todas las áreas</option>
                 @foreach ($areaLibros as $row)
@@ -19,15 +26,28 @@
                 @endforeach
             </select>
         </div>
+        <div class="flex w-full sm:w-80 shadow-sm">
+            <select wire:model="selectedAsignatura" wire:change="filtrarLibros"
+                class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                <option value="">Todas las Asignaturas</option>
+                @foreach ($asignaturaLibros as $row)
+                    <option value="{{ $row->asignaturaLibro }}">{{ $row->asignaturaLibro }}</option>
+                @endforeach
+
+            </select>
+        </div>
 
 
         {{-- Buscador por texto --}}
-        <div class="flex w-full sm:w-96 shadow-sm"> <input type="text" wire:model.debounce.500ms="search"
+        <div class="flex w-full sm:w-96 shadow-sm">
+            <input type="text" wire:model.debounce.500ms="search"
                 placeholder="Buscar por título, autor o categoría..."
                 class="flex-1 px-4 py-2 border border-gray-300 border-r-0 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
-            {{-- Opcional: botón, pero ya no es necesario para filtrar --}} <button wire:click="filtrarLibros"
+
+            {{-- Opcional: botón, pero ya no es necesario para filtrar --}} <button wire:click="buscar"
                 class="bg-indigo-600 text-white px-4 py-2 rounded-r-lg hover:bg-indigo-700 transition"> Buscar </button>
         </div>
+         @include('livewire.estudiante.biblioteca.create')
     </div>
 
 

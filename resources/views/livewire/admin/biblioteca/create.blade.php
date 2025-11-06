@@ -12,10 +12,10 @@
             <input wire:model="autorLibro" type="text" class="{{ $inputClass }}" required>
 
             <label class="block text-sm font-semibold text-gray-700">Área</label>
-                <input wire:model="areaLibro" type="text" class="{{ $inputClass }}">
+            <input wire:model="areaLibro" type="text" class="{{ $inputClass }}">
 
-                <label class="block text-sm font-semibold text-gray-700">Asignatura</label>
-                <input wire:model="asignaturaLibro" type="text" class="{{ $inputClass }}">
+            <label class="block text-sm font-semibold text-gray-700">Asignatura</label>
+            <input wire:model="asignaturaLibro" type="text" class="{{ $inputClass }}">
 
             <label class="block text-sm font-semibold text-gray-700">Categoría</label>
             <select wire:model="categoriaLibro" class="{{ $inputClass }}">

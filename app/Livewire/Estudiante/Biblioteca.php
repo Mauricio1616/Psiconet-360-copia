@@ -16,10 +16,34 @@ class Biblioteca extends Component
     public string $search = '';
     public $librosFiltrados; // Variable para almacenar resultados de búsqueda
     public $areaLibros;
+    public $asignaturaLibros;
+    public $selectedAsignatura = '';
     public $selectedArea = '';
+
+    public $archivoLibro, $portadaLibro, $tituloLibro, $autorLibro, $categoriaLibro, $descripcionLibro, $estadoLibro, $areaLibro, $asignaturaLibro;
+
+    public $categorias = [
+        'Educación',
+        'Psicología',
+        'Pedagogía',
+        'Tecnología',
+        'Ciencias Sociales',
+        'Lengua y Literatura',
+        'Matemáticas',
+        'Historia',
+        'Cultura y Sociedad',
+        'Infantil',
+        'Salud',
+        'Desarrollo Personal',
+        'Investigación',
+        'Arte y Creatividad',
+        'Cuentos y Relatos',
+        'Manualidades y Recursos Didácticos',
+    ];
 
     public function mount()
     {
+        $this->asignaturaLibros = modelLibro::select('asignaturaLibro')->distinct()->get();
         $this->areaLibros = modelLibro::select('areaLibro')->distinct()->get();
 
         // Inicialmente mostrar todos los libros
@@ -29,19 +53,34 @@ class Biblioteca extends Component
     }
     public function filtrarLibros()
     {
-        $this->librosFiltrados = modelLibro::when($this->selectedArea, fn($q) => $q->where('areaLibro', $this->selectedArea))
+        // No reiniciamos ningún select, solo filtramos los libros
+        $this->librosFiltrados = modelLibro::query()
+            ->when($this->selectedArea, fn($q) => $q->where('areaLibro', $this->selectedArea))
+            ->when($this->selectedAsignatura, fn($q) => $q->where('asignaturaLibro', $this->selectedAsignatura))
             ->orderByDesc('created_at')
             ->get();
+        $this->cargarSelect();
     }
+    public function cargarSelect()
+    {
+        $this->asignaturaLibros = modelLibro::select('asignaturaLibro')->distinct()->get();
+        $this->areaLibros = modelLibro::select('areaLibro')->distinct()->get();
+    }
+
 
     public function render()
     {
         return view('livewire.estudiante.biblioteca.index', [
-            'libros' => $this->librosFiltrados
+            'libros' => $this->librosFiltrados,
+            'areaLibros' => $this->areaLibros,
+            'asignaturaLibros' => $this->asignaturaLibros,
+
         ])
             ->layout('layouts.feed')
             ->title('Feed - Psiconet 360');
     }
+
+
 
     public function abrirModal($id)
     {
@@ -76,5 +115,12 @@ class Biblioteca extends Component
             ->orWhere('categoriaLibro', 'like', "%{$this->search}%")
             ->orderBy('created_at', 'desc')
             ->get();
+        $this->cargarSelect();
+    }
+    public function resetearSelect()
+    {
+        $this->selectedArea = '';
+        $this->selectedAsignatura = '';
+        $this->filtrarLibros();
     }
 }
