@@ -20,7 +20,7 @@
     </div>
 
     <!-- Crear publicación -->
-    <div class="max-w-3xl mx-auto px-2 sm:px-2 lg:px-2 py-4">
+    <div class="max-w-3xl mx-auto sm:px-2 lg:px-2 py-4">
         <button wire:click="abrirModal"
             class="w-full bg-white shadow rounded-lg p-4 flex items-center space-x-3 hover:shadow-md transition">
             <div class="h-10 w-10 rounded-full bg-c-pri flex items-center justify-center text-white font-bold">
@@ -31,7 +31,7 @@
     </div>
 
     <!-- Feed -->
-    <div class="max-w-3xl mx-auto px-2 sm:px-2 lg:px-2 py-0">
+    <div class="max-w-3xl mx-auto  sm:px-2 lg:px-2 py-0">
         @if (count($posts))
             <div class="mt-4 space-y-6">
                 @foreach ($posts as $post)
@@ -148,7 +148,7 @@
                     </div>
 
                     <!-- Mobile Card -->
-                    <div class="sm:hidden w-full mb-4 bg-white rounded-lg shadow-md">
+                    <div class="sm:hidden w-full mb-0 bg-white rounded-lg shadow-md">
                         <div class="flex items-center space-x-3 p-3">
                             <!-- Avatar -->
                             <div

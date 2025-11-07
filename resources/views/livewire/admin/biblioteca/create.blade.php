@@ -13,9 +13,71 @@
 
             <label class="block text-sm font-semibold text-gray-700">Área</label>
             <input wire:model="areaLibro" type="text" class="{{ $inputClass }}">
-
+<label class="block text-sm font-semibold text-gray-700">Área</label>
+            <select wire:model="areaLibro" class="{{ $inputClass }}">
+                <option value="">Seleccione un Area</option>
+                <option value="Clinica">Clinica</option>
+                <option value="Educacional">Educacional</option>
+                <option value="Organizacional">Organizacional</option>
+                <option value="Comunitaria">Comunitaria</option>
+                <option value="Forence">Forence</option>
+            </select>
             <label class="block text-sm font-semibold text-gray-700">Asignatura</label>
-            <input wire:model="asignaturaLibro" type="text" class="{{ $inputClass }}">
+            <select wire:model="asignaturaLibro" class="{{ $inputClass }}">
+                <option value="">Seleccione una Asignatura</option>
+                <option>Antropología Cultural</option>
+                <option>Antropología Cultural Boliviana</option>
+                <option>Biopsicología</option>
+                <option>Psicofisiología</option>
+                <option>Neuro-psicología I</option>
+                <option>Neuro-psicología II</option>
+                <option>Sociología II</option>
+                <option>Sociología I</option>
+                <option>Psicología Social</option>
+                <option>Psicología de la Personalidad I</option>
+                <option>Etnoecología</option>
+                <option>Comportamiento Grupal y Organizacional I</option>
+                <option>Diagnóstico de Necesidades</option>
+                <option>Proyectos I</option>
+                <option>Técnicas de Intervención Socio-organizacional I</option>
+                <option>Proyectos II</option>
+                <option>Técnicas de Intervención Socio-organizacional II</option>
+                <option>Etología</option>
+                <option>Ética Profesional I</option>
+                <option>Ética Profesional II</option>
+                <option>Estadística I</option>
+                <option>Estadística II</option>
+                <option>Filosofía</option>
+                <option>Filosofía Epistemología</option>
+                <option>Investigación I</option>
+                <option>Investigación II</option>
+                <option>Investigación III</option>
+                <option>Investigación IV</option>
+                <option>Investigación V</option>
+                <option>Investigación VI</option>
+                <option>Psicología I</option>
+                <option>Psicología II</option>
+                <option>Desarrollo Humano I</option>
+                <option>Estrategias de Aprendizaje</option>
+                <option>Teorías y Sistemas I</option>
+                <option>Desarrollo Humano II</option>
+                <option>Psicología Cognitiva I</option>
+                <option>Teorías y Sistemas II</option>
+                <option>Módulo Electivo I</option>
+                <option>Evaluación Psicológica I</option>
+                <option>Psicología Cognitiva II</option>
+                <option>Psicopatología I</option>
+                <option>Psicología de la Personalidad II</option>
+                <option>Evaluación Psicológica II</option>
+                <option>(Asignatura sin nombre específico)</option>
+                <option>Técnicas de Intervención Educativa I</option>
+                <option>Psicopatología II</option>
+                <option>Técnicas de Intervención Clínica I</option>
+                <option>Técnicas Proyectivas</option>
+                <option>Técnicas de Intervención Educativa II / Módulo Electivo I</option>
+                <option>Técnicas de Intervención Clínica II</option>
+
+            </select>
 
             <label class="block text-sm font-semibold text-gray-700">Categoría</label>
             <select wire:model="categoriaLibro" class="{{ $inputClass }}">

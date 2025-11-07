@@ -44,6 +44,9 @@
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Nombre</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Registro</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Email</th>
+                    <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Rol Actual</th>
+                    <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Cambiar Rol</th>
+
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Estado</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider text-center w-32">Acciones
                     </th>
@@ -59,6 +62,9 @@
                         <td class="px-6 py-4 text-gray-600">{{ $row->email }}</td>
 
                         <td class="px-6 py-4 whitespace-nowrap text-sm">
+                           {{ implode(', ', $row->getRoleNames()->toArray()) }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">
                             <select wire:change="updateEstado({{ $row->id }}, $event.target.value)"
                                 class="border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full
                                 @if ($row->estadoCuenta) bg-green-100 text-green-700 @else bg-red-100 text-red-700 @endif">
@@ -67,6 +73,26 @@
                                 </option>
                             </select>
                         </td>
+
+
+
+
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">
+                            <select wire:model="rolesSeleccionados.{{ $row->id }}"
+                                wire:change="cambiarRol({{ $row->id }})"
+                                class="w-full border rounded-lg px-3 py-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="">Cambiar Rol</option>
+                                @foreach ($roles as $id => $rol)
+
+                                    <option value="{{ $rol }}"
+                                        {{ $rol == $row->getRoleNames()->first() ? 'selected' : '' }}>
+                                        {{ ucfirst($rol) }}
+                                    </option>
+                                @endforeach
+                            </select>
+
+                        </td>
+
 
                         <td class="px-6 py-4 text-center space-x-3">
                             <button wire:click="editar({{ $row->id }})"
@@ -83,7 +109,7 @@
                                 </button>
                                 <button wire:click="eliminarPermanentemente({{ $row->id }})"
                                     class="text-red-600 hover:text-green-800" title="Eliminar Permanentemente">
-                                     <i class="fa-solid fa-trash-can text-lg"></i>
+                                    <i class="fa-solid fa-trash-can text-lg"></i>
                                 </button>
                             @else
                                 <button @click="$dispatch('confirm-delete', { id: {{ $row->id }} })"

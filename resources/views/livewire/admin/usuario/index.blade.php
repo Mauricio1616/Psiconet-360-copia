@@ -12,6 +12,7 @@
             </h1>
             <p class="text-gray-500 text-sm">Administra los usuarios y sus roles dentro del sistema.</p>
         </div>
+        {{-- check para mostrar los roles estudainte --}}
 
         <button wire:click="abrirModal"
             class="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg shadow hover:bg-indigo-700 transition">

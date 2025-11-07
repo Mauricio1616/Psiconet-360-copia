@@ -33,7 +33,7 @@ class Usuario extends Component
     public function render()
     {
         $this->usuarios = User::role(['administrador', 'administrativo', 'docente'])->get();
-        $roles = Role::whereIn('name', ['administrador', 'administrativo', 'docente'])->pluck('name', 'id');
+        $roles = Role::whereIn('name', ['administrador', 'administrativo', 'docente','estudiante'])->pluck('name', 'id');
 
         return view('livewire.admin.usuario.index', compact('roles'))
             ->layout('layouts.admin');

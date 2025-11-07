@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Hash;
 use Livewire\WithFileUploads;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\UsersImport;
+use Spatie\Permission\Models\Role;
 
 use Livewire\Component;
 
@@ -32,6 +33,8 @@ class Estudiante extends Component
 
     public $mostrarEliminados = false;
 
+    public $rolesSeleccionados = [];
+
     protected $rules = [
         'name' => 'required|string|min:3',
         'apellido' => 'required|string|min:2',
@@ -43,16 +46,25 @@ class Estudiante extends Component
     {
 
         if ($this->mostrarEliminados) {
-        $usuarios = User::onlyTrashed()->role('estudiante')->get();
-    } else {
-        $usuarios = User::role('estudiante')->get();
-    }
+            $usuarios = User::onlyTrashed()->role('estudiante')->get();
+        } else {
+            $usuarios = User::role('estudiante')->get();
+        }
 
-
-        return view('livewire.admin.estudiante.index', compact('usuarios'))
+        $roles = Role::whereIn('name', ['administrador', 'administrativo', 'docente'])->pluck('name', 'id');
+        return view('livewire.admin.estudiante.index', compact('usuarios', 'roles'))
             ->layout('layouts.admin')
             ->title('Lista de Estudiantes - Psiconet 360');
     }
+    public function cambiarRol($id)
+    {
+        $user = User::find($id);
+        $nuevoRol = $this->rolesSeleccionados[$id];
+
+        $user->syncRoles([$nuevoRol]); // Cambia el rol del usuario
+        session()->flash('success', "Rol actualizado a {$nuevoRol}");
+    }
+
     public function abrirModal()
     {
         $this->resetInput();
@@ -147,15 +159,15 @@ class Estudiante extends Component
     }
 
 
-   public function updateEstado($id, $valor)
-{
-    $usuario = User::find($id);
-    if ($usuario) {
-        $usuario->estadoCuenta = $valor;
-        $usuario->save();
-        session()->flash('success', 'Estado de cuenta actualizado correctamente.');
+    public function updateEstado($id, $valor)
+    {
+        $usuario = User::find($id);
+        if ($usuario) {
+            $usuario->estadoCuenta = $valor;
+            $usuario->save();
+            session()->flash('success', 'Estado de cuenta actualizado correctamente.');
+        }
     }
-}
 
     public function delete($id)
     {
@@ -170,7 +182,6 @@ class Estudiante extends Component
     public function registrosEliminados()
     {
         $this->mostrarEliminados = true;
-
     }
 
     public function restaurar($id)
@@ -180,7 +191,6 @@ class Estudiante extends Component
         if ($user && $user->trashed()) {
             $user->restore();
             session()->flash('success', 'Usuario restaurado correctamente.');
-
         }
         $this->mostrarEliminados = false;
     }
