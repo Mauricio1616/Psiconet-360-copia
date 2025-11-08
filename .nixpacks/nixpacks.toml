@@ -1,0 +1,2 @@
+[start]
+cmd = "bash -c 'if ! grep -q \"client_max_body_size\" /nginx.conf; then sed -i \"/http {/a \\    client_max_body_size 50M;\" /nginx.conf; sed -i \"/server {/a \\        client_max_body_size 50M;\" /nginx.conf; fi && node /assets/scripts/prestart.mjs /assets/nginx.template.conf /nginx.conf && (php-fpm -y /assets/php-fpm.conf & nginx -c /nginx.conf)'"

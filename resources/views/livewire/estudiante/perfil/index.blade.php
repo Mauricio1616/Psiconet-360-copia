@@ -1,6 +1,7 @@
 <div class="max-w-5xl mx-auto px-4 sm:px-6">
 
     @include('components.alert')
+    @include('livewire.estudiante.perfil.comentario')
 
     <div class="w-full mt-10">
 
@@ -8,19 +9,15 @@
         <div class="bg-white rounded-2xl shadow-lg overflow-hidden relative w-full">
 
             {{-- PORTADA --}}
-            <div class="h-40 w-full relative">
-                <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1400&q=80"
-                    alt="Portada" class="w-full h-full object-cover">
+            <div class="h-60 w-full relative">
+                <img src="https://i.ibb.co/Y7ZJxHQM/portada.png" alt="Portada" class="w-full h-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/50"></div>
             </div>
-
             {{-- FOTO PERFIL --}}
-            {{-- FOTO PERFIL – ahora respeta el flujo del documento --}}
             <div
-                class="relative z-10 -mt-16 mx-auto w-32 h-32
-            sm:w-28 sm:h-28
-            rounded-full overflow-hidden
-            border-4 border-white shadow-2xl">
+                class="relative z-10 -mt-16 mx-auto w-32 h-32 sm:w-28 sm:h-28 rounded-full overflow-hidden border-4 border-white shadow-2xl">
+
+                {{-- Imagen --}}
                 @if ($profile_photo)
                     <img src="{{ $profile_photo->temporaryUrl() }}" alt="Foto perfil" class="w-full h-full object-cover">
                 @elseif(Auth::user()->profile_photo_path)
@@ -29,7 +26,18 @@
                 @else
                     <img src="https://i.ibb.co/WNXVHhT9/perfil1.png" alt="Perfil" class="w-full h-full object-cover">
                 @endif
+
+                {{-- Botón de cámara dentro del círculo --}}
+                @if ($editMode)
+                    <label for="profile_photo"
+                        class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/50 cursor-pointer rounded-full transition">
+                        <i class="fas fa-camera text-white text-xl"></i>
+                    </label>
+                    <input id="profile_photo" type="file" class="hidden" wire:model="profile_photo" accept="image/*">
+                @endif
+
             </div>
+
 
             {{-- BOTÓN EDITAR --}}
             <button wire:click="$toggle('editMode')"
@@ -58,11 +66,13 @@
                         <input type="text" wire:model.defer="name"
                             class="border rounded-xl px-3 py-1
                               focus:ring-indigo-500 focus:border-indigo-500
-                              w-full sm:w-auto" readonly disabled>
+                              w-full sm:w-auto"
+                            readonly disabled>
                         <input type="text" wire:model.defer="apellido"
                             class="border rounded-xl px-3 py-1
                               focus:ring-indigo-500 focus:border-indigo-500
-                              w-full sm:w-auto" readonly disabled>
+                              w-full sm:w-auto"
+                            readonly disabled>
                     </div>
                 </div>
 
@@ -115,7 +125,8 @@
                         <input type="text" wire:model.defer="numeroCi"
                             class="{{ $editMode ? '' : 'hidden' }}
                               w-full border rounded-xl px-3 py-1
-                              focus:ring-indigo-500 focus:border-indigo-500" readonly disabled>
+                              focus:ring-indigo-500 focus:border-indigo-500"
+                            readonly disabled>
                     </div>
                 </div>
 
@@ -134,7 +145,7 @@
         </div>
 
         {{-- PUBLICACIONES --}}
-        <div class="mt-10 space-y-6 px-2 sm:px-0">
+        <div class="mt-5 space-y-6 px-2 sm:px-0 ">
             <h3 class="text-xl font-bold text-indigo-800 mb-4">Mis publicaciones</h3>
 
             @if ($publicaciones->count())
@@ -168,21 +179,35 @@
                             </div>
                         @endif
 
-                        <!-- Botones de interacción -->
-                        <div class="flex flex-col sm:flex-row justify-between mt-2 border-t border-gray-200 pt-2 gap-2">
-                            <button
-                                class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg hover:bg-gray-100 transition text-sm sm:text-base">
-                                <i class="fas fa-thumbs-up"></i> Me gusta
+                          <div
+                            class="flex justify-around items-center py-4 bg-white border-t border-gray-200 rounded-b-lg">
+                            <!-- Me gusta -->
+                            <button wire:click="reaccionar({{ $publicacion->id }}, 'like')"
+                                class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3
+        {{ $publicacion->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()? 'text-red-500 font-bold': '' }}">
+                                <i class="fa-solid fa-heart fa-lg"></i>
+                                <span class="text-base">{{ $publicacion->reacciones->where('tipo', 'like')->count() }} Me
+                                    gusta</span>
                             </button>
-                            <button
-                                class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg hover:bg-gray-100 transition text-sm sm:text-base">
-                                <i class="fas fa-comment"></i> Comentar
+
+                            <!-- Comentar -->
+                            <button wire:click="abrirModalComentario({{ $publicacion->id }})"
+                                class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3
+        {{ $publicacion->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()? 'text-blue-500 font-bold': '' }}">
+                                <i class="fa-solid fa-comment fa-lg"></i>
+                                <span
+                                    class="text-base">{{ $publicacion->comentarios->where('contenido', '!=', null)->count() }}
+                                    Comentar</span>
                             </button>
-                            <button
-                                class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg hover:bg-gray-100 transition text-sm sm:text-base">
-                                <i class="fas fa-share"></i> Reportar
+
+                            <!-- Reportar -->
+                            <button wire:click="reportar({{ $publicacion->id }})"
+                                class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3">
+                                <i class="fa-solid fa-flag fa-lg"></i>
+                                <span class="text-base">Reportar</span>
                             </button>
                         </div>
+
                     </div>
                 @endforeach
             @else

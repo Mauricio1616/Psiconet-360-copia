@@ -98,7 +98,7 @@
                         <a href="{{ route('login') }}" class="btn w-full sm:w-auto">Iniciar sesión</a>
 
                         <!-- Botón descargar app -->
-                        <a href="https://drive.google.com/uc?export=download&id=1JFPGeqnQQlZoaDKKqaV2tKxIcW-Cn1zd"
+                        <a href="https://wiledu.com/apk/Psiconet360.apk"
                            class="btn w-full sm:w-auto bg-green-600 hover:bg-green-700">
                             Descargar App para Android
                         </a>

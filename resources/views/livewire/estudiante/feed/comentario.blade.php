@@ -25,10 +25,16 @@
                             class="object-contain rounded-lg shadow-md aspect-square max-w-full max-h-full">
                     @else
                         <div
-                            class="relative bg-blue-500 text-white p-4 rounded-2xl shadow-lg max-w-[180px] text-center text-sm">
-                            {{ $selectedPost->contenidoPost }}
-                            <div class="absolute -bottom-2 left-1/4 w-2 h-2 bg-blue-500 rounded-full"></div>
-                            <div class="absolute -bottom-1 left-1/3 w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
+                            class="flex items-center gap-4 rounded-lg bg-white p-6 shadow-md outline outline-black/5 dark:bg-gray-800">
+                            <span
+                                class="inline-flex shrink-0 rounded-full border border-gray-300 bg-gray-100 p-2 dark:border-pink-300/10 dark:bg-pink-400/10">
+                                🤔
+                            </span>
+                            <div>
+                                <p class="text-gray-700 dark:text-gray-400">
+                                    <span class="font-medium text-gray-950 dark:text-white whitespace-pre-line">{{ $selectedPost->contenidoPost }}</span>
+                                </p>
+                            </div>
                         </div>
                     @endif
                 </div>
@@ -73,7 +79,7 @@
                         <input type="text" wire:model.defer="comentario" placeholder="Escribe un comentario"
                             class="flex-1 border rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
                         <button wire:click="crearComentarioModal"
-                            class="bg-gradient-to-r from-blue-500 to-cyan-400 text-white px-4 py-2 rounded-lg font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-transform">
+                            class="bg-c-pri text-white px-4 py-2 rounded-lg font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-transform">
                             Comentar
                         </button>
                     </div>

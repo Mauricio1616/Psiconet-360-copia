@@ -7,12 +7,12 @@ use App\Models\Publicacion;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Intervention\Image\Facades\Image;
 
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Spatie\ImageOptimizer\OptimizerChainFactory;
 use Spatie\ImageOptimizer\Optimizers\Jpegoptim;
-
 
 class Feed extends Component
 {
@@ -75,7 +75,7 @@ class Feed extends Component
 
     public function loadPosts()
     {
-        sleep(2);
+        sleep(1);
         $this->readyToLoad = true;
 
         // Verificar si hay posts para mostrar el infinite scroll
@@ -85,10 +85,6 @@ class Feed extends Component
 
     public function render()
     {
-        // $posts = $this->readyToLoad
-        //     ? Publicacion::with('user')->latest()->simplePaginate($this->perPage)
-        //     : collect();
-
         $posts = $this->readyToLoad
             ? Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])
             ->latest()
@@ -127,40 +123,72 @@ class Feed extends Component
 
         $this->validate([
             'contenidoPost' => 'required|string|max:500',
-            'imagenPost' => 'nullable|image|max:5048|mimes:jpeg,png',
+            'imagenPost' => 'nullable|image|max:5120|mimes:jpeg,png',
         ], $messages);
 
         $imagenPath = null;
 
         if ($this->imagenPost) {
-            $filename = Str::random(20) . '.' . $this->imagenPost->getClientOriginalExtension();
-            $path = storage_path('app/public/imagenes_posts/' . $filename);
+            // Crear carpeta si no existe
+            Storage::disk('uploads')->makeDirectory('imagenes_posts');
 
+            // Generar nombre aleatorio
+            $extension = $this->imagenPost->getClientOriginalExtension();
+            $filename = Str::random(20) . '.' . $extension;
+
+            // Crear imagen desde archivo
             $image = imagecreatefromstring(file_get_contents($this->imagenPost->getRealPath()));
-            imagejpeg($image, $path, 50); // 75% de calidad, sin metadatos
+
+            // Si es PNG → convertir a JPG con fondo blanco
+            if (strtolower($extension) === 'png') {
+                $jpg = imagecreatetruecolor(imagesx($image), imagesy($image));
+                $white = imagecolorallocate($jpg, 255, 255, 255);
+                imagefill($jpg, 0, 0, $white);
+                imagecopy($jpg, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
+                imagedestroy($image);
+                $image = $jpg;
+                $filename = pathinfo($filename, PATHINFO_FILENAME) . '.jpg'; // cambiar extensión
+            }
+
+            // Guardar temporalmente
+            $tempPath = sys_get_temp_dir() . '/' . $filename;
+            imagejpeg($image, $tempPath, 75);
             imagedestroy($image);
 
+            // Subir al disco público
+            Storage::disk('uploads')->put('imagenes_posts/' . $filename, file_get_contents($tempPath));
+
+            // Eliminar temporal
+            unlink($tempPath);
+
+            // Guardar ruta relativa (sin /storage)
             $imagenPath = 'imagenes_posts/' . $filename;
         }
 
+        // Crear publicación
         Publicacion::create([
             'user_id' => auth()->id(),
             'contenidoPost' => $this->contenidoPost,
             'imagenPost' => $imagenPath
         ]);
 
-        // Resetear campos y cerrar modal
+        // Resetear formulario
         $this->contenidoPost = '';
         $this->imagenPost = null;
         $this->cerrarModal();
 
-        // Reiniciar feed
-        // $this->readyToLoad = false;
-        // $this->perPage = 5;
-        // $this->hasMore = true;
-        // $this->loadPosts();
-
         session()->flash('success', 'Publicación creada exitosamente.');
+    }
+    public function eliminarPost($id)
+    {
+        $post = Publicacion::findOrFail($id);
+        // Eliminar imagen si existe
+        if ($post->imagenPost) {
+            Storage::disk('uploads')->delete($post->imagenPost);
+        }
+        $post->delete();
+
+        session()->flash('success', 'Publicación eliminada exitosamente.');
     }
 
     // COMENTARIOS---------------------------------

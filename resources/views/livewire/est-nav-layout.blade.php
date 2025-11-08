@@ -112,11 +112,13 @@
 
                             {{-- <a href="{{ route('profile.show') }}" wire:navigate
                                 class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Mi perfil</a> --}}
-                            <form method="POST" action="{{ route('logout') }}" x-data>
+                            <form method="POST" action="{{ route('logout') }}">
                                 @csrf
-                                <a href="{{ route('logout') }}" @click.prevent="$root.submit();"
-                                    class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Cerrar sesión</a>
+                                <button type="submit" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                    Cerrar sesión
+                                </button>
                             </form>
+
                         </div>
                     </div>
                 </div>

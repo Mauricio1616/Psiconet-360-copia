@@ -6,45 +6,31 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
+use Maatwebsite\Excel\Concerns\WithValidation;
+use Maatwebsite\Excel\Concerns\SkipsOnFailure;
+use Maatwebsite\Excel\Concerns\SkipsFailures;
 
-class UsersImport implements ToModel, WithHeadingRow
+
+class UsersImport implements ToModel, WithHeadingRow, WithValidation, SkipsOnFailure
 {
-    public $errores = []; // Guardará errores de la importación
+    use SkipsFailures;
 
     public function model(array $row)
     {
-        // Convertir claves a minúsculas y sin espacios
+        // Normalizar claves (minúsculas y sin espacios)
         $row = collect($row)->mapWithKeys(fn($value, $key) => [
             strtolower(str_replace(' ', '_', $key)) => $value
         ])->toArray();
 
-        // Campos obligatorios
-        $nombre = $row['nombre'] ?? null;
-        $apellido = $row['apellido'] ?? null;
-        $registro = $row['registrouniversitario'] ?? $row['registro_universitario'] ?? null;
-        $numeroCi = $row['numeroci'] ?? $row['numero_ci'] ?? null;
-
-        // Validar obligatorios
-        if (!$nombre || !$apellido || !$registro || !$numeroCi) {
-            $this->errores[] = "Fila incompleta (faltan datos obligatorios): " . json_encode($row);
-            return null;
-        }
-
-        // Validar duplicados
-        if (User::where('numeroCi', $numeroCi)->exists() || User::where('registroUniversitario', $registro)->exists()) {
-            $this->errores[] = "Usuario duplicado: " . json_encode($row);
-            return null;
-        }
-
         // Crear usuario
         $user = User::create([
-            'name' => $nombre,
-            'apellido' => $apellido,
+            'name' => $row['nombre'],
+            'apellido' => $row['apellido'],
             'numWhatsapp' => $row['whatsapp'] ?? '',
-            'email' => $row['email'] ?? '',
-            'registroUniversitario' => $registro,
-            'numeroCi' => $numeroCi,
-            'password' => Hash::make($numeroCi),
+            'email' => $row['email'] ?? null,
+            'registroUniversitario' => $row['registrouniversitario'] ?? $row['registro_universitario'],
+            'numeroCi' => $row['numeroci'] ?? $row['numero_ci'],
+            'password' => Hash::make($row['numeroci'] ?? '123456'),
         ]);
 
         // Asignar rol estudiante si no lo tiene
@@ -53,5 +39,30 @@ class UsersImport implements ToModel, WithHeadingRow
         }
 
         return $user;
+    }
+
+    public function rules(): array
+    {
+        return [
+            '*.nombre' => 'required|string|max:255',
+            '*.apellido' => 'required|string|max:255',
+            '*.numeroci' => 'required|numeric|unique:users,numeroCi',
+            '*.registrouniversitario' => 'required|unique:users,registroUniversitario',
+            '*.email' => 'nullable|email|unique:users,email',
+        ];
+    }
+
+    public function customValidationMessages()
+    {
+        return [
+            '*.nombre.required' => 'El nombre es obligatorio.',
+            '*.apellido.required' => 'El apellido es obligatorio.',
+            '*.numeroci.required' => 'El número de CI es obligatorio.',
+            '*.numeroci.unique' => 'El número de CI ya existe en la base de datos.',
+            '*.registrouniversitario.required' => 'El registro universitario es obligatorio.',
+            '*.registrouniversitario.unique' => 'El registro universitario ya existe en la base de datos.',
+            '*.email.email' => 'El correo electrónico no es válido.',
+            '*.email.unique' => 'El correo electrónico ya existe en la base de datos.',
+        ];
     }
 }

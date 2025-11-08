@@ -20,6 +20,7 @@ return new class extends Migration
 
             // índice y restricción para 1 reacción por usuario
             $table->unique(['user_id', 'reaccionable_type', 'reaccionable_id']);
+            $table->softDeletes();
         });
     }
 

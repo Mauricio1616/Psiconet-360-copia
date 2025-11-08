@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Hash;
 use Livewire\WithFileUploads;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\UsersImport;
+use Spatie\Permission\Models\Role;
 
 use Livewire\Component;
 
@@ -26,52 +27,102 @@ class Estudiante extends Component
     // registro Masivo
     public $openModalMasivo = false;
     public $archivoExcel;
-    public $errores = []; // declaras esta propiedad en tu componente
+    public $errores = [];
+    public $estudiante_id;
+    public $estadoCuenta = true;
 
+    public $mostrarEliminados = false;
 
+    public $rolesSeleccionados = [];
+
+    protected $rules = [
+        'name' => 'required|string|min:3',
+        'apellido' => 'required|string|min:2',
+        'numeroCi' => 'required|string',
+        'email' => 'required|email',
+        'registroUniversitario' => 'required|string',
+    ];
     public function render()
     {
 
-        $usuarios = User::role('estudiante')->get();
+        if ($this->mostrarEliminados) {
+            $usuarios = User::onlyTrashed()->role('estudiante')->get();
+        } else {
+            $usuarios = User::role('estudiante')->get();
+        }
 
-
-        return view('livewire.admin.estudiante.index', compact('usuarios'))
+        $roles = Role::whereIn('name', ['administrador', 'administrativo', 'docente'])->pluck('name', 'id');
+        return view('livewire.admin.estudiante.index', compact('usuarios', 'roles'))
             ->layout('layouts.admin')
             ->title('Lista de Estudiantes - Psiconet 360');
     }
-
-    // registrar estudiante
-    public function registrarEstudiante()
+    public function cambiarRol($id)
     {
-        // Validaciones
-        $this->validate([
-            'name' => 'required|string|max:255',
-            'apellido' => 'required|string|max:255',
-            'numWhatsapp' => 'nullable|string|max:20',
-            'email' => 'required|email|unique:users,email',
-            'registroUniversitario' => 'required|string|max:20|unique:users,registroUniversitario',
-            'numeroCi' => 'required|string|max:20|unique:users,numeroCi',
+        $user = User::find($id);
+        $nuevoRol = $this->rolesSeleccionados[$id];
+
+        $user->syncRoles([$nuevoRol]); // Cambia el rol del usuario
+        session()->flash('success', "Rol actualizado a {$nuevoRol}");
+    }
+
+    public function abrirModal()
+    {
+        $this->resetInput();
+        $this->openModal = true;
+    }
+
+    public function editar($id)
+    {
+        $estudiante = User::findOrFail($id);
+        $this->estudiante_id = $estudiante->id;
+        $this->name = $estudiante->name;
+        $this->apellido = $estudiante->apellido;
+        $this->numeroCi = $estudiante->numeroCi;
+        $this->email = $estudiante->email;
+        $this->registroUniversitario = $estudiante->registroUniversitario;
+        $this->estadoCuenta = $estudiante->estadoCuenta;
+
+        $this->openModal = true;
+    }
+
+    public function guardar()
+    {
+        $this->validate();
+
+        User::updateOrCreate(
+            ['id' => $this->estudiante_id],
+            [
+                'name' => $this->name,
+                'apellido' => $this->apellido,
+                'numeroCi' => $this->numeroCi,
+                'email' => $this->email,
+                'registroUniversitario' => $this->registroUniversitario,
+                'estadoCuenta' => $this->estadoCuenta ?? true,
+                'password' => Hash::make($this->numeroCi), // Contraseña por defecto
+            ]
+        );
+
+        session()->flash('success', $this->estudiante_id
+            ? 'Estudiante actualizado correctamente.'
+            : 'Estudiante registrado correctamente.');
+
+        $this->resetInput();
+        $this->openModal = false;
+    }
+    private function resetInput()
+    {
+        $this->reset([
+            'estudiante_id',
+            'name',
+            'apellido',
+            'numeroCi',
+            'email',
+            'registroUniversitario',
+            'estadoCuenta'
         ]);
 
-        // Crear usuario
-        $usuario = User::create([
-            'name' => $this->name,
-            'apellido' => $this->apellido,
-            'numWhatsapp' => $this->numWhatsapp,
-            'email' => $this->email,
-            'registroUniversitario' => $this->registroUniversitario,
-            'numeroCi' => $this->numeroCi,
-            'password' => Hash::make('12345678'), // contraseña por defecto
-        ]);
-
-        // Asignar rol de estudiante
-        $usuario->assignRole('estudiante');
-
-        // Mensaje de éxito
-        session()->flash('success', 'Estudiante registrado correctamente ✅');
-
-        // Resetear campos y cerrar modal
-        $this->reset(['name', 'apellido', 'numWhatsapp', 'email', 'registroUniversitario', 'numeroCi', 'openModal']);
+        $this->resetErrorBag();
+        $this->resetValidation();
     }
     // registro masivo
     public function abrirModalMasivo()
@@ -86,18 +137,70 @@ class Estudiante extends Component
     public function importar()
     {
         $this->validate([
-            'archivoExcel' => 'required|mimes:xlsx,xls',
+            'archivoExcel' => 'required|mimes:xlsx,xls,csv',
         ]);
 
         $import = new UsersImport();
+
         Excel::import($import, $this->archivoExcel->getRealPath());
 
-        // Guardar los errores del import en tu propiedad Livewire
-        $this->errores = $import->errores;
+        // Convertir los Failures en arrays simples
+        $this->errores = collect($import->failures())->map(function ($failure) {
+            return [
+                'fila' => $failure->row(),
+                'errores' => $failure->errors(),
+                'datos' => $failure->values(),
+            ];
+        })->toArray();
 
-        // Mensaje de éxito solo si no hay errores
         if (empty($this->errores)) {
             session()->flash('success', 'Usuarios importados correctamente.');
+        }
+    }
+
+
+    public function updateEstado($id, $valor)
+    {
+        $usuario = User::find($id);
+        if ($usuario) {
+            $usuario->estadoCuenta = $valor;
+            $usuario->save();
+            session()->flash('success', 'Estado de cuenta actualizado correctamente.');
+        }
+    }
+
+    public function delete($id)
+    {
+        $usuario = User::find($id);
+        if ($usuario) {
+            $usuario->delete();
+            session()->flash('success', 'Estudiante eliminado correctamente.');
+        }
+    }
+
+
+    public function registrosEliminados()
+    {
+        $this->mostrarEliminados = true;
+    }
+
+    public function restaurar($id)
+    {
+        $user = User::withTrashed()->find($id);
+
+        if ($user && $user->trashed()) {
+            $user->restore();
+            session()->flash('success', 'Usuario restaurado correctamente.');
+        }
+        $this->mostrarEliminados = false;
+    }
+    public function eliminarPermanentemente($id)
+    {
+        $user = User::withTrashed()->find($id);
+
+        if ($user && $user->trashed()) {
+            $user->forceDelete();
+            session()->flash('success', 'Usuario eliminado permanentemente.');
         }
     }
 }

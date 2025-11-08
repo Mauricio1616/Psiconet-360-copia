@@ -5,19 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Psiconet-360</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
 
     <script src="https://cdn.tailwindcss.com"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    {{-- <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> --}}
     <script src="https://kit.fontawesome.com/97cfb591ae.js" crossorigin="anonymous"></script>
-    {{-- CSS principal --}}
-    <link rel="stylesheet" href="{{ asset('build/assets/app-BLQnzmJG.css') }}">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.2.12/pdfobject.min.js"></script>
 
-    {{-- JS principal --}}
-    {{-- <script src="{{ asset('build/assets/app-Bj43h_rG.js') }}" defer></script> --}}
-    {{-- text necrita --}}
-    {{-- <link rel="stylesheet" href="//unpkg.com/jodit@4.1.16/es2021/jodit.min.css"> --}}
+    <link rel="stylesheet" href="https://raw.githubusercontent.com/wild-wild/LibreIcons/main/css/icons.css">
+    <link rel="stylesheet" href="//unpkg.com/jodit@4.1.16/es2021/jodit.min.css">
     {{-- pwa --}}
     @laravelPWA
     @livewireStyles

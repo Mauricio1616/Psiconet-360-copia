@@ -23,6 +23,7 @@ return new class extends Migration
             $table->boolean('es_anonima')->default(false); // si los votos son anónimos
             $table->integer('total_votos')->default(0);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

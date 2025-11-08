@@ -41,9 +41,11 @@ class Consultas extends Component
 
     public function render()
     {
-        $consultas = Consulta::where('userId', Auth::id())->orderByRaw("CASE WHEN estadoConsulta = 'pendiente' THEN 0 ELSE 1 END")
+        $consultas = Consulta::where('userId', Auth::id())
+            ->orderByRaw('CASE WHEN "estadoConsulta" = ? THEN 0 ELSE 1 END', ['pendiente'])
             ->orderBy('created_at', 'desc')
             ->get();
+
 
         return view('livewire.estudiante.consultas.index', ['consultas' => $consultas])
             ->layout('layouts.feed')
@@ -108,10 +110,15 @@ class Consultas extends Component
         $this->selectedConsulta = Consulta::find($id);
 
         if ($this->selectedConsulta) {
-            // buscar la notificación relacionada con esta consulta
+            // Buscar la notificación relacionada con esta consulta
+            // Usar whereRaw para PostgreSQL
+            // $notification = auth()->user()->unreadNotifications()
+            //     ->whereRaw("CAST(data->>'consulta_id' AS INTEGER) = ?", [$id])
+            //     ->first();
             $notification = auth()->user()->unreadNotifications()
-                ->where('data->consulta_id', $id)
+                ->whereRaw("CAST(data::jsonb->>'consulta_id' AS INTEGER) = ?", [$id])
                 ->first();
+
 
             if ($notification) {
                 $notification->markAsRead(); // marcar como leída

@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('votos')->default(0); // contador de votos
             $table->integer('orden')->default(0); // orden de aparición
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

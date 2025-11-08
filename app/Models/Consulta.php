@@ -1,11 +1,13 @@
 <?php
 
 namespace App\Models;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 use Illuminate\Database\Eloquent\Model;
 
 class Consulta extends Model
 {
+    use SoftDeletes;
        protected $fillable = [
         'userId',
         'semestreActual',

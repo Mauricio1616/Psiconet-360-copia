@@ -12,12 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('comentarios', function (Blueprint $table) {
-           $table->id();
+            $table->id();
             $table->morphs('commentable'); // crea commentable_id y commentable_type
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->text('contenido');
             $table->timestamps();
-        
+            $table->softDeletes();
         });
     }
 

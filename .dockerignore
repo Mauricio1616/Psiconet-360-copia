@@ -1,3 +1,6 @@
-vendor
-node_modules
 public/storage
+node_modules
+.git
+.env
+vendor
+storage/*.key

@@ -14,9 +14,7 @@ use App\Models\Publicacion;
 use App\Models\User;
 use App\Models\Comentario;
 use App\Models\Reaccion;
-
-
-
+use Illuminate\Support\Facades\Storage;
 
 class Perfil extends Component
 {
@@ -32,7 +30,14 @@ class Perfil extends Component
     public $password_confirmation;
     public $profile_photo;
 
-     public $editMode = false; // ← variable para activar/desactivar edición
+    public $editMode = false; // ← variable para activar/desactivar edición
+
+    // reacciones y comentarios
+    public $comentarioId; // id del post donde se comenta
+    public $reaccionTipo; // tipo de reacción (like, love, etc.)
+    public $openCommentModal = false;
+    public $selectedPost;
+    public $comentario = '';
 
     public function mount()
     {
@@ -66,8 +71,11 @@ class Perfil extends Component
             'password' => 'nullable|string|min:6|confirmed',
         ]);
         if ($this->profile_photo) {
+            Storage::disk('uploads')->makeDirectory('profile_photos');
+
             $filename = Str::random(20) . '.jpg'; // salida forzada a JPG
-            $path = storage_path('app/public/profile_photos/' . $filename);
+
+            $path = Storage::disk('uploads')->path('profile_photos/' . $filename);
 
             // Crear imagen desde el archivo subido
             $src = imagecreatefromstring(file_get_contents($this->profile_photo->getRealPath()));
@@ -142,4 +150,66 @@ class Perfil extends Component
             ->layout('layouts.feed')
             ->title('Perfil - Psiconet 360');
     }
+
+     // COMENTARIOS---------------------------------
+
+    public function abrirModalComentario($postId)
+    {
+        $this->selectedPost = Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])
+            ->findOrFail($postId);
+        $this->openCommentModal = true;
+    }
+    public function cerrarModalComentario()
+    {
+        $this->openCommentModal = false;
+        $this->selectedPost = null;
+        $this->comentario = '';
+    }
+    public function crearComentarioModal()
+    {
+        $this->validate([
+            'comentario' => 'required|string|max:200',
+        ]);
+
+        $comentariosCount = $this->selectedPost->comentarios()
+            ->where('user_id', auth()->id())
+            ->count();
+
+        if ($comentariosCount >= 2) {
+            session()->flash('error', 'Solo puedes comentar 2 veces por publicación.');
+            return;
+        }
+
+        $this->selectedPost->comentarios()->create([
+            'user_id' => auth()->id(),
+            'contenido' => $this->comentario,
+        ]);
+
+        $this->comentario = '';
+        $this->selectedPost->load('comentarios.user'); // actualizar comentarios en tiempo real
+    }
+    // REACCIONES ---------------------------------
+
+    public function reaccionar($publicacionId, $tipo)
+    {
+        $publicacion = Publicacion::findOrFail($publicacionId);
+
+        // Verificar si el usuario ya reaccionó
+        $existe = $publicacion->reacciones()
+            ->where('user_id', auth()->id())
+            ->exists();
+
+        if ($existe) {
+            session()->flash('error', 'Solo puedes reaccionar una vez.');
+            return;
+        }
+
+        $publicacion->reacciones()->create([
+            'user_id' => auth()->id(),
+            'tipo' => $tipo,
+        ]);
+
+        session()->flash('success', 'Has reaccionado a la publicación.');
+    }
 }
+

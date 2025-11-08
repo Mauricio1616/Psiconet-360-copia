@@ -23,6 +23,7 @@ return new class extends Migration
             // descripcion del reporte
             $table->text('descripcionReportePost')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

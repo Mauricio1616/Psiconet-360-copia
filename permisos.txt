@@ -1,0 +1,18 @@
+subir-libro-biblioteca-vista-estudiante  = Subir Libros en la vista de Estudiante
+
+
+areas:
+
+Clinica
+Educacional
+Organizacional
+Comunitaria
+Forence
+
+asignaturas:
+Psicopatologia
+Neuropsicologia
+
+
+
+

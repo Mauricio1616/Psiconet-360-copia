@@ -6,21 +6,14 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: psiconet360-app
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    ports:
-      - "9000:9000"   # ⚠️ No pongas 80, PHP-FPM no sirve contenido HTTP directo
+
     volumes:
       - .:/var/www/html
     depends_on:
       - psiconet360-db
       - psiconet360-redis
-=======
+
     restart: unless-stopped
->>>>>>> Stashed changes
-=======
-    restart: unless-stopped
->>>>>>> Stashed changes
     environment:
       APP_ENV: production
       APP_DEBUG: false
@@ -35,12 +28,6 @@ services:
       REDIS_HOST: redis
       REDIS_PASSWORD: null
       REDIS_PORT: 6379
-    volumes:
-      - storage-data:/var/www/html/storage
-      - cache-data:/var/www/html/bootstrap/cache
-    depends_on:
-      - db
-      - redis
 
   web:
     image: nginx:alpine
@@ -74,3 +61,4 @@ volumes:
   pgsql-data:
   storage-data:
   cache-data:
+
