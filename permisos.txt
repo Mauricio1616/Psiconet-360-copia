@@ -1,4 +1,4 @@
-subir-libro-biblioteca-vista-estudiante   = Subir Libros en la vista de Estudiante
+subir-libro-biblioteca-vista-estudiante  = Subir Libros en la vista de Estudiante
 
 
 areas:
