@@ -1,4 +1,4 @@
-<div class="max-w-5xl mx-auto px-4 sm:px-6">
+<div class="max-w-5xl mx-auto sm:px-6">
 
     @include('components.alert')
     @include('livewire.estudiante.perfil.comentario')
@@ -145,12 +145,12 @@
         </div>
 
         {{-- PUBLICACIONES --}}
-        <div class="mt-5 space-y-6 px-2 sm:px-0 ">
+        <div class="mt-5 space-y-3 sm:px-0 ">
             <h3 class="text-xl font-bold text-indigo-800 mb-4">Mis publicaciones</h3>
 
             @if ($publicaciones->count())
                 @foreach ($publicaciones as $publicacion)
-                    <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-md p-4 flex flex-col space-y-3">
+                    <div class="max-w-xl mx-auto bg-white sm:rounded-2xl shadow-md p-4 flex flex-col space-y-3">
                         <!-- Cabecera: perfil -->
                         <div class="flex items-center space-x-3 sm:space-x-4">
                             <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden">
@@ -184,7 +184,7 @@
                             <!-- Me gusta -->
                             <button wire:click="reaccionar({{ $publicacion->id }}, 'like')"
                                 class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3
-        {{ $publicacion->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()? 'text-red-500 font-bold': '' }}">
+                                    {{ $publicacion->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()? 'text-red-500 font-bold': '' }}">
                                 <i class="fa-solid fa-heart fa-lg"></i>
                                 <span class="text-base">{{ $publicacion->reacciones->where('tipo', 'like')->count() }} Me
                                     gusta</span>
@@ -193,7 +193,7 @@
                             <!-- Comentar -->
                             <button wire:click="abrirModalComentario({{ $publicacion->id }})"
                                 class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3
-        {{ $publicacion->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()? 'text-blue-500 font-bold': '' }}">
+                                   {{ $publicacion->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()? 'text-blue-500 font-bold': '' }}">
                                 <i class="fa-solid fa-comment fa-lg"></i>
                                 <span
                                     class="text-base">{{ $publicacion->comentarios->where('contenido', '!=', null)->count() }}

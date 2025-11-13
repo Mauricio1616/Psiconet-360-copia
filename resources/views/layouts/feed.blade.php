@@ -41,10 +41,10 @@
         <main class="flex-1 bg-gray-100 overflow-auto">
             {{ $slot }}
         </main>
-        {{-- Contenido dinámico --}}
-        {{-- <main class="flex-1 bg-gray-100 p-6 overflow-auto">
-        {{ $slot }}
-    </main> --}}
+        {{-- <main class="flex-1 bg-gray-100 overflow-auto p-4">
+            @yield('content') <!-- Reemplaza $slot -->
+        </main> --}}
+
     </div>
 
 

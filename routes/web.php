@@ -83,3 +83,7 @@ Route::get('/phpinfo', function() {
         'post_max_size' => ini_get('post_max_size')
     ]);
 });
+
+
+Route::get('/posts/{post}', [Feed::class, 'show'])->name('posts.show');
+

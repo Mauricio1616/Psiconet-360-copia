@@ -11,6 +11,7 @@ use Intervention\Image\Facades\Image;
 
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+
 use Spatie\ImageOptimizer\OptimizerChainFactory;
 use Spatie\ImageOptimizer\Optimizers\Jpegoptim;
 
@@ -250,5 +251,21 @@ class Feed extends Component
         ]);
 
         session()->flash('success', 'Has reaccionado a la publicación.');
+    }
+
+    public function compartir($postId)
+    {
+        $post = Publicacion::find($postId);
+
+        // Generar un enlace único (ejemplo con slug o id encriptado)
+        $url = route('posts.show', $post->id);
+
+
+        // Si quieres copiar al portapapeles desde Livewire, emite un evento JS
+        $this->dispatch('copiarEnlace', $url);
+    }
+    public function show(Publicacion $post)
+    {
+        return view('livewire.estudiante.feed.show', compact('post'));
     }
 }

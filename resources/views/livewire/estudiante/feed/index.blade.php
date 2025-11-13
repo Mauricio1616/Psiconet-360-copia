@@ -33,7 +33,7 @@
     <!-- Feed -->
     <div class="max-w-3xl mx-auto  sm:px-2 lg:px-2 py-0">
         @if (count($posts))
-            <div class="mt-4 space-y-6">
+            <div class="mt-4 space-y-3">
                 @foreach ($posts as $post)
                     <!-- Desktop Card -->
                     <div class="hidden sm:block bg-white shadow rounded-lg p-6 relative">
@@ -142,13 +142,21 @@
                                         </svg>
                                         <span class="text-xs sm:text-sm">Reportar</span>
                                     </button>
+                                    {{-- Compartir --}}
+                                    <button
+                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-3 py-2 sm:px-4 sm:py-2 transition bg-gray-100 text-gray-700 hover:bg-gray-300"
+                                        wire:click="compartir('{{ $post->slug }}')">
+                                        <i class="fa-solid fa-share-nodes"></i>
+                                        <span class="text-xs sm:text-sm">Compartir</span>
+                                    </button>
+
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Mobile Card -->
-                    <div class="sm:hidden w-full mb-0 bg-white rounded-lg shadow-md">
+                    <div class="sm:hidden w-full mb-0 bg-white sm:rounded-lg shadow-md">
                         <div class="flex items-center space-x-3 p-3">
                             <!-- Avatar -->
                             <div
@@ -216,6 +224,7 @@
                                 <i class="fa-solid fa-flag fa-lg"></i>
                                 <span class="text-base">Reportar</span>
                             </button>
+                            {{-- <a href="{{ route('posts.show', $post->slug) }}">Ver publicación</a> --}}
                         </div>
 
                     </div>
@@ -313,6 +322,23 @@
                     observer.disconnect();
                 }
             });
+        });
+
+
+
+        Livewire.on('copiarEnlace', (url) => {
+            if (navigator.share) {
+                // Si el navegador soporta la API de compartir (móvil o navegador moderno)
+                navigator.share({
+                    title: document.title,
+                    text: 'Mira este post interesante:',
+                    url: url
+                });
+            } else {
+                // Copiar al portapapeles si no hay API de compartir
+                navigator.clipboard.writeText(url);
+                alert('Enlace copiado al portapapeles: ' + url);
+            }
         });
     </script>
 @endpush

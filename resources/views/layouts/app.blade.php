@@ -45,8 +45,6 @@
         </main>
         <main>
             @livewire('sidebar-layout')
-            {{-- {{ $slot }} --}}
-
         </main>
 
     </div>
