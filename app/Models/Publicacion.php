@@ -38,36 +38,36 @@ class Publicacion extends Model
         return $this->morphMany(Reaccion::class, 'reaccionable');
     }
 
-    // slug
-    protected static function booted()
-    {
-        static::creating(function ($publicacion) {
-            $publicacion->slug = static::generateUniqueSlug($publicacion->contenidoPost);
-        });
+    // // slug
+    // protected static function booted()
+    // {
+    //     static::creating(function ($publicacion) {
+    //         $publicacion->slug = static::generateUniqueSlug($publicacion->contenidoPost);
+    //     });
 
-        static::updating(function ($publicacion) {
-            if ($publicacion->isDirty('contenidoPost')) {
-                $publicacion->slug = static::generateUniqueSlug($publicacion->contenidoPost);
-            }
-        });
-    }
+    //     static::updating(function ($publicacion) {
+    //         if ($publicacion->isDirty('contenidoPost')) {
+    //             $publicacion->slug = static::generateUniqueSlug($publicacion->contenidoPost);
+    //         }
+    //     });
+    // }
 
-    protected static function generateUniqueSlug($texto)
-    {
-        $base = Str::slug(Str::limit($texto, 50, '')); // Limita largo del slug
-        $slug = $base;
-        $i = 1;
+    // protected static function generateUniqueSlug($texto)
+    // {
+    //     $base = Str::slug(Str::limit($texto, 50, '')); // Limita largo del slug
+    //     $slug = $base;
+    //     $i = 1;
 
-        while (static::where('slug', $slug)->exists()) {
-            $slug = $base . '-' . $i++;
-        }
+    //     while (static::where('slug', $slug)->exists()) {
+    //         $slug = $base . '-' . $i++;
+    //     }
 
-        return $slug;
-    }
+    //     return $slug;
+    // }
 
-    // 👇 Esto hace que Laravel use el slug en lugar del id en las rutas
-    public function getRouteKeyName()
-    {
-        return 'slug';
-    }
+    // // 👇 Esto hace que Laravel use el slug en lugar del id en las rutas
+    // public function getRouteKeyName()
+    // {
+    //     return 'slug';
+    // }
 }

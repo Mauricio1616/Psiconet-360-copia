@@ -13,7 +13,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::LJhw6WgYzQunhsjf',
+            '_route' => 'generated::Dfq3JemJesvaLXRg',
           ),
           1 => NULL,
           2 => 
@@ -498,7 +498,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::Damy5J7aD96C9YLj',
+            '_route' => 'generated::5uoAFBzJPIMlqs5H',
           ),
           1 => NULL,
           2 => 
@@ -518,7 +518,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::JK2lZfbnI1Qc4UPh',
+            '_route' => 'generated::IIi4tYZzKo3u1s6h',
           ),
           1 => NULL,
           2 => 
@@ -557,7 +557,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::0aqKGSk37B5qqNRf',
+            '_route' => 'generated::ti86YefP6il0xU2N',
           ),
           1 => NULL,
           2 => 
@@ -577,7 +577,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::eJ88q9UEZYS9KD6P',
+            '_route' => 'generated::4GH6fcHs1pOxGsMV',
           ),
           1 => NULL,
           2 => 
@@ -597,7 +597,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::fRsd5lWgGU6MWLbl',
+            '_route' => 'generated::JRkvAa85zHnSnMFV',
           ),
           1 => NULL,
           2 => 
@@ -971,13 +971,33 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
+      '/admin/permisos' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'admin.permisos',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
       '/offline' => 
       array (
         0 => 
         array (
           0 => 
           array (
-            '_route' => 'generated::o7AhtSYV6vMECUxN',
+            '_route' => 'generated::ie7tOHRX1hI6tVmf',
           ),
           1 => NULL,
           2 => 
@@ -997,7 +1017,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::DhicqvfIaSN1KfLj',
+            '_route' => 'generated::V8vgw0BdF48LQvTM',
           ),
           1 => NULL,
           2 => 
@@ -1145,7 +1165,7 @@ app('router')->setCompiledRoutes(
   ),
   'attributes' => 
   array (
-    'generated::LJhw6WgYzQunhsjf' => 
+    'generated::Dfq3JemJesvaLXRg' => 
     array (
       'methods' => 
       array (
@@ -1157,7 +1177,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Aprendible\\StorageLinkRoute\\Http\\Controllers\\StorageLinkController@__invoke',
         'controller' => 'Aprendible\\StorageLinkRoute\\Http\\Controllers\\StorageLinkController',
-        'as' => 'generated::LJhw6WgYzQunhsjf',
+        'as' => 'generated::Dfq3JemJesvaLXRg',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2174,7 +2194,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::Damy5J7aD96C9YLj' => 
+    'generated::5uoAFBzJPIMlqs5H' => 
     array (
       'methods' => 
       array (
@@ -2186,7 +2206,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile',
         'controller' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile',
-        'as' => 'generated::Damy5J7aD96C9YLj',
+        'as' => 'generated::5uoAFBzJPIMlqs5H',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2202,7 +2222,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::JK2lZfbnI1Qc4UPh' => 
+    'generated::IIi4tYZzKo3u1s6h' => 
     array (
       'methods' => 
       array (
@@ -2214,7 +2234,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@maps',
         'controller' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@maps',
-        'as' => 'generated::JK2lZfbnI1Qc4UPh',
+        'as' => 'generated::IIi4tYZzKo3u1s6h',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2285,7 +2305,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::0aqKGSk37B5qqNRf' => 
+    'generated::ti86YefP6il0xU2N' => 
     array (
       'methods' => 
       array (
@@ -2302,13 +2322,13 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:77:"function (\\Illuminate\\Http\\Request $request) {
     return $request->user();
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009580000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009590000000000000000";}}',
         'namespace' => NULL,
         'prefix' => 'api',
         'where' => 
         array (
         ),
-        'as' => 'generated::0aqKGSk37B5qqNRf',
+        'as' => 'generated::ti86YefP6il0xU2N',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2324,7 +2344,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::eJ88q9UEZYS9KD6P' => 
+    'generated::4GH6fcHs1pOxGsMV' => 
     array (
       'methods' => 
       array (
@@ -2352,8 +2372,8 @@ app('router')->setCompiledRoutes(
                     return response(\\Illuminate\\Support\\Facades\\View::file(\'C:\\\\Users\\\\wild-sis\\\\Documents\\\\MI REPOSITORIO\\\\Psiconet-360\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Configuration\'.\'/../resources/health-up.blade.php\', [
                         \'exception\' => $exception,
                     ]), status: $exception ? 500 : 200);
-                }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"00000000000009560000000000000000";}}',
-        'as' => 'generated::eJ88q9UEZYS9KD6P',
+                }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"00000000000009570000000000000000";}}',
+        'as' => 'generated::4GH6fcHs1pOxGsMV',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2369,7 +2389,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::fRsd5lWgGU6MWLbl' => 
+    'generated::JRkvAa85zHnSnMFV' => 
     array (
       'methods' => 
       array (
@@ -2391,7 +2411,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::fRsd5lWgGU6MWLbl',
+        'as' => 'generated::JRkvAa85zHnSnMFV',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2823,7 +2843,7 @@ app('router')->setCompiledRoutes(
           1 => 'auth:sanctum',
           2 => 'Laravel\\Jetstream\\Http\\Middleware\\AuthenticateSession',
           3 => 'verified',
-          4 => 'role:administrador',
+          4 => 'role:administrador,administrativo,editor',
         ),
         'uses' => 'App\\Livewire\\AdminPanel@__invoke',
         'controller' => 'App\\Livewire\\AdminPanel',
@@ -2864,7 +2884,7 @@ app('router')->setCompiledRoutes(
           1 => 'auth:sanctum',
           2 => 'Laravel\\Jetstream\\Http\\Middleware\\AuthenticateSession',
           3 => 'verified',
-          4 => 'role:administrador',
+          4 => 'role:administrador,administrativo,editor',
         ),
         'uses' => 'App\\Livewire\\Adm\\Estudiante@__invoke',
         'controller' => 'App\\Livewire\\Adm\\Estudiante',
@@ -2905,7 +2925,7 @@ app('router')->setCompiledRoutes(
           1 => 'auth:sanctum',
           2 => 'Laravel\\Jetstream\\Http\\Middleware\\AuthenticateSession',
           3 => 'verified',
-          4 => 'role:administrador',
+          4 => 'role:administrador,administrativo,editor',
         ),
         'uses' => 'App\\Livewire\\Adm\\Consultas@__invoke',
         'controller' => 'App\\Livewire\\Adm\\Consultas',
@@ -2946,7 +2966,7 @@ app('router')->setCompiledRoutes(
           1 => 'auth:sanctum',
           2 => 'Laravel\\Jetstream\\Http\\Middleware\\AuthenticateSession',
           3 => 'verified',
-          4 => 'role:administrador',
+          4 => 'role:administrador,administrativo,editor',
         ),
         'uses' => 'App\\Livewire\\Adm\\DocumentosFormales@__invoke',
         'controller' => 'App\\Livewire\\Adm\\DocumentosFormales',
@@ -2987,7 +3007,7 @@ app('router')->setCompiledRoutes(
           1 => 'auth:sanctum',
           2 => 'Laravel\\Jetstream\\Http\\Middleware\\AuthenticateSession',
           3 => 'verified',
-          4 => 'role:administrador',
+          4 => 'role:administrador,administrativo,editor',
         ),
         'uses' => 'App\\Livewire\\Adm\\Roles@__invoke',
         'controller' => 'App\\Livewire\\Adm\\Roles',
@@ -3028,7 +3048,7 @@ app('router')->setCompiledRoutes(
           1 => 'auth:sanctum',
           2 => 'Laravel\\Jetstream\\Http\\Middleware\\AuthenticateSession',
           3 => 'verified',
-          4 => 'role:administrador',
+          4 => 'role:administrador,administrativo,editor',
         ),
         'uses' => 'App\\Livewire\\Adm\\Libro@__invoke',
         'controller' => 'App\\Livewire\\Adm\\Libro',
@@ -3069,7 +3089,7 @@ app('router')->setCompiledRoutes(
           1 => 'auth:sanctum',
           2 => 'Laravel\\Jetstream\\Http\\Middleware\\AuthenticateSession',
           3 => 'verified',
-          4 => 'role:administrador',
+          4 => 'role:administrador,administrativo,editor',
         ),
         'uses' => 'App\\Livewire\\Adm\\Usuario@__invoke',
         'controller' => 'App\\Livewire\\Adm\\Usuario',
@@ -3110,7 +3130,7 @@ app('router')->setCompiledRoutes(
           1 => 'auth:sanctum',
           2 => 'Laravel\\Jetstream\\Http\\Middleware\\AuthenticateSession',
           3 => 'verified',
-          4 => 'role:administrador',
+          4 => 'role:administrador,administrativo,editor',
         ),
         'uses' => 'App\\Livewire\\Adm\\Encuestas@__invoke',
         'controller' => 'App\\Livewire\\Adm\\Encuestas',
@@ -3135,7 +3155,48 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::o7AhtSYV6vMECUxN' => 
+    'admin.permisos' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'admin/permisos',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+          1 => 'auth:sanctum',
+          2 => 'Laravel\\Jetstream\\Http\\Middleware\\AuthenticateSession',
+          3 => 'verified',
+          4 => 'role:administrador,administrativo,editor',
+        ),
+        'uses' => 'App\\Livewire\\Adm\\Permisos@__invoke',
+        'controller' => 'App\\Livewire\\Adm\\Permisos',
+        'as' => 'admin.permisos',
+        'namespace' => NULL,
+        'prefix' => '/admin',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'generated::ie7tOHRX1hI6tVmf' => 
     array (
       'methods' => 
       array (
@@ -3157,7 +3218,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::o7AhtSYV6vMECUxN',
+        'as' => 'generated::ie7tOHRX1hI6tVmf',
       ),
       'fallback' => false,
       'defaults' => 
@@ -3173,7 +3234,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::DhicqvfIaSN1KfLj' => 
+    'generated::V8vgw0BdF48LQvTM' => 
     array (
       'methods' => 
       array (
@@ -3193,13 +3254,13 @@ app('router')->setCompiledRoutes(
         \'upload_max_filesize\' => \\ini_get(\'upload_max_filesize\'),
         \'post_max_size\' => \\ini_get(\'post_max_size\')
     ]);
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009340000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009350000000000000000";}}',
         'namespace' => NULL,
         'prefix' => '',
         'where' => 
         array (
         ),
-        'as' => 'generated::DhicqvfIaSN1KfLj',
+        'as' => 'generated::V8vgw0BdF48LQvTM',
       ),
       'fallback' => false,
       'defaults' => 
@@ -3302,7 +3363,7 @@ app('router')->setCompiledRoutes(
                         $config,
                         $isProduction
                     ))($request, $path);
-                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"00000000000009370000000000000000";}}',
+                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"00000000000009380000000000000000";}}',
         'as' => 'storage.local',
       ),
       'fallback' => false,

@@ -21,7 +21,7 @@ class CheckRole
         $user = Auth::user();
 
         // Administradores y administrativos pasan directo
-        if ($user->hasAnyRole(['administrador', 'administrativo'])) {
+        if ($user->hasAnyRole(['administrador', 'administrativo','editor'])) {
             return $next($request);
         }
 

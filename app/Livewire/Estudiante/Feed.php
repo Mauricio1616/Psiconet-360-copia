@@ -38,8 +38,8 @@ class Feed extends Component
 
     public function mount()
     {
-        if (!Auth::user()->hasAnyRole(['estudiante', 'docente', 'administrador', 'administrativo'])) {
-            abort(403, 'Acceso denegado. Solo estudiantes y docentes pueden acceder al feed.');
+        if (!Auth::check()) {
+            abort(403, 'Acceso denegado. Debes iniciar sesión.');
         }
     }
 

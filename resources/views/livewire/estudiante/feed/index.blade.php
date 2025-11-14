@@ -143,12 +143,12 @@
                                         <span class="text-xs sm:text-sm">Reportar</span>
                                     </button>
                                     {{-- Compartir --}}
-                                    <button
+                                    {{-- <button
                                         class="flex-1 flex items-center justify-center space-x-1 rounded-full px-3 py-2 sm:px-4 sm:py-2 transition bg-gray-100 text-gray-700 hover:bg-gray-300"
                                         wire:click="compartir('{{ $post->slug }}')">
                                         <i class="fa-solid fa-share-nodes"></i>
                                         <span class="text-xs sm:text-sm">Compartir</span>
-                                    </button>
+                                    </button> --}}
 
                                 </div>
                             </div>

@@ -18,6 +18,12 @@
 
         <!-- Botones de acción -->
         <div class="flex gap-2">
+            <a href="{{ route('admin.permisos') }}"
+                class="flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg shadow hover:bg-green-700 transition">
+                <i class="fa-solid fa-key"></i>
+                <span class="hidden sm:inline">Ver Permisos</span>
+            </a>
+
             <button wire:click="createPermiso"
                 class="flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-lg shadow hover:bg-green-700 transition">
                 <i class="fa-solid fa-key"></i>

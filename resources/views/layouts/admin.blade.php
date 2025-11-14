@@ -34,45 +34,80 @@
     <!-- Sidebar (desktop) -->
     <aside class="hidden md:flex w-64 bg-gray-800 text-white flex-col">
         <div class="p-6 text-2xl font-bold">AdminPanel</div>
-        <nav class="flex-1 space-y-2 px-4">
-            @foreach([
+
+        @php
+            $items = [
                 ['icon' => 'fa-tachometer-alt', 'route' => 'admin.panel', 'label' => 'Dashboard'],
-                ['icon' => 'fa-file-alt', 'route' => 'admin.consultas', 'label' => 'Consultas'],
-                ['icon' => 'fa-file-alt', 'route' => 'admin.documentos.formales', 'label' => 'Documentos Formales'],
-                ['icon' => 'fa-book', 'route' => 'admin.libros', 'label' => 'Biblioteca'],
-                ['icon' => 'fa-poll', 'route' => 'admin.encuestas', 'label' => 'Encuestas'],
-                ['icon' => 'fa-user-graduate', 'route' => 'admin.estudiantes', 'label' => 'Estudiantes'],
-                ['icon' => 'fa-user', 'route' => 'admin.usuarios', 'label' => 'Usuarios'],
-            ] as $item)
-                @php
-                    $isActive = request()->routeIs($item['route'] . '*');
-                    $baseClasses = 'flex items-center gap-3 py-2 px-3 rounded transition';
-                    $activeClasses = $isActive ? 'bg-gray-700 border-l-4 border-blue-400' : 'hover:bg-gray-700';
-                @endphp
 
-                <a href="{{ route($item['route']) }}" class="{{ $baseClasses }} {{ $activeClasses }}">
-                    <i class="fas {{ $item['icon'] }} w-5"></i> {{ $item['label'] }}
-                </a>
+                [
+                    'icon' => 'fa-file-alt',
+                    'route' => 'admin.consultas',
+                    'label' => 'Consultas',
+                    'permiso' => 'ruta-consultas-administrador',
+                ],
+
+                [
+                    'icon' => 'fa-file-alt',
+                    'route' => 'admin.documentos.formales',
+                    'label' => 'Documentos Formales',
+                    'permiso' => 'ruta-documentos-formales-administrador',
+                ],
+                [
+                    'icon' => 'fa-solid fa-book',
+                    'route' => 'admin.libros',
+                    'label' => 'Biblioteca',
+                    'permiso' => 'ruta-biblioteca-administrador',
+                ],
+
+                [
+                    'icon' => 'fa-poll',
+                    'route' => 'admin.encuestas',
+                    'label' => 'Encuestas',
+                    'permiso' => 'ruta-encuestas-administrador',
+                ],
+
+                [
+                    'icon' => 'fa-user-graduate',
+                    'route' => 'admin.estudiantes',
+                    'label' => 'Estudiantes',
+                    'permiso' => 'ruta-estudiantes-administrador',
+                ],
+
+                [
+                    'icon' => 'fa-user',
+                    'route' => 'admin.usuarios',
+                    'label' => 'Usuarios',
+                    'permiso' => 'ruta-usuarios-administrador',
+                ],
+
+                ['icon' => 'fa-tags', 'route' => 'admin.roles', 'label' => 'Roles', 'permiso' => 'ruta-roles-administrador'],
+            ];
+        @endphp
+
+        <nav class="flex-1 space-y-2 px-4">
+            @foreach ($items as $item)
+                @if (!isset($item['permiso']) || auth()->user()->can($item['permiso']))
+                    @php
+                        $isActive = request()->routeIs($item['route'] . '*');
+                    @endphp
+
+                    <a href="{{ route($item['route']) }}"
+                        class="flex items-center gap-3 py-2 px-3 rounded transition
+                           {{ $isActive ? 'bg-gray-700 border-l-4 border-blue-400' : 'hover:bg-gray-700' }}">
+                        <i class="fas {{ $item['icon'] }} w-5"></i>
+                        {{ $item['label'] }}
+                    </a>
+                @endif
             @endforeach
-
-            @can('ver roles')
-                @php
-                    $isActive = request()->routeIs('admin.roles*');
-                    $baseClasses = 'flex items-center gap-3 py-2 px-3 rounded transition';
-                    $activeClasses = $isActive ? 'bg-gray-700 border-l-4 border-blue-400' : 'hover:bg-gray-700';
-                @endphp
-
-                <a href="{{ route('admin.roles') }}" class="{{ $baseClasses }} {{ $activeClasses }}">
-                    <i class="fas fa-tags w-5"></i> Roles
-                </a>
-            @endcan
         </nav>
 
+        {{-- Enlace público o accesible --}}
         <a href="{{ route('estudiante.feed') }}"
             class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
             <i class="fas fa-globe w-5"></i> Portal (Estudiante)
         </a>
 
+        {{-- LOGOUT --}}
         <form method="POST" action="{{ route('logout') }}" class="p-4">
             @csrf
             <button type="submit" class="flex items-center gap-3 py-2 px-3 rounded hover:bg-gray-700 transition">
@@ -106,15 +141,7 @@
             </div>
 
             <nav class="flex-1 space-y-2 px-4">
-                @foreach([
-                    ['icon' => 'fa-tachometer-alt', 'route' => 'admin.panel', 'label' => 'Dashboard'],
-                    ['icon' => 'fa-file-alt', 'route' => 'admin.consultas', 'label' => 'Consultas'],
-                    ['icon' => 'fa-file-alt', 'route' => 'admin.documentos.formales', 'label' => 'Documentos Formales'],
-                    ['icon' => 'fa-book', 'route' => 'admin.libros', 'label' => 'Biblioteca'],
-                    ['icon' => 'fa-poll', 'route' => 'admin.encuestas', 'label' => 'Encuestas'],
-                    ['icon' => 'fa-user-graduate', 'route' => 'admin.estudiantes', 'label' => 'Estudiantes'],
-                    ['icon' => 'fa-user', 'route' => 'admin.usuarios', 'label' => 'Usuarios'],
-                ] as $item)
+                @foreach ([['icon' => 'fa-tachometer-alt', 'route' => 'admin.panel', 'label' => 'Dashboard'], ['icon' => 'fa-file-alt', 'route' => 'admin.consultas', 'label' => 'Consultas'], ['icon' => 'fa-file-alt', 'route' => 'admin.documentos.formales', 'label' => 'Documentos Formales'], ['icon' => 'fa-book', 'route' => 'admin.libros', 'label' => 'Biblioteca'], ['icon' => 'fa-poll', 'route' => 'admin.encuestas', 'label' => 'Encuestas'], ['icon' => 'fa-user-graduate', 'route' => 'admin.estudiantes', 'label' => 'Estudiantes'], ['icon' => 'fa-user', 'route' => 'admin.usuarios', 'label' => 'Usuarios']] as $item)
                     @php
                         $isActive = request()->routeIs($item['route'] . '*');
                         $baseClasses = 'flex items-center gap-3 py-2 px-3 rounded transition';
@@ -158,7 +185,9 @@
             sidebarPanel.classList.add('-translate-x-full');
             sidebarPanel.addEventListener('transitionend', () => {
                 sidebar.classList.add('hidden');
-            }, { once: true });
+            }, {
+                once: true
+            });
         }
 
         closeMenu.addEventListener('click', closeSidebar);

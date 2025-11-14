@@ -21,6 +21,8 @@ use App\Livewire\Adm\Estudiante as AdmEstudiante;
 use App\Livewire\Adm\Roles;
 use App\Livewire\Adm\Libro;
 use App\Livewire\Adm\Usuario;
+use App\Livewire\Adm\Permisos;
+
 
 
 // layouts
@@ -55,7 +57,7 @@ Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
     'verified',
-    'role:administrador'
+    'role:administrador,administrativo,editor'
 ])
     ->prefix('admin')
     ->name('admin.')
@@ -68,6 +70,7 @@ Route::middleware([
         Route::get('/libros', Libro::class)->name('libros');
         Route::get('/usuarios', Usuario::class)->name('usuarios');
         Route::get('/encuestas', \App\Livewire\Adm\Encuestas::class)->name('encuestas');
+        Route::get('/permisos', Permisos::class)->name('permisos');
     });
 
 

@@ -1,4 +1,17 @@
+#PERMISOS
 subir-libro-biblioteca-vista-estudiante  = Subir Libros en la vista de Estudiante
+subir-libro-biblioteca-vista-administrador = Subir Libros en la vista de Administrador
+
+#VISTAS ADMIN
+ruta-consultas-administrador = Consultas de Rutas en la vista de Administrador
+ruta-documentos-formales-administrador = Documentos formales en la vista de Administrador
+ruta-biblioteca-administrador = Ruta ala Bliblioteca en la vista de Administrador
+ruta-encuestas-administrador = Encuestas en la vista de Administrador
+ruta-estudiantes-administrador = Estudiantes en la vista de Administrador
+ruta-usuarios-administrador = Usuarios en la vista de Administrador
+ruta-roles-administrador = Roles en la vista de Administrador
+
+
 
 
 areas:

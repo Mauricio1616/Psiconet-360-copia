@@ -51,7 +51,8 @@ class Estudiante extends Component
             $usuarios = User::role('estudiante')->get();
         }
 
-        $roles = Role::whereIn('name', ['administrador', 'administrativo', 'docente'])->pluck('name', 'id');
+        $roles = Role::pluck('name', 'id');
+
         return view('livewire.admin.estudiante.index', compact('usuarios', 'roles'))
             ->layout('layouts.admin')
             ->title('Lista de Estudiantes - Psiconet 360');
