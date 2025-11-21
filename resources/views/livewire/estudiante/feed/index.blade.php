@@ -4,6 +4,7 @@
     @include('livewire.estudiante.feed.create')
     @include('livewire.estudiante.feed.comentario')
     @include('livewire.estudiante.feed.delete')
+    @include('components.report-modal')
 
     <!-- Bienvenida -->
     <div class="bg-white shadow">
@@ -31,38 +32,29 @@
     </div>
 
     <!-- Feed -->
-    <div class="max-w-3xl mx-auto  sm:px-2 lg:px-2 py-0">
+    <div class="max-w-3xl mx-auto px-0 sm:px-0 lg:px-0 py-0">
         @if (count($posts))
             <div class="mt-4 space-y-3">
                 @foreach ($posts as $post)
                     <!-- Desktop Card -->
-                    <div class="hidden sm:block bg-white shadow rounded-lg p-6 relative">
-                        <!-- Botón eliminar (arriba a la derecha) -->
-
-                        <!-- Dropdown opciones (desktop) -->
+                    <div
+                        class="hidden sm:block bg-white border border-gray-300 rounded-xl px-6 py-4 relative overflow-hidden">
+                        {{-- Opciones (solo dueño) --}}
                         @auth
                             @if ($post->user_id === auth()->id())
-                                <div x-data="{ dropdownOpen: false }" @click.outside="dropdownOpen = false"
-                                    class="absolute top-2 right-4 inline-block text-left z-10">
-
+                                <div x-data="{ open: false }" @click.outside="open = false"
+                                    class="absolute top-2 right-6 z-10">
                                     {{-- Botón 3 puntos --}}
-                                    <button @click="dropdownOpen = !dropdownOpen"
-                                        class="relative flex items-center justify-center w-10 h-10
-               rounded-full bg-transparent text-gray-600
-               hover:bg-gray-300 hover:shadow-lg
-               transition-all duration-300">
+                                    <button @click="open = !open"
+                                        class="w-8 h-8 flex items-center justify-center rounded-full text-gray-600 hover:bg-gray-200">
                                         <i class="fa-solid fa-ellipsis-vertical"></i>
                                     </button>
 
-                                    {{-- Menú desplegable --}}
-                                    <div :class="dropdownOpen ? 'top-full opacity-100 visible' : 'top-[110%] invisible opacity-0'"
-                                        class="absolute right-0 mt-2 w-32 rounded-xl bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm
-                        shadow-lg shadow-black/10 dark:shadow-black/30
-                        border border-white/20 dark:border-gray-700/30
-                        transition-all duration-200 ease-out">
-
+                                    {{-- Menú --}}
+                                    <div x-show="open" x-transition
+                                        class="absolute right-0 mt-1 w-28 bg-white border border-gray-300 rounded-lg shadow-sm">
                                         <button @click="$dispatch('confirm-delete', { id: {{ $post->id }} })"
-                                            class="block w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg">
+                                            class="block w-full text-left text-sm text-red-600 px-3 py-1.5 hover:bg-red-50">
                                             Eliminar
                                         </button>
                                     </div>
@@ -70,87 +62,87 @@
                             @endif
                         @endauth
 
-
-                        <div class="flex items-start space-x-3">
+                        <div class="flex space-x-3">
                             {{-- Avatar --}}
                             <div
-                                class="h-10 w-10 rounded-full overflow-hidden bg-c-pri flex items-center justify-center text-white font-bold">
+                                class="h-10 w-10 rounded-full overflow-hidden bg-gray-400 flex items-center justify-center text-white flex-shrink-0">
                                 @if ($post->user->profile_photo_path)
                                     <img src="{{ asset('storage/' . $post->user->profile_photo_path) }}"
-                                        alt="{{ $post->user->name }}" class="w-full h-full object-cover">
+                                        class="w-full h-full object-cover">
                                 @else
-                                    {{ Str::upper(Str::substr($post->user->name ?? 'AN', 0, 2)) }}
+                                    {{ strtoupper(substr($post->user->name ?? 'AN', 0, 2)) }}
                                 @endif
                             </div>
 
-                            <div class="flex-1">
-                                <p class="text-sm font-medium text-gray-900">
-                                    {{ $post->user->name ?? 'Anónimo' }} {{ $post->user->apellido ?? '' }}
+                            <div class="flex-1 min-w-0">
+                                {{-- Nombre y fecha --}}
+                                <p class="text-sm font-semibold text-gray-900">
+                                    {{ $post->user->name }} {{ $post->user->apellido }}
                                 </p>
-                                <p class="text-xs text-gray-500">{{ $post->created_at->diffForHumans() }}</p>
+                                <p class="text-xs text-gray-500">
+                                    {{ $post->created_at->diffForHumans() }}
+                                </p>
 
-                                <div class="mt-0 text-gray-700 whitespace-pre-line">
+                                {{-- Contenido --}}
+                                <div class="mt-1 text-gray-800 whitespace-pre-line text-sm break-words">
                                     {!! preg_replace(
                                         '/(https?:\/\/[^\s]+)/',
-                                        '<a href="$1" target="_blank" class="text-blue-600 hover:underline">$1</a>',
+                                        '<a href="$1" target="_blank" class="text-blue-600 underline">$1</a>',
                                         e($post->contenidoPost ?? ''),
                                     ) !!}
                                 </div>
 
+                                {{-- Imagen OCUPA TODO EL ANCHO DEL CARD --}}
                                 @if ($post->imagenPost)
-                                    <div
-                                        class="w-full aspect-square overflow-hidden rounded-lg shadow bg-black relative mt-2">
-                                        <img src="{{ asset('storage/' . $post->imagenPost) }}" alt="Post"
-                                            class="w-full h-full object-contain">
+                                    <div class="my-3 -mx-6">
+                                        <div class="image-wrapper relative w-full overflow-hidden"
+                                            style="max-height: 700px;">
+                                            <img src="{{ asset('storage/' . $post->imagenPost) }}"
+                                                class="post-img w-full block" onload="adaptarCard(this)">
+                                        </div>
                                     </div>
                                 @endif
 
-                                {{-- Botones Desktop --}}
-                                <div
-                                    class="flex flex-col sm:flex-row w-full mt-2 text-sm text-gray-600 border-t border-gray-200 pt-2 space-y-2 sm:space-y-0 sm:space-x-2">
+                                {{-- Botones OCUPAN TODO EL ANCHO --}}
+                                <div class="-mx-6 px-6 border-t border-gray-300 mt-2">
+                                    <div class="flex items-center justify-around py-2 text-gray-700 text-sm">
 
-                                    {{-- Me gusta --}}
-                                    <button
-                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-3 py-2 sm:px-4 sm:py-2 transition {{ $post->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()? 'bg-red-500 text-white': 'bg-gray-100 text-gray-700 hover:bg-gray-300' }}"
-                                        wire:click="reaccionar({{ $post->id }}, 'like')">
-                                        <i class="fa-solid fa-heart"></i>
-                                        <span class="text-xs sm:text-sm">
-                                            Me gusta ({{ $post->reacciones->where('tipo', 'like')->count() }})
-                                        </span>
-                                    </button>
+                                        {{-- Me gusta --}}
+                                        <button
+                                            class="flex items-center justify-center space-x-2 py-2 hover:bg-gray-100 flex-1 mx-1 rounded-lg"
+                                            wire:click="reaccionar({{ $post->id }}, 'like')">
 
-                                    {{-- Comentar --}}
-                                    <button
-                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-3 py-2 sm:px-4 sm:py-2 transition {{ $post->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()? 'bg-gray-500 text-white hover:bg-gray-600': 'bg-gray-100 text-gray-700 hover:bg-gray-300' }}"
-                                        wire:click="abrirModalComentario({{ $post->id }})">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                            <path
-                                                d="M18 10c0 3.866-3.582 7-8 7a8.97 8.97 0 01-4-.923L2 17l.923-4A8.97 8.97 0 012 10c0-3.866 3.582-7 8-7s8 3.134 8 7z" />
-                                        </svg>
-                                        <span class="text-xs sm:text-sm">
-                                            Comentar
-                                            ({{ $post->comentarios->where('contenido', '!=', null)->count() }})
-                                        </span>
-                                    </button>
+                                            <i
+                                                class="fa-solid fa-heart
+                {{ $post->reacciones->contains(fn($r) => $r->tipo === 'like' && $r->user_id === auth()->id()) ? 'text-red-500' : '' }}">
+                                            </i>
 
-                                    {{-- Reportar --}}
-                                    <button
-                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-3 py-2 sm:px-4 sm:py-2 transition {{ $post->reacciones->where('tipo', 'report')->where('user_id', auth()->id())->count()? 'bg-gray-500 text-white hover:bg-gray-600': 'bg-gray-100 text-gray-700 hover:bg-gray-300' }}">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                            <path
-                                                d="M8.257 3.099c.765-1.36 2.72-1.36 3.485 0l6.518 11.593c.75 1.334-.213 2.992-1.742 2.992H3.48c-1.53 0-2.492-1.658-1.742-2.992L8.257 3.1zM11 14a1 1 0 11-2 0 1 1 0 012 0zm-1-7a1 1 0 00-.993.883L9 8v3a1 1 0 001.993.117L11 11V8a1 1 0 00-1-1z" />
-                                        </svg>
-                                        <span class="text-xs sm:text-sm">Reportar</span>
-                                    </button>
-                                    {{-- Compartir --}}
-                                    {{-- <button
-                                        class="flex-1 flex items-center justify-center space-x-1 rounded-full px-3 py-2 sm:px-4 sm:py-2 transition bg-gray-100 text-gray-700 hover:bg-gray-300"
-                                        wire:click="compartir('{{ $post->slug }}')">
-                                        <i class="fa-solid fa-share-nodes"></i>
-                                        <span class="text-xs sm:text-sm">Compartir</span>
-                                    </button> --}}
+                                            <span
+                                                class="font-bold
+                {{ $post->reacciones->contains(fn($r) => $r->tipo === 'like' && $r->user_id === auth()->id()) ? 'text-red-500' : '' }}">
+                                                Me gusta ({{ $post->reacciones->where('tipo', 'like')->count() }})
+                                            </span>
+                                        </button>
 
+                                        {{-- Comentar --}}
+                                        <button
+                                            class="flex items-center justify-center space-x-2 py-2 hover:bg-gray-100 flex-1 mx-1 rounded-lg"
+                                            wire:click="abrirModalComentario({{ $post->id }})">
+                                            <i class="fa-solid fa-comment"></i>
+                                            Comentar<span>{{ $post->comentarios->whereNotNull('contenido')->count() }}</span>
+                                        </button>
+
+                                        {{-- Reportar --}}
+                                        <button @click="$dispatch('abrir-reporte', { id: {{ $post->id }} })"
+                                            class="flex items-center justify-center space-x-2 py-2 hover:bg-gray-100 flex-1 mx-1 rounded-lg">
+                                            <i class="fa-solid fa-triangle-exclamation"></i>
+                                            <span>Reportar ({{ $post->reports_count }})</span>
+                                        </button>
+
+                                    </div>
                                 </div>
+
+
                             </div>
                         </div>
                     </div>
@@ -190,9 +182,11 @@
                         @endif
 
                         @if ($post->imagenPost)
-                            <div class="w-full h-[400px] bg-black relative overflow-hidden">
-                                <img src="{{ asset('storage/' . $post->imagenPost) }}" alt="Post"
-                                    class="w-full h-full object-cover">
+                            <div class="my-3 -mx-6">
+                                <div class="image-wrapper relative w-full overflow-hidden" style="max-height: 700px;">
+                                    <img src="{{ asset('storage/' . $post->imagenPost) }}"
+                                        class="post-img w-full block" onload="adaptarCard(this)">
+                                </div>
                             </div>
                         @endif
 
@@ -202,7 +196,7 @@
                             <!-- Me gusta -->
                             <button wire:click="reaccionar({{ $post->id }}, 'like')"
                                 class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3
-        {{ $post->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()? 'text-red-500 font-bold': '' }}">
+                                {{ $post->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()? 'text-red-500 font-bold': '' }}">
                                 <i class="fa-solid fa-heart fa-lg"></i>
                                 <span class="text-base">{{ $post->reacciones->where('tipo', 'like')->count() }} Me
                                     gusta</span>
@@ -211,7 +205,7 @@
                             <!-- Comentar -->
                             <button wire:click="abrirModalComentario({{ $post->id }})"
                                 class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3
-        {{ $post->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()? 'text-blue-500 font-bold': '' }}">
+                                {{ $post->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()? 'text-blue-500 font-bold': '' }}">
                                 <i class="fa-solid fa-comment fa-lg"></i>
                                 <span
                                     class="text-base">{{ $post->comentarios->where('contenido', '!=', null)->count() }}
@@ -219,14 +213,12 @@
                             </button>
 
                             <!-- Reportar -->
-                            <button wire:click="reportar({{ $post->id }})"
+                            <button @click="$dispatch('abrir-reporte', { id: {{ $post->id }} })"
                                 class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3">
                                 <i class="fa-solid fa-flag fa-lg"></i>
-                                <span class="text-base">Reportar</span>
+                                <span class="text-base">Reportar ({{ $post->reports_count }})</span>
                             </button>
-                            {{-- <a href="{{ route('posts.show', $post->slug) }}">Ver publicación</a> --}}
                         </div>
-
                     </div>
                 @endforeach
             </div>
@@ -278,8 +270,6 @@
             </div>
         @endif
     </div>
-
-
 </div>
 
 @push('scripts')
@@ -323,8 +313,6 @@
                 }
             });
         });
-
-
 
         Livewire.on('copiarEnlace', (url) => {
             if (navigator.share) {

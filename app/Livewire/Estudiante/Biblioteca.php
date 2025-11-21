@@ -25,22 +25,9 @@ class Biblioteca extends Component
     public $archivoLibro, $portadaLibro, $tituloLibro, $autorLibro, $categoriaLibro, $descripcionLibro, $estadoLibro, $areaLibro, $asignaturaLibro;
 
     public $categorias = [
-        'Educación',
         'Psicología',
-        'Pedagogía',
-        'Tecnología',
-        'Ciencias Sociales',
-        'Lengua y Literatura',
-        'Matemáticas',
-        'Historia',
-        'Cultura y Sociedad',
-        'Infantil',
-        'Salud',
-        'Desarrollo Personal',
-        'Investigación',
-        'Arte y Creatividad',
-        'Cuentos y Relatos',
-        'Manualidades y Recursos Didácticos',
+        'Otro',
+
     ];
 
     public function mount()
@@ -134,7 +121,7 @@ class Biblioteca extends Component
             'categoriaLibro'   => 'required|string|max:255',
             'descripcionLibro' => 'required|string',
             'estadoLibro'      => 'required|in:borrador,publicado,archivado',
-            'archivoLibro'     => 'required|file|mimes:pdf|max:10240', // 10 MB
+            'archivoLibro'     => 'required|file|mimes:pdf|max:20480', // 10 MB
             'portadaLibro'     => 'nullable|image|max:2048',
             'areaLibro'        => 'required|string|max:255',
             'asignaturaLibro'  => 'required|string|max:255',

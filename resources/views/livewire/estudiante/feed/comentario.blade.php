@@ -66,7 +66,7 @@
 
                                 <div class="bg-gray-100 p-2 rounded-xl flex-1">
                                     <p class="font-semibold text-gray-700 text-sm">{{ $comentario->user->name }}
-                                        {{ $selectedPost->user->apellido }}</p>
+                                        {{ $comentario->user->apellido }}</p>
                                     <p class="text-gray-800 text-sm">{{ $comentario->contenido }}</p>
                                 </div>
                             </div>

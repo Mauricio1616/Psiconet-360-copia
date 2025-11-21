@@ -22,6 +22,9 @@ use App\Livewire\Adm\Roles;
 use App\Livewire\Adm\Libro;
 use App\Livewire\Adm\Usuario;
 use App\Livewire\Adm\Permisos;
+use App\Livewire\Adm\Reportes;
+use App\Livewire\Adm\Revistas;
+
 
 
 
@@ -71,6 +74,10 @@ Route::middleware([
         Route::get('/usuarios', Usuario::class)->name('usuarios');
         Route::get('/encuestas', \App\Livewire\Adm\Encuestas::class)->name('encuestas');
         Route::get('/permisos', Permisos::class)->name('permisos');
+        Route::get('/reportes', Reportes::class)->name('reportes');
+        Route::get('/revistas', Revistas::class)->name('revistas');
+        // reportes
+
     });
 
 

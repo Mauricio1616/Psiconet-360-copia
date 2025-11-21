@@ -12,6 +12,7 @@ use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+
 use Spatie\ImageOptimizer\OptimizerChainFactory;
 use Spatie\ImageOptimizer\Optimizers\Jpegoptim;
 
@@ -21,7 +22,7 @@ class Feed extends Component
 
     public $contenidoPost;
     public $imagenPost;
-    public $post;
+    // public $post;
     public $readyToLoad = false;
     public $perPage = 10; // cantidad inicial
     public $loading = false; // prevenir múltiples cargas
@@ -29,12 +30,10 @@ class Feed extends Component
     public $openModal = false;
 
     // reacciones y comentarios
-    public $comentarioId; // id del post donde se comenta
-    public $reaccionTipo; // tipo de reacción (like, love, etc.)
+    // public $reaccionTipo; // tipo de reacción (like, love, etc.)
     public $openCommentModal = false;
     public $selectedPost;
     public $comentario = '';
-
 
     public function mount()
     {
@@ -88,15 +87,12 @@ class Feed extends Component
     {
         $posts = $this->readyToLoad
             ? Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])
-            ->latest()
-            ->simplePaginate($this->perPage)
+            ->where('reportadoPost', 0)
+                ->latest()
+                ->simplePaginate($this->perPage)
             : collect();
 
-
-
-        return view('livewire.estudiante.feed.index', compact('posts'))
-            ->layout('layouts.feed')
-            ->title('Feed - Psiconet 360');
+        return view('livewire.estudiante.feed.index', compact('posts'))->layout('layouts.feed')->title('Feed - Psiconet 360');
     }
 
     // MODAL METHODS
@@ -122,10 +118,13 @@ class Feed extends Component
             'imagenPost.mimes' => 'La imagen debe ser un archivo de tipo: jpeg, png.',
         ];
 
-        $this->validate([
-            'contenidoPost' => 'required|string|max:500',
-            'imagenPost' => 'nullable|image|max:5120|mimes:jpeg,png',
-        ], $messages);
+        $this->validate(
+            [
+                'contenidoPost' => 'required|string|max:500',
+                'imagenPost' => 'nullable|image|max:5120|mimes:jpeg,png',
+            ],
+            $messages,
+        );
 
         $imagenPath = null;
 
@@ -170,7 +169,7 @@ class Feed extends Component
         Publicacion::create([
             'user_id' => auth()->id(),
             'contenidoPost' => $this->contenidoPost,
-            'imagenPost' => $imagenPath
+            'imagenPost' => $imagenPath,
         ]);
 
         // Resetear formulario
@@ -196,8 +195,7 @@ class Feed extends Component
 
     public function abrirModalComentario($postId)
     {
-        $this->selectedPost = Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])
-            ->findOrFail($postId);
+        $this->selectedPost = Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])->findOrFail($postId);
         $this->openCommentModal = true;
     }
     public function cerrarModalComentario()
@@ -212,7 +210,8 @@ class Feed extends Component
             'comentario' => 'required|string|max:200',
         ]);
 
-        $comentariosCount = $this->selectedPost->comentarios()
+        $comentariosCount = $this->selectedPost
+            ->comentarios()
             ->where('user_id', auth()->id())
             ->count();
 
@@ -236,12 +235,16 @@ class Feed extends Component
         $publicacion = Publicacion::findOrFail($publicacionId);
 
         // Verificar si el usuario ya reaccionó
-        $existe = $publicacion->reacciones()
+        $existe = $publicacion
+            ->reacciones()
             ->where('user_id', auth()->id())
             ->exists();
 
         if ($existe) {
-            session()->flash('error', 'Solo puedes reaccionar una vez.');
+            $this->dispatch('alert', [
+                'type' => 'error',
+                'message' => 'Solo puedes reaccionar una vez.',
+            ]);
             return;
         }
 
@@ -250,7 +253,10 @@ class Feed extends Component
             'tipo' => $tipo,
         ]);
 
-        session()->flash('success', 'Has reaccionado a la publicación.');
+        $this->dispatch('alert', [
+                'type' => 'success',
+                'message' => '👌',
+            ]);
     }
 
     public function compartir($postId)
@@ -260,12 +266,30 @@ class Feed extends Component
         // Generar un enlace único (ejemplo con slug o id encriptado)
         $url = route('posts.show', $post->id);
 
-
         // Si quieres copiar al portapapeles desde Livewire, emite un evento JS
         $this->dispatch('copiarEnlace', $url);
     }
     public function show(Publicacion $post)
     {
         return view('livewire.estudiante.feed.show', compact('post'));
+    }
+    // REPORTAR ---------------------------------
+    public function reportar($id, $motivo = null)
+    {
+        $post = Publicacion::findOrFail($id);
+        $user = auth()->user();
+
+        if ($post->isReportedBy($user)) {
+            $this->dispatch('alert', [
+                'type' => 'warning',
+                'message' => 'Ya has reportado esta publicación.',
+            ]);
+            return;
+        }
+        $post->report($user, $motivo);
+        $this->dispatch('alert', [
+            'type' => 'success',
+            'message' => 'Publicación reportada exitosamente.',
+        ]);
     }
 }

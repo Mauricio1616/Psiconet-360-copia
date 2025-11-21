@@ -80,7 +80,20 @@
                     'permiso' => 'ruta-usuarios-administrador',
                 ],
 
+
                 ['icon' => 'fa-tags', 'route' => 'admin.roles', 'label' => 'Roles', 'permiso' => 'ruta-roles-administrador'],
+                [
+                    'icon' => 'fa-solid fa-bug',
+                    'route' => 'admin.reportes',
+                    'label' => 'Reportes',
+                    'permiso' => 'ruta-usuarios-administrador',
+                ],
+                [
+                    'icon' => 'fa-brands fa-audible',
+                    'route' => 'admin.revistas',
+                    'label' => 'Revistas',
+                    'permiso' => 'ruta-usuarios-administrador',
+                ],
             ];
         @endphp
 

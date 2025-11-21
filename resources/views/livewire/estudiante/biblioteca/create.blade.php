@@ -3,9 +3,9 @@
 })" @cerrar-modal-crear.window="open = false">
 
     @can('subir-libro-biblioteca-vista-estudiante')
-    <button @click="open = true" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-400">
-        <i class="fa-solid fa-plus"></i> Subir
-    </button>
+        <button @click="open = true" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-400">
+            <i class="fa-solid fa-plus"></i> Subir
+        </button>
     @endcan
 
 
@@ -27,13 +27,19 @@
                     <input wire:model="autorLibro" type="text" class="{{ $inputClass }}" required>
 
                     <label class="block text-sm font-semibold text-gray-700 ">Área</label>
-                    <select wire:model="areaLibro" class="{{ $inputClass }} @error('areaLibro') border-red-500 focus:ring-red-500 @enderror">
+                    <select wire:model="areaLibro"
+                        class="{{ $inputClass }} @error('areaLibro') border-red-500 focus:ring-red-500 @enderror">
                         <option value="">Seleccione un Area</option>
-                        <option value="Clinica">Clinica</option>
-                        <option value="Educacional">Educacional</option>
-                        <option value="Organizacional">Organizacional</option>
-                        <option value="Comunitaria">Comunitaria</option>
-                        <option value="Forence">Forence</option>
+                        <option value="Clinica">Psicología Clínica</option>
+                        <option value="Neuropsicologia">Neuropsicología</option>
+                        <option value="Educativa">Psicología Educativa</option>
+                        <option value="Social">Psicología Social</option>
+                        <option value="Desarrollo">Psicología del Desarrollo</option>
+                        <option value="Metodologia">Metodología</option>
+                        <option value="Organizacional">Psicología Organizacional</option>
+                        <option value="Psicoanalisis">Psicoanálisis</option>
+                        <option value="Forense">Psicología Forense</option>
+                        <option value="Salud">Psicología de la Salud</option>
                     </select>
 
 
@@ -42,7 +48,8 @@
 
 
                     <label class="block text-sm font-semibold text-gray-700 ">Asignatura</label>
-                    <select wire:model="asignaturaLibro" class="{{ $inputClass }} @error('asignaturaLibro') border-red-500 focus:ring-red-500 @enderror">
+                    <select wire:model="asignaturaLibro"
+                        class="{{ $inputClass }} @error('asignaturaLibro') border-red-500 focus:ring-red-500 @enderror">
                         <option value="">Seleccione una Asignatura</option>
                         <option>Antropología Cultural</option>
                         <option>Antropología Cultural Boliviana</option>
@@ -88,7 +95,6 @@
                         <option>Psicopatología I</option>
                         <option>Psicología de la Personalidad II</option>
                         <option>Evaluación Psicológica II</option>
-                        <option>(Asignatura sin nombre específico)</option>
                         <option>Técnicas de Intervención Educativa I</option>
                         <option>Psicopatología II</option>
                         <option>Técnicas de Intervención Clínica I</option>
@@ -99,7 +105,8 @@
                     </select>
 
                     <label class="block text-sm font-semibold text-gray-700">Categoría</label>
-                    <select wire:model="categoriaLibro" class="{{ $inputClass }} @error('categoriaLibro') border-red-500 focus:ring-red-500 @enderror">
+                    <select wire:model="categoriaLibro"
+                        class="{{ $inputClass }} @error('categoriaLibro') border-red-500 focus:ring-red-500 @enderror">
                         <option value="">Seleccione una categoría</option>
                         @foreach ($categorias as $cat)
                             <option value="{{ $cat }}">{{ $cat }}</option>
@@ -107,10 +114,12 @@
                     </select>
 
                     <label class="block text-sm font-semibold text-gray-700">Descripción</label>
-                    <textarea wire:model="descripcionLibro" rows="4" class="{{ $inputClass }} @error('descripcionLibro') border-red-500 focus:ring-red-500 @enderror"></textarea>
+                    <textarea wire:model="descripcionLibro" rows="4"
+                        class="{{ $inputClass }} @error('descripcionLibro') border-red-500 focus:ring-red-500 @enderror"></textarea>
 
                     <label class="block text-sm font-semibold text-gray-700">Estado</label>
-                    <select wire:model="estadoLibro" class="{{ $inputClass }} @error('estadoLibro') border-red-500 focus:ring-red-500 @enderror">
+                    <select wire:model="estadoLibro"
+                        class="{{ $inputClass }} @error('estadoLibro') border-red-500 focus:ring-red-500 @enderror">
                         <option value="">Seleccione</option>
                         <option value="publicado">Publicar Libro</option>
                     </select>

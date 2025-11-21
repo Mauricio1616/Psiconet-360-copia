@@ -12,10 +12,7 @@ class Libro extends Component
 
     public $archivoLibro, $portadaLibro, $tituloLibro, $autorLibro, $categoriaLibro, $descripcionLibro, $estadoLibro, $areaLibro, $asignaturaLibro;
     public $categorias = [
-        'Educación', 'Psicología', 'Pedagogía', 'Tecnología', 'Ciencias Sociales',
-        'Lengua y Literatura', 'Matemáticas', 'Historia', 'Cultura y Sociedad',
-        'Infantil', 'Salud', 'Desarrollo Personal', 'Investigación', 'Arte y Creatividad',
-        'Cuentos y Relatos', 'Manualidades y Recursos Didácticos',
+        'Psicología', 'Otro',
     ];
 
     public function render()
@@ -34,7 +31,7 @@ class Libro extends Component
             'categoriaLibro'   => 'nullable|string|max:255',
             'descripcionLibro' => 'nullable|string',
             'estadoLibro'      => 'required|in:borrador,publicado,archivado',
-            'archivoLibro'     => 'required|file|mimes:pdf|max:10240', // 10 MB
+            'archivoLibro'     => 'required|file|mimes:pdf|max:20480', // 20 MB
             'portadaLibro'     => 'nullable|image|max:2048',
             'areaLibro'        => 'nullable|string|max:255',
             'asignaturaLibro'  => 'nullable|string|max:255',
