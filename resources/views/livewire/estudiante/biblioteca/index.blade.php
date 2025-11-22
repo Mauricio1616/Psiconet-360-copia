@@ -39,7 +39,7 @@
 
 
         {{-- Buscador por texto --}}
-        <div class="flex w-full sm:w-96 shadow-sm">
+        <div class="lg:mx-3 flex w-full sm:w-80 shadow-sm">
             <input type="text" wire:model.debounce.500ms="search"
                 placeholder="Buscar por título, autor o categoría..."
                 class="flex-1 px-4 py-2 border border-gray-300 border-r-0 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />

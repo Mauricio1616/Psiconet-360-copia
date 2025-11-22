@@ -1,6 +1,13 @@
 <form wire:submit.prevent="create" class="space-y-4">
     @php $inputClass = 'w-full border rounded-lg p-2 focus:outline-none focus:ring-2'; @endphp
 
+    <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold text-indigo-800">Subir Nuevo Libro</h3>
+        <button type="button" @click="openModal=false; $wire.resetForm()" class="text-gray-500 hover:text-gray-700">
+            <i class="fa-solid fa-times text-xl"></i>
+        </button>
+    </div>
+
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
         {{-- IZQUIERDA --}}
@@ -108,21 +115,23 @@
                     class="{{ $inputClass }} @error('archivoLibro') border-red-500 focus:ring-red-500 @else border-gray-300 focus:ring-indigo-500 @enderror">
                 @error('archivoLibro')
                     <span class="text-red-500 text-sm">{{ $message }}</span>
-                    @enderror @if ($archivoLibro)
-                        <div class="mt-2 text-xs text-gray-600 flex items-center gap-2"> <span
-                                class="font-medium">{{ $archivoLibro->getClientOriginalName() }}</span> <i
-                                class="fa-solid fa-circle-check text-green-600"></i> </div>
-                    @endif
-                    <div wire:loading wire:target="archivoLibro" class="text-indigo-600 text-sm">Subiendo PDF...
-                    </div>
+                    @enderror
+                @if ($archivoLibro)
+                    <div class="mt-2 text-xs text-gray-600 flex items-center gap-2"> <span
+                            class="font-medium">{{ $archivoLibro->getClientOriginalName() }}</span> <i
+                            class="fa-solid fa-circle-check text-green-600"></i> </div>
+                @endif
+                <div wire:loading wire:target="archivoLibro" class="text-indigo-600 text-sm">Subiendo PDF...
                 </div>
+            </div>
 
                 <div> <label class="block text-sm font-semibold text-gray-700">Portada (opcional)</label> <input
                         wire:model="portadaLibro" type="file" accept="image/*"
                         class="{{ $inputClass }} @error('portadaLibro') border-red-500 focus:ring-red-500 @else border-gray-300 focus:ring-indigo-500 @enderror">
                     @error('portadaLibro')
                         <span class="text-red-500 text-sm">{{ $message }}</span>
-                    @enderror <div wire:loading wire:target="portadaLibro" class="mt-2 text-xs text-indigo-600">
+                    @enderror
+                    <div wire:loading wire:target="portadaLibro" class="mt-2 text-xs text-indigo-600">
                         Cargando imagen...</div>
                     @if ($portadaLibro)
                         <div class="mt-3 relative inline-block"> <img src="{{ $portadaLibro->temporaryUrl() }}"
@@ -138,9 +147,15 @@
         </div>
 
         <div class="flex justify-end space-x-3 pt-4">
-            <button type="button" @click="openModal=false"
+            <button type="button" @click="openModal=false; $wire.resetForm()"
                 class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">Cancelar</button>
             <button type="submit"
-                class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Guardar</button>
+                    wire:loading.attr="disabled"
+                class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50">
+                <span wire:loading.remove wire:target="create">
+                    Guardar
+                </span>
+                <span wire:loading wire:target="create">Guardando...</span>
+            </button>
         </div>
     </form>

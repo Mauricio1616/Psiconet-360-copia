@@ -757,7 +757,7 @@
       array (
         0 => 'required',
         1 => 'mimes:jpg,jpeg,png,pdf,xls,xlsx',
-        2 => 'max:5120',
+        2 => 'max:10240',
       ),
       'directory' => 'livewire-tmp',
       'middleware' => 'throttle:60,1',

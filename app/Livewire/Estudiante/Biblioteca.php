@@ -35,15 +35,17 @@ class Biblioteca extends Component
         $this->asignaturaLibros = modelLibro::select('asignaturaLibro')->distinct()->get();
         $this->areaLibros = modelLibro::select('areaLibro')->distinct()->get();
 
-        // Inicialmente mostrar todos los libros
+        // Inicialmente mostrar solo los libros publicados
         $this->librosFiltrados = modelLibro::with('user')
+            ->where('estadoLibro', 'publicado')
             ->orderBy('created_at', 'desc')
             ->get();
     }
     public function filtrarLibros()
     {
-        // No reiniciamos ningún select, solo filtramos los libros
+        // No reiniciamos ningún select, solo filtramos los libros publicados
         $this->librosFiltrados = modelLibro::query()
+            ->where('estadoLibro', 'publicado')
             ->when($this->selectedArea, fn($q) => $q->where('areaLibro', $this->selectedArea))
             ->when($this->selectedAsignatura, fn($q) => $q->where('asignaturaLibro', $this->selectedAsignatura))
             ->orderByDesc('created_at')
@@ -99,9 +101,12 @@ class Biblioteca extends Component
     public function buscar()
     {
         $this->librosFiltrados = modelLibro::with('user')
-            ->where('tituloLibro', 'like', "%{$this->search}%")
-            ->orWhere('autorLibro', 'like', "%{$this->search}%")
-            ->orWhere('categoriaLibro', 'like', "%{$this->search}%")
+            ->where('estadoLibro', 'publicado')
+            ->where(function($query) {
+                $query->where('tituloLibro', 'like', "%{$this->search}%")
+                      ->orWhere('autorLibro', 'like', "%{$this->search}%")
+                      ->orWhere('categoriaLibro', 'like', "%{$this->search}%");
+            })
             ->orderBy('created_at', 'desc')
             ->get();
         $this->cargarSelect();
@@ -150,8 +155,9 @@ class Biblioteca extends Component
             'estadoLibro','archivoLibro','portadaLibro','areaLibro','asignaturaLibro'
         ]);
 
-                // Recargar la lista de libros después de subir uno nuevo
+                // Recargar la lista de libros después de subir uno nuevo (solo publicados)
         $this->librosFiltrados = modelLibro::with('user')
+            ->where('estadoLibro', 'publicado')
             ->orderBy('created_at', 'desc')
             ->get();
         $this->cargarSelect();
