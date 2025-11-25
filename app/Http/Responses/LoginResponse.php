@@ -14,6 +14,7 @@ class LoginResponse implements LoginResponseContract
             $user->hasRole('administrador') => route('admin.panel'),
             $user->hasRole('administrativo') => route('admin.panel'),
             $user->hasRole('editor') => route('admin.panel'),
+            $user->hasRole('documentalista') => route('admin.panel'),
             $user->hasRole('docente')       => route('estudiante.feed'),
             $user->hasRole('estudiante')    => route('estudiante.feed'),
             default                         => route('estudiante.feed'),

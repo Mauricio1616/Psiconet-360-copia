@@ -60,7 +60,7 @@ Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
     'verified',
-    'role:administrador,administrativo,editor'
+    'role:administrador,administrativo,editor,documentalista',
 ])
     ->prefix('admin')
     ->name('admin.')
