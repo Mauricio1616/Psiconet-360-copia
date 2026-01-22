@@ -78,12 +78,13 @@
                     Iniciar sesión
                 </a>
             @else
+            <!-- a esta ruta admin/panel -->
                 <a wire:navigate
-                   href="{{ route('dashboard') }}"
+                   href="{{ route('admin.panel') }}"
                    class="px-4 py-2 rounded-lg bg-white text-c-pri font-semibold">
                     Dashboard
                 </a>
-            @endguest
+            @endguestg
         </div>
 
     </div>
