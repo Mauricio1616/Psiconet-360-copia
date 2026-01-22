@@ -58,6 +58,12 @@
                     'label' => 'Biblioteca',
                     'permiso' => 'ruta-biblioteca-administrador',
                 ],
+                 [
+                    'icon' => 'fa-solid fa-book',
+                    'route' => 'admin.memorias',
+                    'label' => 'Memoria',
+                    'permiso' => 'ruta-memoria-administrador',
+                ],
 
                 [
                     'icon' => 'fa-poll',
@@ -88,12 +94,14 @@
                     'label' => 'Reportes',
                     'permiso' => 'ruta-usuarios-administrador',
                 ],
-                [
-                    'icon' => 'fa-brands fa-audible',
-                    'route' => 'admin.revistas',
-                    'label' => 'Revistas',
-                    'permiso' => 'ruta-usuarios-administrador',
-                ],
+                // [
+                //     'icon' => 'fa-brands fa-audible',
+                //     'route' => 'admin.revistas',
+                //     'label' => 'Revistas',
+                //     'permiso' => 'ruta-usuarios-administrador',
+                // ],
+                // MEMORIA
+               
             ];
         @endphp
 

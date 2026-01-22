@@ -50,6 +50,12 @@
                         'label' => 'Biblioteca',
                         'color' => 'bg-indigo-100 text-indigo-600',
                     ],
+                    // MEMORIA
+                    'estudiante.memorias' => [
+                        'icon' => 'fa-book',
+                        'label' => 'Memorias',
+                        'color' => 'bg-indigo-100 text-indigo-600',
+                    ],
                     'estudiante.encuestas' => [
                         'icon' => 'fa-poll',
                         'label' => 'Encuestas/Votación',

@@ -21,6 +21,7 @@
         'estudiante.consultas' => ['icon' => 'fa-comment-dots', 'label' => 'Consultas'],
         'estudiante.documentos.formales' => ['icon' => 'fa-file-alt', 'label' => 'Documentos Formales'],
         'estudiante.biblioteca' => ['icon' => 'fa-book', 'label' => 'Biblioteca'],
+        'estudiante.memorias' => ['icon' => 'fa-book', 'label' => 'Memorias'],
         'estudiante.encuestas' => ['icon' => 'fa-poll', 'label' => 'Encuestas'],
         'estudiante.herramienta' => ['icon' => 'fa-solid fa-layer-group', 'label' => 'Herramientas'],
     ] as $ruta => $info)

@@ -11,6 +11,7 @@ use App\Livewire\Estudiante\DocumentosFormales;
 use App\Livewire\Estudiante\Perfil;
 use App\Livewire\Estudiante\Biblioteca;
 use App\Livewire\Estudiante\Herramienta;
+use App\Livewire\Estudiante\Memoria;
 
 
 
@@ -24,6 +25,11 @@ use App\Livewire\Adm\Usuario;
 use App\Livewire\Adm\Permisos;
 use App\Livewire\Adm\Reportes;
 use App\Livewire\Adm\Revistas;
+use App\Livewire\Adm\Memoria as AdmMemoria;
+
+// PUBLIC
+use App\Livewire\Public\Inicio;
+use App\Livewire\Public\Memoria as PublicMemoria;
 
 
 
@@ -32,9 +38,8 @@ use App\Livewire\Adm\Revistas;
 use App\Livewire\EstMenuLayoutMobile;
 
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', Inicio::class)->name('inicio');
+Route::get('/memorias', PublicMemoria::class)->name('memorias');
 
 // PUBLIC ESTUDIANTE - DOCENTE
 Route::middleware([
@@ -52,6 +57,7 @@ Route::middleware([
     Route::get('/biblioteca', Biblioteca::class)->name('biblioteca');
     Route::get('/encuestas', \App\Livewire\Estudiante\Encuestas::class)->name('encuestas');
     Route::get('/herramienta', Herramienta::class)->name('herramienta');
+    Route::get('/memorias', Memoria::class)->name('memorias');
 });
 
 
@@ -76,6 +82,7 @@ Route::middleware([
         Route::get('/permisos', Permisos::class)->name('permisos');
         Route::get('/reportes', Reportes::class)->name('reportes');
         Route::get('/revistas', Revistas::class)->name('revistas');
+        Route::get('/memorias', AdmMemoria::class)->name('memorias');
         // reportes
 
     });
