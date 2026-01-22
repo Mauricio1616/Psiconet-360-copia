@@ -54,41 +54,39 @@
 
 <body class="pt-20 bg-gray-100 font-sans flex flex-col min-h-screen">
 
-{{-- NAVBAR --}}
-<nav class="fixed top-0 left-0 w-full bg-c-pri shadow z-50">
-    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        
-        {{-- LOGO --}}
-        <div class="font-bold text-lg text-white">
-            PSICONET360
-        </div>
+    {{-- NAVBAR --}}
+    <nav class="fixed top-0 left-0 w-full bg-c-pri shadow z-50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
 
-        {{-- MENÚ --}}
-        <div class="flex items-center space-x-6 text-sm font-medium text-white">
-            <a wire:navigate href="{{ url('/') }}" class="hover:underline">Inicio</a>
-            <a wire:navigate href="{{ route('memorias') }}" class="hover:underline">Memorias</a>
-        </div>
+            {{-- LOGO --}}
+            <div class="font-bold text-lg text-white">
+                PSICONET360
+            </div>
 
-        {{-- AUTH --}}
-        <div class="flex items-center space-x-3">
-            @guest
-                <a wire:navigate
-                   href="{{ route('login') }}"
-                   class="px-4 py-2 rounded-lg border border-white text-white hover:bg-white hover:text-c-pri transition">
-                    Iniciar sesión
-                </a>
-            @else
-            <!-- a esta ruta admin/panel -->
-                <a wire:navigate
-                   href="{{ route('admin.panel') }}"
-                   class="px-4 py-2 rounded-lg bg-white text-c-pri font-semibold">
-                    Dashboard
-                </a>
-            @endguestg
-        </div>
+            {{-- MENÚ --}}
+            <div class="flex items-center space-x-6 text-sm font-medium text-white">
+                <a wire:navigate href="{{ url('/') }}" class="hover:underline">Inicio</a>
+                <a wire:navigate href="{{ route('memorias') }}" class="hover:underline">Memorias</a>
+            </div>
 
-    </div>
-</nav>
+            {{-- AUTH --}}
+            <div class="flex items-center space-x-3">
+                @guest
+                    <a wire:navigate href="{{ route('login') }}"
+                        class="px-4 py-2 rounded-lg border border-white text-white hover:bg-white hover:text-c-pri transition">
+                        Iniciar sesión
+                    </a>
+                @else
+                    <!-- a esta ruta admin/panel -->
+                    <a wire:navigate href="{{ route('admin.panel') }}"
+                        class="px-4 py-2 rounded-lg bg-white text-c-pri font-semibold">
+                        Dashboard
+                    </a>
+                @endguest
+            </div>
+
+        </div>
+    </nav>
 
     {{-- CONTENIDO --}}
     <main class="flex-grow">
