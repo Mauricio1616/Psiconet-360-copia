@@ -16,5 +16,6 @@ class Boletin extends Model
         'enlaceBoletin',
         'pdfBoletin',
         'estadoBoletin',
+        'slug',
     ];
 }

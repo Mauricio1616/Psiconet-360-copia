@@ -17,5 +17,6 @@ class Memoria extends Model
         'enlaceMemoria',
         'pdfMemoria',
         'estadoMemoria',
+        'slug',
     ];
 }

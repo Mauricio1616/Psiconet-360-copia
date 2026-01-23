@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('enlaceBoletin')->nullable();
             $table->string('pdfBoletin')->nullable();
             $table->string('estadoBoletin');
+            $table->string('slug')->nullable()->unique()->after('id');
             $table->timestamps();
             $table->softDeletes();
         });
