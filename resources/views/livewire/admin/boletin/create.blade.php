@@ -85,7 +85,7 @@
 
                 <!-- Row 2: Author & Description -->
                 <div>
-                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Autor / Responsable</label>
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Autor / Institución (principal)</label>
                     <input type="text" wire:model="autorBoletin"
                         class="w-full rounded-md border-gray-200 bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all text-sm py-2"
                         placeholder="Nombre del autor o departamento">
