@@ -14,7 +14,7 @@ class Boletin extends Component
 
     protected $listeners = ['resetForm' => 'resetForm'];
 
-    public $tituloBoletin, $descripcionBoletin, $autorBoletin, $imgBoletin, $enlaceBoletin, $pdfBoletin, $estadoBoletin;
+    public $tituloBoletin, $descripcionBoletin, $autorBoletin, $imgBoletin, $enlaceBoletin, $pdfBoletin, $estadoBoletin, $staff;
     public $boletinId = null;
     public $isEditing = false;
     public $imgBoletinActual = null;
@@ -56,6 +56,7 @@ class Boletin extends Component
             'estadoBoletin' => 'required|in:borrador,publicado,archivado',
             'enlaceBoletin' => 'nullable|string|max:255|required_if:tipoContenido,enlace',
             'pdfBoletin' => 'nullable|file|mimes:pdf|max:20480|required_if:tipoContenido,pdf',
+            'staff' => 'nullable|string',
         ]);
 
         $pdfPath = $this->pdfBoletin ? $this->pdfBoletin->store('boletines/documentos', 'uploads') : null;
@@ -69,6 +70,7 @@ class Boletin extends Component
             'enlaceBoletin' => $this->enlaceBoletin,
             'pdfBoletin' => $pdfPath,
             'estadoBoletin' => $this->estadoBoletin,
+            'staff' => $this->staff,
         ]);
 
         session()->flash('success', '📰 Boletín registrado correctamente.');
@@ -99,6 +101,7 @@ class Boletin extends Component
         $this->autorBoletin = $boletin->autorBoletin;
         $this->enlaceBoletin = $boletin->enlaceBoletin;
         $this->estadoBoletin = $boletin->estadoBoletin;
+        $this->staff = $boletin->staff;
         $this->imgBoletinActual = $boletin->imgBoletin;
         $this->pdfBoletinActual = $boletin->pdfBoletin;
 
@@ -129,6 +132,7 @@ class Boletin extends Component
             'imgBoletin' => 'nullable|image|max:2048',
             'estadoBoletin' => 'required|in:borrador,publicado,archivado',
             'enlaceBoletin' => 'nullable|string|max:255|required_if:tipoContenido,enlace',
+            'staff' => 'nullable|string',
         ];
 
         // Validar PDF solo si es necesario
@@ -168,6 +172,7 @@ class Boletin extends Component
             'enlaceBoletin' => $this->enlaceBoletin,
             'pdfBoletin' => $pdfPath,
             'estadoBoletin' => $this->estadoBoletin,
+            'staff' => $this->staff,
         ]);
 
         session()->flash('success', '📰 Boletín actualizado correctamente.');
@@ -197,7 +202,8 @@ class Boletin extends Component
             'boletinId',
             'isEditing',
             'imgBoletinActual',
-            'pdfBoletinActual'
+            'pdfBoletinActual',
+            'staff'
         ]);
         $this->tipoContenido = 'pdf'; // Default reset
     }

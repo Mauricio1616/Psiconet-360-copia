@@ -14,7 +14,7 @@ class Memoria extends Component
 
     protected $listeners = ['resetForm' => 'resetForm'];
 
-    public $tituloMemoria, $descripcionMemoria, $autorMemoria, $imgMemoria, $enlaceMemoria, $pdfMemoria, $estadoMemoria;
+    public $tituloMemoria, $descripcionMemoria, $autorMemoria, $imgMemoria, $enlaceMemoria, $pdfMemoria, $estadoMemoria, $staff;
     public $memoriaId = null;
     public $isEditing = false;
     public $imgMemoriaActual = null;
@@ -56,6 +56,7 @@ class Memoria extends Component
             'estadoMemoria' => 'required|in:borrador,publicado,archivado',
             'enlaceMemoria' => 'nullable|string|max:255|required_if:tipoContenido,enlace',
             'pdfMemoria' => 'nullable|file|mimes:pdf|max:20480|required_if:tipoContenido,pdf',
+            'staff' => 'nullable|string',
         ]);
 
         $pdfPath = $this->pdfMemoria ? $this->pdfMemoria->store('memorias/documentos', 'uploads') : null;
@@ -69,6 +70,7 @@ class Memoria extends Component
             'enlaceMemoria' => $this->enlaceMemoria,
             'pdfMemoria' => $pdfPath,
             'estadoMemoria' => $this->estadoMemoria,
+            'staff' => $this->staff,
         ]);
 
         session()->flash('success', '📜 Memoria registrada correctamente.');
@@ -101,6 +103,7 @@ class Memoria extends Component
         $this->estadoMemoria = $memoria->estadoMemoria;
         $this->imgMemoriaActual = $memoria->imgMemoria;
         $this->pdfMemoriaActual = $memoria->pdfMemoria;
+        $this->staff = $memoria->staff;
 
         $this->imgMemoria = null;
         $this->pdfMemoria = null;
@@ -129,6 +132,7 @@ class Memoria extends Component
             'imgMemoria' => 'nullable|image|max:2048',
             'estadoMemoria' => 'required|in:borrador,publicado,archivado',
             'enlaceMemoria' => 'nullable|string|max:255|required_if:tipoContenido,enlace',
+            'staff' => 'nullable|string',
         ];
 
         // Validar PDF solo si es necesario (no existe actual o se quiere cambiar mandatoriamente si no hubiera)
@@ -169,6 +173,7 @@ class Memoria extends Component
             'enlaceMemoria' => $this->enlaceMemoria,
             'pdfMemoria' => $pdfPath,
             'estadoMemoria' => $this->estadoMemoria,
+            'staff' => $this->staff,
         ]);
 
         session()->flash('success', '📜 Memoria actualizada correctamente.');
@@ -195,11 +200,16 @@ class Memoria extends Component
             'enlaceMemoria',
             'pdfMemoria',
             'estadoMemoria',
+            'staff',
             'memoriaId',
             'isEditing',
             'imgMemoriaActual',
             'pdfMemoriaActual'
+
         ]);
+
         $this->tipoContenido = 'pdf'; // Default reset
+        // resetear validaciones
+        $this->resetValidation();
     }
 }

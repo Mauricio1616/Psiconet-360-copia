@@ -33,7 +33,7 @@
                     @if ($imgMemoria)
                         <img src="{{ $imgMemoria->temporaryUrl() }}" class="absolute inset-0 w-full h-full object-cover">
                     @elseif ($imgMemoriaActual)
-                        <img src="{{ asset('uploads/' . $imgMemoriaActual) }}"
+                        <img src="{{ asset('storage/' . $imgMemoriaActual) }}"
                             class="absolute inset-0 w-full h-full object-cover">
                     @else
                         <div
@@ -85,7 +85,7 @@
 
                 <!-- Row 2: Author & Description -->
                 <div>
-                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Autor / Responsable</label>
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Autor / Institución (Principal)</label>
                     <input type="text" wire:model="autorMemoria"
                         class="w-full rounded-md border-gray-200 bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all text-sm py-2"
                         placeholder="Nombre del autor">
@@ -99,6 +99,47 @@
                         placeholder="Resumen del contenido..."></textarea>
                     @error('descripcionMemoria') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                 </div>
+                <div class="mt-4" x-data="editorStaff()">
+    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">
+        Staff / Equipo
+    </label>
+
+    <!-- Toolbar -->
+    <div class="flex space-x-2 mb-2">
+        <!-- Negrita -->
+        <button type="button"
+            :class="isBold ? 'bg-blue-600 text-white' : 'bg-blue-100 text-blue-700'"
+            @click="exec('bold')"
+            class="px-3 py-1 rounded-md text-sm">
+            <b>B</b>
+        </button>
+
+        <!-- Cursiva -->
+        <button type="button"
+            :class="isItalic ? 'bg-blue-600 text-white' : 'bg-blue-100 text-blue-700'"
+            @click="exec('italic')"
+            class="px-3 py-1 rounded-md text-sm">
+            <i>I</i>
+        </button>
+    </div>
+
+    <!-- Editor -->
+    <div wire:ignore
+        contenteditable="true"
+        x-ref="editor"
+        @input="sync()"
+        @keyup="updateState()"
+        @mouseup="updateState()"
+        class="w-full min-h-[120px] rounded-md border border-gray-300 bg-white px-4 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 overflow-auto"
+        placeholder="Ejemplo:
+Autor: Juan Pérez
+Redacción: María López">
+    </div>
+
+    @error('staff')
+        <span class="text-red-500 text-xs">{{ $message }}</span>
+    @enderror
+</div>
 
                 <!-- Content Type Toggle -->
                 <div class="bg-blue-50/50 rounded-lg p-5 border border-blue-100">
@@ -179,3 +220,29 @@
         </div>
     </form>
 </div>
+
+@push('scripts')
+<script>
+    function editorStaff() {
+        return {
+            isBold: false,
+            isItalic: false,
+
+            exec(command) {
+                document.execCommand(command, false, null);
+                this.updateState();
+                this.sync();
+            },
+
+            updateState() {
+                this.isBold = document.queryCommandState('bold');
+                this.isItalic = document.queryCommandState('italic');
+            },
+
+            sync() {
+                @this.set('staff', this.$refs.editor.innerHTML);
+            }
+        }
+    }
+</script>
+@endpush

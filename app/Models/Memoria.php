@@ -18,5 +18,6 @@ class Memoria extends Model
         'pdfMemoria',
         'estadoMemoria',
         'slug',
+        'staff',
     ];
 }

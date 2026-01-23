@@ -17,5 +17,6 @@ class Boletin extends Model
         'pdfBoletin',
         'estadoBoletin',
         'slug',
+        'staff',
     ];
 }

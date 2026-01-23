@@ -11,10 +11,26 @@ class Boletin extends Component
     use WithPagination;
 
     public $search = '';
+    public $selectedBoletin = null;
+    public $showModal = false;
 
     public function updatingSearch()
     {
         $this->resetPage();
+    }
+
+    public function openModal($id)
+    {
+        $this->selectedBoletin = modelBoletin::find($id);
+        if ($this->selectedBoletin) {
+            $this->showModal = true;
+        }
+    }
+
+    public function closeModal()
+    {
+        $this->showModal = false;
+        $this->selectedBoletin = null;
     }
 
     public function render()

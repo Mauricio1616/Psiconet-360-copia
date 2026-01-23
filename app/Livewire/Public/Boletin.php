@@ -7,6 +7,23 @@ use App\Models\Boletin as BoletinModel;
 
 class Boletin extends Component
 {
+    public $selectedBoletin = null;
+    public $showModal = false;
+
+    public function openModal($id)
+    {
+        $this->selectedBoletin = BoletinModel::find($id);
+        if ($this->selectedBoletin) {
+            $this->showModal = true;
+        }
+    }
+
+    public function closeModal()
+    {
+        $this->showModal = false;
+        $this->selectedBoletin = null;
+    }
+
     public function render()
     {
         $boletines = BoletinModel::where('estadoBoletin', 'publicado')

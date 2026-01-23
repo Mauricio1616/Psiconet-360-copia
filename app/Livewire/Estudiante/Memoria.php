@@ -11,10 +11,26 @@ class Memoria extends Component
     use WithPagination;
 
     public $search = '';
+    public $selectedMemoria = null;
+    public $showModal = false;
 
     public function updatingSearch()
     {
         $this->resetPage();
+    }
+
+    public function openModal($id)
+    {
+        $this->selectedMemoria = modelMemoria::find($id);
+        if ($this->selectedMemoria) {
+            $this->showModal = true;
+        }
+    }
+
+    public function closeModal()
+    {
+        $this->showModal = false;
+        $this->selectedMemoria = null;
     }
 
     public function render()

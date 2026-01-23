@@ -9,7 +9,7 @@ ruta-encuestas-administrador = Permite ingrsar al modulo de encuestas en el pane
 ruta-estudiantes-administrador = Permite ingresar al modulo de estudiantes en el panel administrador
 ruta-usuarios-administrador = Permite ingresar al modulo de usuario en el panel administrador
 ruta-roles-administrador = Permite ingresar al modulo de roles en el panel administrador
-#nuevos permisos
+# nuevos permisos
 ruta-memoria-administrador = Permite ingresar al modulo de memoria en el panel administrador
 ruta-boletin-administrador = Permite ingresar al modulo de boletin en el panel administrador
 

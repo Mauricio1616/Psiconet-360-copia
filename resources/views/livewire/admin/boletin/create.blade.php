@@ -97,7 +97,40 @@
                     <textarea wire:model="descripcionBoletin" rows="3"
                         class="w-full rounded-md border-gray-200 bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all text-sm"
                         placeholder="Resumen del contenido..."></textarea>
-                    @error('descripcionBoletin') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                </div>
+
+                <div class="mt-4" x-data="editorStaff()">
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">
+                        Staff / Equipo
+                    </label>
+
+                    <!-- Toolbar -->
+                    <div class="flex space-x-2 mb-2">
+                        <!-- Negrita -->
+                        <button type="button" :class="isBold ? 'bg-blue-600 text-white' : 'bg-blue-100 text-blue-700'"
+                            @click="exec('bold')" class="px-3 py-1 rounded-md text-sm">
+                            <b>B</b>
+                        </button>
+
+                        <!-- Cursiva -->
+                        <button type="button" :class="isItalic ? 'bg-blue-600 text-white' : 'bg-blue-100 text-blue-700'"
+                            @click="exec('italic')" class="px-3 py-1 rounded-md text-sm">
+                            <i>I</i>
+                        </button>
+                    </div>
+
+                    <!-- Editor -->
+                    <div wire:ignore contenteditable="true" x-ref="editor" @input="sync()" @keyup="updateState()"
+                        @mouseup="updateState()"
+                        class="w-full min-h-[120px] rounded-md border border-gray-300 bg-white px-4 py-3 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 overflow-auto"
+                        placeholder="Ejemplo:
+                    Autor: Juan Pérez
+                    Redacción: María López">
+                    </div>
+
+                    @error('staff')
+                        <span class="text-red-500 text-xs">{{ $message }}</span>
+                    @enderror
                 </div>
 
                 <!-- Content Type Toggle -->
@@ -121,12 +154,12 @@
                         @if ($tipoContenido === 'pdf')
                             <div class="relative">
                                 <input type="file" wire:model="pdfBoletin" accept=".pdf" class="block w-full text-sm text-gray-500
-                                          file:mr-4 file:py-2 file:px-4
-                                          file:rounded-full file:border-0
-                                          file:text-xs file:font-semibold
-                                          file:bg-blue-100 file:text-blue-700
-                                          hover:file:bg-blue-200
-                                        " />
+                                                  file:mr-4 file:py-2 file:px-4
+                                                  file:rounded-full file:border-0
+                                                  file:text-xs file:font-semibold
+                                                  file:bg-blue-100 file:text-blue-700
+                                                  hover:file:bg-blue-200
+                                                " />
                                 @if($pdfBoletinActual && !$pdfBoletin)
                                     <div class="mt-2 text-xs text-green-600 flex items-center">
                                         <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -179,3 +212,29 @@
         </div>
     </form>
 </div>
+
+@push('scripts')
+    <script>
+        function editorStaff() {
+            return {
+                isBold: false,
+                isItalic: false,
+
+                exec(command) {
+                    document.execCommand(command, false, null);
+                    this.updateState();
+                    this.sync();
+                },
+
+                updateState() {
+                    this.isBold = document.queryCommandState('bold');
+                    this.isItalic = document.queryCommandState('italic');
+                },
+
+                sync() {
+                    @this.set('staff', this.$refs.editor.innerHTML);
+                }
+            }
+        }
+    </script>
+@endpush
