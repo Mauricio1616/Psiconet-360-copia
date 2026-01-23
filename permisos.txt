@@ -11,6 +11,7 @@ ruta-usuarios-administrador = Permite ingresar al modulo de usuario en el panel 
 ruta-roles-administrador = Permite ingresar al modulo de roles en el panel administrador
 #nuevos permisos
 ruta-memoria-administrador = Permite ingresar al modulo de memoria en el panel administrador
+ruta-boletin-administrador = Permite ingresar al modulo de boletin en el panel administrador
 
 
 

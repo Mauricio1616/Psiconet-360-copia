@@ -8,6 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -67,26 +68,29 @@
             <div class="flex items-center space-x-6 text-sm font-medium text-white">
                 <a wire:navigate href="{{ url('/') }}" class="hover:underline">Inicio</a>
                 <a wire:navigate href="{{ route('memorias') }}" class="hover:underline">Memorias</a>
+                <a wire:navigate href="{{ route('boletines') }}" class="hover:underline">Boletines</a>
             </div>
 
             {{-- AUTH --}}
             <div class="flex items-center space-x-3">
                 @guest
-                    <a wire:navigate href="{{ route('login') }}"
-                        class="px-4 py-2 rounded-lg border border-white text-white hover:bg-white hover:text-c-pri transition">
-                        Iniciar sesión
+                    <a wire:navigate href="{{ route('login') }}" class="w-10 h-10 flex items-center justify-center 
+                      rounded-full bg-white 
+                      hover:bg-gray-100 transition" title="Iniciar sesión">
+                      <i class="fa-solid fa-user text-c-pri"></i>
                     </a>
+
                 @else
-                    <!-- a esta ruta admin/panel -->
-                    <a wire:navigate href="{{ route('admin.panel') }}"
-                        class="px-4 py-2 rounded-lg bg-white text-c-pri font-semibold">
-                        Dashboard
+                    <a wire:navigate href="{{ route('admin.panel') }}" class="px-4 py-2 rounded-lg bg-white text-c-pri font-semibold
+                              hover:bg-gray-100 transition">
+                        <i class="fa-solid fa-user text-c-pri"></i>
                     </a>
                 @endguest
             </div>
 
         </div>
     </nav>
+
 
     {{-- CONTENIDO --}}
     <main class="flex-grow">
@@ -108,7 +112,7 @@
                 <ul class="text-sm space-y-1">
                     <li><a href="{{ url('/') }}">Inicio</a></li>
                     <li><a href="{{ route('memorias') }}">Memorias</a></li>
-                    <li><a href="{{ route('login') }}">Iniciar sesión</a></li>
+                    <li><a href="{{ route('boletines') }}">Boletines</a></li>
                 </ul>
             </div>
 

@@ -61,8 +61,15 @@
                  [
                     'icon' => 'fa-solid fa-book',
                     'route' => 'admin.memorias',
-                    'label' => 'Memoria',
+                    'label' => 'Memorias',
                     'permiso' => 'ruta-memoria-administrador',
+                ],
+                // boletin
+                [
+                    'icon' => 'fa-solid fa-book',
+                    'route' => 'admin.boletines',
+                    'label' => 'Boletines',
+                    'permiso' => 'ruta-boletin-administrador',
                 ],
 
                 [

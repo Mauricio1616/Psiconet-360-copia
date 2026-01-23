@@ -44,6 +44,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'ruta-roles-administrador' => 'Permite ingresar al modulo de roles en el panel administrador',
             'ruta-usuarios-administrador' => 'Permite ingresar al modulo de usuario en el panel administrador',
             'ruta-memoria-administrador' => 'Permite ingresar al modulo de memoria en el panel administrador',
+            'ruta-boletin-administrador' => 'Permite ingresar al modulo de boletin en el panel administrador',
 
             'subir-libro-biblioteca-vista-estudiante' => 'Permite subir libros en la vista de Estudiante',
 
