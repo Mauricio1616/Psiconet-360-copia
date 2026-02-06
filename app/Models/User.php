@@ -71,6 +71,12 @@ class User extends Authenticatable
         return $this->hasMany(VotoEncuesta::class);
     }
 
+    // relacion con materias (para docentes)
+    public function materias()
+    {
+        return $this->belongsToMany(Materia::class, 'materia_docentes');
+    }
+
 
 
 

@@ -58,7 +58,7 @@
                     'label' => 'Biblioteca',
                     'permiso' => 'ruta-biblioteca-administrador',
                 ],
-                 [
+                [
                     'icon' => 'fa-solid fa-book',
                     'route' => 'admin.memorias',
                     'label' => 'Memorias',
@@ -79,28 +79,71 @@
                     'permiso' => 'ruta-encuestas-administrador',
                 ],
 
-                [
-                    'icon' => 'fa-user-graduate',
-                    'route' => 'admin.estudiantes',
-                    'label' => 'Estudiantes',
-                    'permiso' => 'ruta-estudiantes-administrador',
-                ],
-
-                [
-                    'icon' => 'fa-user',
-                    'route' => 'admin.usuarios',
-                    'label' => 'Usuarios',
-                    'permiso' => 'ruta-usuarios-administrador',
-                ],
-
-
-                ['icon' => 'fa-tags', 'route' => 'admin.roles', 'label' => 'Roles', 'permiso' => 'ruta-roles-administrador'],
+              
                 [
                     'icon' => 'fa-solid fa-bug',
                     'route' => 'admin.reportes',
                     'label' => 'Reportes',
                     'permiso' => 'ruta-usuarios-administrador',
                 ],
+
+                [
+                    'icon' => 'fa-solid fa-users',
+                    'label' => 'Gestión de Usuarios',
+                    'permiso' => 'ruta-usuarios-administrador',
+                    'children' => [
+                        [
+                            'icon' => 'fa-user',
+                            'route' => 'admin.usuarios',
+                            'label' => 'Usuarios',
+                            'permiso' => 'ruta-usuarios-administrador',
+                        ],
+                          [
+                    'icon' => 'fa-user-graduate',
+                    'route' => 'admin.estudiantes',
+                    'label' => 'Estudiantes',
+                    'permiso' => 'ruta-estudiantes-administrador',
+                ],
+                        [
+                            'icon' => 'fa-tags',
+                            'route' => 'admin.roles',
+                            'label' => 'Roles',
+                            'permiso' => 'ruta-roles-administrador',
+                        ],
+                    ]
+                ],
+
+
+
+                [
+                    'icon' => 'fa-solid fa-graduation-cap',
+                    'label' => 'Gestión Académica',
+                    'permiso' => 'ruta-usuarios-administrador',
+                    'children' => [
+                        [
+                            'icon' => 'fa-tags',
+                            'route' => 'admin.docentes',
+                            'label' => 'Docentes',
+                            'permiso' => 'ruta-usuarios-administrador',
+                        ],
+                        [
+                            'icon' => 'fa-solid fa-bug',
+                            'route' => 'admin.materias',
+                            'label' => 'Materias',
+                            'permiso' => 'ruta-usuarios-administrador',
+                        ],
+                        [
+                            'icon' => 'fa-solid fa-bug',
+                            'route' => 'admin.asignaciones',
+                            'label' => 'Asignaciones',
+                            'permiso' => 'ruta-usuarios-administrador',
+                        ],
+                    ]
+                ],
+
+
+
+
                 // [
                 //     'icon' => 'fa-brands fa-audible',
                 //     'route' => 'admin.revistas',
@@ -108,23 +151,51 @@
                 //     'permiso' => 'ruta-usuarios-administrador',
                 // ],
                 // MEMORIA
-               
+
             ];
         @endphp
 
         <nav class="flex-1 space-y-2 px-4">
             @foreach ($items as $item)
                 @if (!isset($item['permiso']) || auth()->user()->can($item['permiso']))
-                    @php
-                        $isActive = request()->routeIs($item['route'] . '*');
-                    @endphp
 
-                    <a href="{{ route($item['route']) }}"
-                        class="flex items-center gap-3 py-2 px-3 rounded transition
-                           {{ $isActive ? 'bg-gray-700 border-l-4 border-blue-400' : 'hover:bg-gray-700' }}">
-                        <i class="fas {{ $item['icon'] }} w-5"></i>
-                        {{ $item['label'] }}
-                    </a>
+                    @if (isset($item['children']))
+                        <div x-data="{ open: {{ request()->routeIs($item['children'][0]['route'] . '*') ? 'true' : 'false' }} }">
+                            <button @click="open = !open"
+                                class="w-full flex items-center justify-between py-2 px-3 rounded hover:bg-gray-700 transition">
+                                <div class="flex items-center gap-3">
+                                    <i class="fas {{ $item['icon'] }} w-5"></i>
+                                    {{ $item['label'] }}
+                                </div>
+                                <i :class="open ? 'fa-chevron-up' : 'fa-chevron-down'" class="fas fa-chevron-down text-xs"></i>
+                            </button>
+                            <div x-show="open" class="pl-4 space-y-1 mt-1" x-collapse>
+                                @foreach ($item['children'] as $child)
+                                    @if (!isset($child['permiso']) || auth()->user()->can($child['permiso']))
+                                        @php
+                                            $isChildActive = request()->routeIs($child['route'] . '*');
+                                        @endphp
+                                        <a href="{{ route($child['route']) }}"
+                                            class="flex items-center gap-3 py-2 px-3 rounded transition text-sm {{ $isChildActive ? 'bg-gray-700 text-blue-400' : 'hover:bg-gray-700 text-gray-300' }}">
+                                            <i class="fas {{ $child['icon'] }} w-4"></i>
+                                            {{ $child['label'] }}
+                                        </a>
+                                    @endif
+                                @endforeach
+                            </div>
+                        </div>
+                    @else
+                        @php
+                            $isActive = request()->routeIs($item['route'] . '*');
+                        @endphp
+
+                        <a href="{{ route($item['route']) }}"
+                            class="flex items-center gap-3 py-2 px-3 rounded transition
+                                                               {{ $isActive ? 'bg-gray-700 border-l-4 border-blue-400' : 'hover:bg-gray-700' }}">
+                            <i class="fas {{ $item['icon'] }} w-5"></i>
+                            {{ $item['label'] }}
+                        </a>
+                    @endif
                 @endif
             @endforeach
         </nav>
@@ -169,16 +240,42 @@
             </div>
 
             <nav class="flex-1 space-y-2 px-4">
-                @foreach ([['icon' => 'fa-tachometer-alt', 'route' => 'admin.panel', 'label' => 'Dashboard'], ['icon' => 'fa-file-alt', 'route' => 'admin.consultas', 'label' => 'Consultas'], ['icon' => 'fa-file-alt', 'route' => 'admin.documentos.formales', 'label' => 'Documentos Formales'], ['icon' => 'fa-book', 'route' => 'admin.libros', 'label' => 'Biblioteca'], ['icon' => 'fa-poll', 'route' => 'admin.encuestas', 'label' => 'Encuestas'], ['icon' => 'fa-user-graduate', 'route' => 'admin.estudiantes', 'label' => 'Estudiantes'], ['icon' => 'fa-user', 'route' => 'admin.usuarios', 'label' => 'Usuarios']] as $item)
-                    @php
-                        $isActive = request()->routeIs($item['route'] . '*');
-                        $baseClasses = 'flex items-center gap-3 py-2 px-3 rounded transition';
-                        $activeClasses = $isActive ? 'bg-gray-700 border-l-4 border-blue-400' : 'hover:bg-gray-700';
-                    @endphp
-
-                    <a href="{{ route($item['route']) }}" class="{{ $baseClasses }} {{ $activeClasses }}">
-                        <i class="fas {{ $item['icon'] }} w-5"></i> {{ $item['label'] }}
-                    </a>
+                @foreach ($items as $item)
+                    @if (!isset($item['permiso']) || auth()->user()->can($item['permiso']))
+                        @if (isset($item['children']))
+                            <div x-data="{ open: false }">
+                                <button @click="open = !open"
+                                    class="w-full flex items-center justify-between py-2 px-3 rounded hover:bg-gray-700 transition">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas {{ $item['icon'] }} w-5"></i>
+                                        {{ $item['label'] }}
+                                    </div>
+                                    <i :class="open ? 'fa-chevron-up' : 'fa-chevron-down'" class="fas fa-chevron-down text-xs"></i>
+                                </button>
+                                <div x-show="open" class="pl-8 space-y-1 mt-1">
+                                    @foreach ($item['children'] as $child)
+                                        @if (!isset($child['permiso']) || auth()->user()->can($child['permiso']))
+                                            @php $isChildActive = request()->routeIs($child['route'] . '*'); @endphp
+                                            <a href="{{ route($child['route']) }}"
+                                                class="flex items-center gap-3 py-2 px-3 rounded transition text-sm {{ $isChildActive ? 'bg-gray-700 text-blue-400' : 'hover:bg-gray-700 text-gray-300' }}">
+                                                <i class="fas {{ $child['icon'] }} w-4"></i>
+                                                {{ $child['label'] }}
+                                            </a>
+                                        @endif
+                                    @endforeach
+                                </div>
+                            </div>
+                        @else
+                            @php
+                                $isActive = request()->routeIs($item['route'] . '*');
+                            @endphp
+                            <a href="{{ route($item['route']) }}"
+                                class="flex items-center gap-3 py-2 px-3 rounded transition
+                                                                   {{ $isActive ? 'bg-gray-700 border-l-4 border-blue-400' : 'hover:bg-gray-700' }}">
+                                <i class="fas {{ $item['icon'] }} w-5"></i> {{ $item['label'] }}
+                            </a>
+                        @endif
+                    @endif
                 @endforeach
             </nav>
 

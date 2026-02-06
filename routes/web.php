@@ -28,6 +28,12 @@ use App\Livewire\Adm\Reportes;
 use App\Livewire\Adm\Revistas;
 use App\Livewire\Adm\Memoria as AdmMemoria;
 use App\Livewire\Adm\Boletin as AdmBoletin;
+use App\Livewire\Adm\Docente as AdmDocente;
+use App\Livewire\Adm\Materia as AdmMateria;
+use App\Livewire\Adm\AsignacionAcademica as AdmAsignacionAcademica;
+
+// use App\Livewire\Adm\Programa;
+// use App\Livewire\Adm\Unidad;
 
 // PUBLIC
 use App\Livewire\Public\Inicio;
@@ -90,8 +96,11 @@ Route::middleware([
         Route::get('/revistas', Revistas::class)->name('revistas');
         Route::get('/memorias', AdmMemoria::class)->name('memorias');
         Route::get('/boletines', AdmBoletin::class)->name('boletines');
+        Route::get('/docentes', AdmDocente::class)->name('docentes');
+        Route::get('/materias', AdmMateria::class)->name('materias');
+        Route::get('/asignaciones', AdmAsignacionAcademica::class)->name('asignaciones');
         // reportes
-
+    
     });
 
 
@@ -100,7 +109,7 @@ Route::get('/offline', function () {
     return view('offline');
 });
 
-Route::get('/phpinfo', function() {
+Route::get('/phpinfo', function () {
     return response()->json([
         'php_ini_path' => php_ini_loaded_file(),
         'upload_max_filesize' => ini_get('upload_max_filesize'),
