@@ -23,6 +23,7 @@ class Programa extends Model
         'compartir',
         'evaluacion',
         'bibliografia',
+        'estado',
     ];
 
     public function materia()

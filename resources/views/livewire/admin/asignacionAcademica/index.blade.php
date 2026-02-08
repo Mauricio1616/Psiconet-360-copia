@@ -42,6 +42,7 @@
             <thead class="bg-gray-50 border-b border-gray-200">
                 <tr>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider w-16">#</th>
+                    <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Gestión</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Docente</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Materia</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider text-center w-32">Acciones
@@ -53,6 +54,14 @@
                 @forelse($asignaciones as $index => $row)
                     <tr class="hover:bg-gray-50 transition">
                         <td class="px-6 py-4 font-medium text-gray-800">{{ $index + 1 }}</td>
+                        <td class="px-6 py-4 text-gray-600 font-semibold">
+                            @if($row->gestion)
+                                {{ $row->gestion->nombre }} <span
+                                    class="text-xs text-gray-400">({{ $row->gestion->anio }})</span>
+                            @else
+                                <span class="text-gray-400 italic">--</span>
+                            @endif
+                        </td>
                         <td class="px-6 py-4 text-gray-900">
                             @if($row->user)
                                 {{ $row->user->name }} {{ $row->user->apellido }}

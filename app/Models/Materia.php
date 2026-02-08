@@ -28,4 +28,9 @@ class Materia extends Model
     {
         return $this->belongsToMany(User::class, 'materia_docentes');
     }
+
+    public function asignaciones()
+    {
+        return $this->hasMany(MateriaDocente::class);
+    }
 }

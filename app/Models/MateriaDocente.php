@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use     Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MateriaDocente extends Model
 {
@@ -12,6 +12,8 @@ class MateriaDocente extends Model
     protected $fillable = [
         'user_id',
         'materia_id',
+        'gestion_id',
+        'estado',
     ];
 
     public function user()
@@ -22,5 +24,10 @@ class MateriaDocente extends Model
     public function materia()
     {
         return $this->belongsTo(Materia::class);
+    }
+
+    public function gestion()
+    {
+        return $this->belongsTo(Gestion::class);
     }
 }

@@ -120,6 +120,12 @@
                     'label' => 'Gestión Académica',
                     'permiso' => 'ruta-usuarios-administrador',
                     'children' => [
+                    [
+                            'icon' => 'fa-tags',
+                            'route' => 'admin.gestiones',
+                            'label' => 'Gestiones',
+                            'permiso' => 'ruta-usuarios-administrador',
+                        ],
                         [
                             'icon' => 'fa-tags',
                             'route' => 'admin.docentes',

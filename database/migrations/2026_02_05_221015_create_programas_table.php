@@ -25,6 +25,7 @@ return new class extends Migration {
             $table->text('compartir')->nullable();
             $table->text('evaluacion')->nullable();
             $table->text('bibliografia')->nullable();
+            $table->boolean('estado')->default(true);
             $table->softDeletes();
             $table->timestamps();
         });

@@ -37,7 +37,25 @@
                             }
                         }">
                             {{-- Top Filters Row --}}
-                            <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                                {{-- Gestion Filter --}}
+                                <div class="bg-white p-4 rounded-xl shadow-lg border-2 border-gray-200">
+                                    <label class="block text-gray-800 font-semibold mb-3 text-base flex items-center gap-2">
+                                        <i class="fa-solid fa-calendar-days text-indigo-600"></i>
+                                        Gestión
+                                    </label>
+                                    <select wire:model.live="gestion_id"
+                                        class="w-full border-2 border-gray-300 rounded-lg px-4 py-2 text-base focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                                        <option value="">Seleccione Gestión</option>
+                                        @foreach($gestiones as $gestion)
+                                            <option value="{{ $gestion->id }}">
+                                                {{ $gestion->nombre }} ({{ $gestion->anio }})
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    @error('gestion_id') <span class="text-red-600 text-sm mt-2 block font-medium">{{ $message }}</span> @enderror
+                                </div>
+
                                 {{-- Docente Filter --}}
                                 <div class="bg-white p-4 rounded-xl shadow-lg border-2 border-gray-200">
                                     <label class="block text-gray-800 font-semibold mb-3 text-base flex items-center gap-2">
@@ -206,7 +224,25 @@
                         </div>
                     @else
                         {{-- Edit Mode: Docente and Materia Selection --}}
-                        <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            {{-- Gestion Filter --}}
+                            <div class="bg-white p-4 rounded-xl shadow-lg border-2 border-gray-200">
+                                <label class="block text-gray-800 font-semibold mb-3 text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-calendar-days text-indigo-600"></i>
+                                    Gestión
+                                </label>
+                                <select wire:model.live="gestion_id"
+                                    class="w-full border-2 border-gray-300 rounded-lg px-4 py-2 text-base focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                                    <option value="">Seleccione Gestión</option>
+                                    @foreach($gestiones as $gestion)
+                                        <option value="{{ $gestion->id }}">
+                                            {{ $gestion->nombre }} ({{ $gestion->anio }})
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('gestion_id') <span class="text-red-600 text-sm mt-2 block font-medium">{{ $message }}</span> @enderror
+                            </div>
+
                             <div class="bg-white p-4 rounded-xl shadow-lg border-2 border-gray-200">
                                 <label class="block text-gray-800 font-semibold mb-3 text-base flex items-center gap-2">
                                     <i class="fa-solid fa-chalkboard-user text-indigo-600"></i>

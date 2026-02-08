@@ -13,6 +13,7 @@ use App\Livewire\Estudiante\Biblioteca;
 use App\Livewire\Estudiante\Herramienta;
 use App\Livewire\Estudiante\Memoria;
 use App\Livewire\Estudiante\Boletin;
+use App\Livewire\Estudiante\Programa;
 
 
 
@@ -31,6 +32,8 @@ use App\Livewire\Adm\Boletin as AdmBoletin;
 use App\Livewire\Adm\Docente as AdmDocente;
 use App\Livewire\Adm\Materia as AdmMateria;
 use App\Livewire\Adm\AsignacionAcademica as AdmAsignacionAcademica;
+use App\Livewire\Adm\Gestion as AdmGestion;
+
 
 // use App\Livewire\Adm\Programa;
 // use App\Livewire\Adm\Unidad;
@@ -70,6 +73,7 @@ Route::middleware([
     Route::get('/herramienta', Herramienta::class)->name('herramienta');
     Route::get('/memorias', Memoria::class)->name('memorias');
     Route::get('/boletines', Boletin::class)->name('boletines');
+    Route::get('/programa', Programa::class)->name('programa');
 });
 
 
@@ -99,6 +103,7 @@ Route::middleware([
         Route::get('/docentes', AdmDocente::class)->name('docentes');
         Route::get('/materias', AdmMateria::class)->name('materias');
         Route::get('/asignaciones', AdmAsignacionAcademica::class)->name('asignaciones');
+        Route::get('/gestiones', AdmGestion::class)->name('gestiones');
         // reportes
     
     });

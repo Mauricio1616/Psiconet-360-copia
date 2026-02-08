@@ -14,6 +14,7 @@ class Unidad extends Model
         'nombre',
         'horas',
         'contenido',
+        'estado',
     ];
 
     public function programa()

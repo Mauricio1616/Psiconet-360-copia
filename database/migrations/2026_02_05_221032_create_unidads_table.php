@@ -16,6 +16,7 @@ return new class extends Migration {
             $table->string('nombre');
             $table->integer('horas');
             $table->text('contenido')->nullable();
+            $table->boolean('estado')->default(true);
             $table->softDeletes();
             $table->timestamps();
         });

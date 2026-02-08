@@ -16,17 +16,19 @@ class AsignacionAcademica extends Component
     public $asignacion_id;
     public $user_id;
     public $materia_id = []; // Changed to array for multiple selection
+    public $gestion_id;
     public $mostrarEliminados = false;
 
     protected $rules = [
         'user_id' => 'required|exists:users,id',
         'materia_id' => 'required|array|min:1',
         'materia_id.*' => 'exists:materias,id',
+        'gestion_id' => 'required|exists:gestions,id',
     ];
 
     public function render()
     {
-        $query = MateriaDocente::with(['user', 'materia']);
+        $query = MateriaDocente::with(['user', 'materia', 'gestion']);
 
         if ($this->mostrarEliminados) {
             $query->onlyTrashed();
@@ -41,10 +43,12 @@ class AsignacionAcademica extends Component
             ->orderBy('nombre')
             ->get();
 
-        // Get IDs of materias already assigned to docentes
-        $materiasAsignadas = MateriaDocente::pluck('materia_id')->toArray();
+        $gestiones = \App\Models\Gestion::where('estado', true)->orderBy('id', 'desc')->get();
 
-        return view('livewire.admin.asignacionAcademica.index', compact('asignaciones', 'docentes', 'materias', 'materiasAsignadas'))
+        // Get IDs of materias already assigned to docentes
+        $materiasAsignadas = MateriaDocente::where('gestion_id', $this->gestion_id)->pluck('materia_id')->toArray();
+
+        return view('livewire.admin.asignacionAcademica.index', compact('asignaciones', 'docentes', 'materias', 'gestiones', 'materiasAsignadas'))
             ->layout('layouts.admin');
     }
 
@@ -62,6 +66,7 @@ class AsignacionAcademica extends Component
         $this->asignacion_id = $asignacion->id;
         $this->user_id = $asignacion->user_id;
         $this->materia_id = [$asignacion->materia_id]; // Set as array for consistency
+        $this->gestion_id = $asignacion->gestion_id;
 
         $this->openModal = true;
     }
@@ -78,17 +83,19 @@ class AsignacionAcademica extends Component
             // Check if new combination conflicts with another record
             $exists = MateriaDocente::where('user_id', $this->user_id)
                 ->where('materia_id', $this->materia_id[0])
+                ->where('gestion_id', $this->gestion_id)
                 ->where('id', '!=', $this->asignacion_id)
                 ->exists();
 
             if ($exists) {
-                $this->addError('materia_id', 'Este docente ya está asignado a esta materia.');
+                $this->addError('materia_id', 'Este docente ya está asignado a esta materia en esta gestión.');
                 return;
             }
 
             $asignacion->update([
                 'user_id' => $this->user_id,
                 'materia_id' => $this->materia_id[0],
+                'gestion_id' => $this->gestion_id,
             ]);
 
             session()->flash('success', 'Asignación actualizada correctamente.');
@@ -102,6 +109,7 @@ class AsignacionAcademica extends Component
                 // Check if combination already exists
                 $exists = MateriaDocente::where('user_id', $this->user_id)
                     ->where('materia_id', $materiaId)
+                    ->where('gestion_id', $this->gestion_id)
                     ->exists();
 
                 if ($exists) {
@@ -112,6 +120,7 @@ class AsignacionAcademica extends Component
                     MateriaDocente::create([
                         'user_id' => $this->user_id,
                         'materia_id' => $materiaId,
+                        'gestion_id' => $this->gestion_id,
                     ]);
                     $created++;
                 }
@@ -121,9 +130,9 @@ class AsignacionAcademica extends Component
             if ($created > 0 && $skipped == 0) {
                 session()->flash('success', "Se crearon $created asignación(es) correctamente.");
             } elseif ($created > 0 && $skipped > 0) {
-                session()->flash('success', "Se crearon $created asignación(es). $skipped ya existían: " . implode(', ', $errors));
+                session()->flash('success', "Se crearon $created asignación(es). $skipped ya existían en esta gestión: " . implode(', ', $errors));
             } else {
-                session()->flash('error', 'Todas las asignaciones ya existen: ' . implode(', ', $errors));
+                session()->flash('error', 'Todas las asignaciones ya existen en esta gestión: ' . implode(', ', $errors));
                 return;
             }
         }
@@ -149,7 +158,14 @@ class AsignacionAcademica extends Component
             'asignacion_id',
             'user_id',
             'materia_id',
+            'gestion_id',
         ]);
+
+        // Optional: Set default active gestion if exists
+        $activeGestion = \App\Models\Gestion::where('estado', true)->latest()->first();
+        if ($activeGestion) {
+            $this->gestion_id = $activeGestion->id;
+        }
     }
 
     public function registrosEliminados()
