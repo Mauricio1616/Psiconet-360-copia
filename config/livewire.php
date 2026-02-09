@@ -69,7 +69,7 @@ return [
         'rules' => [
             'required',
             'mimes:jpg,jpeg,png,pdf,xls,xlsx',
-            'max:10240' // 10 MB máximo
+            'max:30720' // 30 MB máximo
         ],
         'directory' => 'livewire-tmp',   // Cambia de null a 'livewire-tmp'
         'middleware' => 'throttle:60,1',  // Cambia de null a 'throttle:60,1'

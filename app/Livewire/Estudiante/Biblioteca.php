@@ -126,7 +126,7 @@ class Biblioteca extends Component
             'categoriaLibro'   => 'required|string|max:255',
             'descripcionLibro' => 'required|string',
             'estadoLibro'      => 'required|in:borrador,publicado,archivado',
-            'archivoLibro'     => 'required|file|mimes:pdf|max:20480', // 10 MB
+            'archivoLibro'     => 'required|file|mimes:pdf|max:30720', // 30 MB
             'portadaLibro'     => 'nullable|image|max:2048',
             'areaLibro'        => 'required|string|max:255',
             'asignaturaLibro'  => 'required|string|max:255',

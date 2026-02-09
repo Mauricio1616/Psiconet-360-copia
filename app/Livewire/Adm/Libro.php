@@ -37,7 +37,7 @@ class Libro extends Component
             'categoriaLibro'   => 'nullable|string|max:255',
             'descripcionLibro' => 'nullable|string',
             'estadoLibro'      => 'required|in:borrador,publicado,archivado',
-            'archivoLibro'     => 'required|file|mimes:pdf|max:20480', // 20 MB
+            'archivoLibro'     => 'required|file|mimes:pdf|max:30720', // 30 MB
             'portadaLibro'     => 'nullable|image|max:2048',
             'areaLibro'        => 'nullable|string|max:255',
             'asignaturaLibro'  => 'nullable|string|max:255',
