@@ -30,9 +30,36 @@
             {{ session('error') }}
         </div>
     @endif
+           <!-- Featured Card: Psiconet360 -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl shadow-xl overflow-hidden text-white relative">
+            
+            <div class="flex flex-col sm:flex-row items-center p-6 sm:p-8 gap-6">
+                <!-- Icono/Imagen -->
+                <div class="flex-shrink-0 bg-white/20 p-4 rounded-full backdrop-blur-sm">
+                    <i class="fas fa-brain text-4xl sm:text-5xl text-white"></i>
+                </div>
 
+                <!-- Contenido -->
+                <div class="flex-1 text-center sm:text-left">
+                    <h2 class="text-2xl font-bold mb-2">Primera Encuesta - Psiconet 360</h2>
+                    <p class="text-indigo-100 mb-4 text-sm sm:text-base">
+                        Encuesta para Estudiantes sobre Situación Académica y Transición al Nuevo Currículo.
+                    </p>
+                    <a href="https://test.psiconet360.cloud/360_Panel_Administracion.html" target="_blank"
+                        class="inline-flex items-center gap-2 px-6 py-3 bg-white text-indigo-700 font-bold rounded-full hover:bg-indigo-50 transition transform hover:scale-105 shadow-lg">
+                        <span>
+                            Administrar Encuesta
+                        </span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- Lista de Encuestas -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+ 
         @if($encuestas->count() > 0)
             <div class="grid gap-6">
                 @foreach($encuestas as $encuesta)
