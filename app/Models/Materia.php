@@ -33,4 +33,9 @@ class Materia extends Model
     {
         return $this->hasMany(MateriaDocente::class);
     }
+    // relacion con inscripciones
+    public function inscripciones()
+    {
+        return $this->hasMany(Inscripcion::class);
+    }
 }

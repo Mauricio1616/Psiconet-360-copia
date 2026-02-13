@@ -26,6 +26,31 @@ class AsignacionAcademica extends Component
         'gestion_id' => 'required|exists:gestions,id',
     ];
 
+    public $searchDocente = '';
+    public $selectedDocenteId = null;
+    public $selectedDocenteName = null;
+    public $showDropdown = false;
+
+    public function updatedSearchDocente()
+    {
+        $this->showDropdown = true;
+    }
+
+    public function selectDocente($id, $name)
+    {
+        $this->selectedDocenteId = $id;
+        $this->selectedDocenteName = $name;
+        $this->searchDocente = '';
+        $this->showDropdown = false;
+    }
+
+    public function clearDocenteSelection()
+    {
+        $this->selectedDocenteId = null;
+        $this->selectedDocenteName = null;
+        $this->searchDocente = '';
+    }
+
     public function render()
     {
         $query = MateriaDocente::with(['user', 'materia', 'gestion']);
@@ -34,10 +59,27 @@ class AsignacionAcademica extends Component
             $query->onlyTrashed();
         }
 
-        $asignaciones = $query->orderBy('id', 'desc')->get();
+        if ($this->selectedDocenteId) {
+            $query->where('user_id', $this->selectedDocenteId);
+        }
 
-        // Load docentes and materias for dropdowns
+        $asignaciones = $query->orderBy('id', 'desc')->get(); // Pagination removed in original code too? Just get()? Yes.
+
+        // Load searchable docentes for dropdown
+        $docentesSearch = [];
+        if (strlen($this->searchDocente) >= 1) {
+            $docentesSearch = User::role('docente')
+                ->where(function ($q) {
+                    $q->where('name', 'like', '%' . $this->searchDocente . '%')
+                        ->orWhere('apellido', 'like', '%' . $this->searchDocente . '%');
+                })
+                ->take(5)
+                ->get();
+        }
+
+        // Load ALL docentes for the CREATE/EDIT Modal (keep original variable name $docentes)
         $docentes = User::role('docente')->orderBy('name')->get();
+
         $materias = Materia::orderBy('semestre')
             ->orderBy('grupo')
             ->orderBy('nombre')
@@ -48,7 +90,7 @@ class AsignacionAcademica extends Component
         // Get IDs of materias already assigned to docentes
         $materiasAsignadas = MateriaDocente::where('gestion_id', $this->gestion_id)->pluck('materia_id')->toArray();
 
-        return view('livewire.admin.asignacionAcademica.index', compact('asignaciones', 'docentes', 'materias', 'gestiones', 'materiasAsignadas'))
+        return view('livewire.admin.asignacionAcademica.index', compact('asignaciones', 'docentes', 'materias', 'gestiones', 'materiasAsignadas', 'docentesSearch'))
             ->layout('layouts.admin');
     }
 

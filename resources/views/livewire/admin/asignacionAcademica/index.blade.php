@@ -36,6 +36,54 @@
         </div>
     </div>
 
+    <!-- Filtro por Docente Searchable -->
+    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-6"
+        x-data="{ open: @entangle('showDropdown') }" @click.away="open = false">
+        <label class="block text-sm font-medium text-gray-700 mb-2">Filtrar por Docente</label>
+        <div class="relative max-w-xl">
+            @if($selectedDocenteId)
+                <div class="flex items-center justify-between p-2 bg-indigo-50 border border-indigo-200 rounded-lg">
+                    <div class="flex items-center">
+                        <div
+                            class="h-6 w-6 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold mr-2 text-xs">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <span class="font-medium text-gray-900 text-sm">{{ $selectedDocenteName }}</span>
+                    </div>
+                    <button wire:click="clearDocenteSelection"
+                        class="text-gray-400 hover:text-red-500 transition-colors p-1">
+                        <i class="fa-solid fa-times"></i>
+                    </button>
+                </div>
+            @else
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fa-solid fa-search text-gray-400"></i>
+                    </div>
+                    <input type="text" wire:model.live.debounce.300ms="searchDocente" placeholder="Buscar docente..."
+                        class="pl-10 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                        @focus="open = true">
+                </div>
+
+                @if(!empty($docentesSearch) && count($docentesSearch) > 0)
+                    <div x-show="open"
+                        class="absolute z-10 mt-1 w-full bg-white shadow-lg max-h-60 rounded-md py-1 text-base ring-1 ring-black ring-opacity-5 overflow-auto focus:outline-none sm:text-sm">
+                        @foreach($docentesSearch as $docente)
+                            <div wire:click="selectDocente({{ $docente->id }}, '{{ $docente->name }} {{ $docente->apellido }}')"
+                                class="cursor-pointer select-none relative py-2 pl-3 pr-9 hover:bg-indigo-50 transition-colors border-b border-gray-50 last:border-0">
+                                <div class="flex items-center">
+                                    <span class="font-normal block truncate">
+                                        {{ $docente->name }} {{ $docente->apellido }}
+                                    </span>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            @endif
+        </div>
+    </div>
+
     <!-- Tabla -->
     <div class="bg-white shadow-lg rounded-xl overflow-hidden border border-gray-100">
         <table class="min-w-full text-sm text-left text-gray-700">

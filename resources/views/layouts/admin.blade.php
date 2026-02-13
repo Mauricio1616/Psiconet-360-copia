@@ -144,6 +144,13 @@
                             'label' => 'Asignaciones',
                             'permiso' => 'ruta-usuarios-administrador',
                         ],
+                        // inscripcion
+                        [
+                            'icon' => 'fa-solid fa-bug',
+                            'route' => 'admin.inscripcion',
+                            'label' => 'Inscripciones',
+                            'permiso' => 'ruta-usuarios-administrador',
+                        ],
                     ]
                 ],
 

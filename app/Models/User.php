@@ -76,6 +76,11 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Materia::class, 'materia_docentes');
     }
+    // relacion con inscripciones
+    public function inscripciones()
+    {
+        return $this->hasMany(Inscripcion::class);
+    }
 
 
 

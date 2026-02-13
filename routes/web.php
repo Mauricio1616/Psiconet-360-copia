@@ -33,6 +33,7 @@ use App\Livewire\Adm\Docente as AdmDocente;
 use App\Livewire\Adm\Materia as AdmMateria;
 use App\Livewire\Adm\AsignacionAcademica as AdmAsignacionAcademica;
 use App\Livewire\Adm\Gestion as AdmGestion;
+use App\Livewire\Adm\Inscripcion as AdmInscripcion;
 
 
 // use App\Livewire\Adm\Programa;
@@ -105,7 +106,7 @@ Route::middleware([
         Route::get('/asignaciones', AdmAsignacionAcademica::class)->name('asignaciones');
         Route::get('/gestiones', AdmGestion::class)->name('gestiones');
         // reportes
-    
+        Route::get('/inscripcion', AdmInscripcion::class)->name('inscripcion');
     });
 
 
