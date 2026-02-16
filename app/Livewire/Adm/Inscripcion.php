@@ -8,6 +8,9 @@ use App\Models\User;
 use Livewire\Component;
 use Livewire\WithPagination;
 
+use Livewire\Attributes\Layout;
+
+#[Layout('layouts.admin')]
 class Inscripcion extends Component
 {
   use WithPagination;
@@ -31,29 +34,63 @@ class Inscripcion extends Component
             $query->where('gestion_id', $activeGestion->id);
           }
         },
-        'asignaciones.user'
+        'asignaciones.user',
+        'inscripciones' // Eager load for count
       ])
-      ->orderBy('semestre')
-      ->get()
-      ->groupBy('semestre');
+      ->get();
+
+    $semesterMap = [
+      '1' => 'Primer Semestre',
+      '2' => 'Segundo Semestre',
+      '3' => 'Tercer Semestre',
+      '4' => 'Cuarto Semestre',
+      '5' => 'Quinto Semestre',
+      '6' => 'Sexto Semestre',
+      '7' => 'Séptimo Semestre',
+      '8' => 'Octavo Semestre',
+      '9' => 'Noveno Semestre',
+      '10' => 'Décimo Semestre',
+      '11' => 'Electivas',
+      '12' => 'Talleres',
+    ];
+
+    $grouped = $materias->sortBy(function ($materia) {
+      return (int) $materia->semestre;
+    })->groupBy(['semestre', 'grupo']);
+
+    $materias = collect();
+    foreach ($grouped as $semestreId => $grupos) {
+      $name = $semesterMap[$semestreId] ?? 'Semestre ' . $semestreId;
+      $materias->put($name, $grupos);
+    }
 
     $students = [];
-    if ($this->openModal) {
+    if ($this->openModal && strlen($this->searchStudent) > 1) {
       $students = User::role('estudiante')
-        ->when($this->searchStudent, function ($query) {
-          $query->where(function ($q) {
-            $q->where('name', 'like', '%' . $this->searchStudent . '%')
-              ->orWhere('apellido', 'like', '%' . $this->searchStudent . '%')
-              ->orWhere('numeroCi', 'like', '%' . $this->searchStudent . '%');
-          });
+        ->where(function ($query) {
+          $query->where('name', 'like', '%' . $this->searchStudent . '%')
+            ->orWhere('apellido', 'like', '%' . $this->searchStudent . '%')
+            ->orWhere('numeroCi', 'like', '%' . $this->searchStudent . '%')
+            ->orWhere('registroUniversitario', 'like', '%' . $this->searchStudent . '%');
         })
-        ->orderBy('apellido')
-        ->take(20) // Limit results for performance in this specific modal view if needed, or paginate
+        ->orderBy('name')
+        ->take(10)
         ->get();
     }
 
-    return view('livewire.admin.inscripcion.index', compact('materias', 'students'))
-      ->layout('layouts.admin');
+    return view('livewire.admin.inscripcion.index', compact('materias', 'students'));
+  }
+
+  public function getEnrolledStudentsProperty()
+  {
+    if (!$this->selectedMateria)
+      return collect();
+
+    return $this->selectedMateria->inscripciones() // Relation hasMany Inscripcion
+      ->with('user') // Eager load user
+      ->get()
+      ->pluck('user') // Get the User models
+      ->sortBy('name');
   }
 
   public function openInscripcionModal($materiaId)
@@ -86,6 +123,9 @@ class Inscripcion extends Component
         'estado' => true,
       ]);
     }
+
+    // Refresh the selectedMateria to update counts/lists if needed
+    $this->selectedMateria->refresh();
   }
 
   public function isEnrolled($studentId)
@@ -93,7 +133,6 @@ class Inscripcion extends Component
     if (!$this->selectedMateria)
       return false;
 
-    // Check if exists and is not deleted
     return InscripcionModel::where('user_id', $studentId)
       ->where('materia_id', $this->selectedMateria->id)
       ->exists();

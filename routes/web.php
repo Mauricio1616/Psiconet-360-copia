@@ -105,8 +105,8 @@ Route::middleware([
         Route::get('/materias', AdmMateria::class)->name('materias');
         Route::get('/asignaciones', AdmAsignacionAcademica::class)->name('asignaciones');
         Route::get('/gestiones', AdmGestion::class)->name('gestiones');
-        // reportes
         Route::get('/inscripcion', AdmInscripcion::class)->name('inscripcion');
+
     });
 
 
