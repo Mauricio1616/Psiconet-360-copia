@@ -1,7 +1,7 @@
 <?php return array (
   'broadcasting' => 
   array (
-    'default' => 'null',
+    'default' => 'log',
     'connections' => 
     array (
       'reverb' => 
@@ -92,7 +92,7 @@
     'driver' => 'bcrypt',
     'bcrypt' => 
     array (
-      'rounds' => 12,
+      'rounds' => '12',
       'verify' => true,
       'limit' => NULL,
     ),
@@ -109,24 +109,24 @@
   array (
     'paths' => 
     array (
-      0 => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\resources\\views',
+      0 => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\resources\\views',
     ),
-    'compiled' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\framework\\views',
+    'compiled' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\framework\\views',
   ),
   'app' => 
   array (
-    'name' => 'Psiconet360',
+    'name' => 'Psiconet-360',
     'env' => 'local',
     'debug' => true,
     'url' => 'http://localhost',
     'frontend_url' => 'http://localhost:3000',
     'asset_url' => NULL,
-    'timezone' => 'UTC',
-    'locale' => 'en',
-    'fallback_locale' => 'en',
+    'timezone' => 'America/La_Paz',
+    'locale' => 'es',
+    'fallback_locale' => 'es',
     'faker_locale' => 'en_US',
     'cipher' => 'AES-256-CBC',
-    'key' => 'base64:WcEt9tawjiwLeK4nEdD90Ab5gFMMSxIU1DjXZTk+QXw=',
+    'key' => 'base64:VO1i0YoNBY7Ybepv3qjQTldBBLpHlOnfyNGw3xIVyOY=',
     'previous_keys' => 
     array (
     ),
@@ -264,11 +264,6 @@
         'driver' => 'array',
         'serialize' => false,
       ),
-      'session' => 
-      array (
-        'driver' => 'session',
-        'key' => '_cache',
-      ),
       'database' => 
       array (
         'driver' => 'database',
@@ -280,8 +275,8 @@
       'file' => 
       array (
         'driver' => 'file',
-        'path' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\framework/cache/data',
-        'lock_path' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\framework/cache/data',
+        'path' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\framework/cache/data',
+        'lock_path' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\framework/cache/data',
       ),
       'memcached' => 
       array (
@@ -325,18 +320,18 @@
         'driver' => 'octane',
       ),
     ),
-    'prefix' => 'psiconet360_cache_',
+    'prefix' => 'psiconet_360_cache_',
   ),
   'database' => 
   array (
-    'default' => 'mysql',
+    'default' => 'pgsql',
     'connections' => 
     array (
       'sqlite' => 
       array (
         'driver' => 'sqlite',
         'url' => NULL,
-        'database' => 'db_psiconet',
+        'database' => 'db_psiconetPG',
         'prefix' => '',
         'foreign_key_constraints' => true,
         'busy_timeout' => NULL,
@@ -348,10 +343,10 @@
         'driver' => 'mysql',
         'url' => NULL,
         'host' => '127.0.0.1',
-        'port' => '3306',
-        'database' => 'db_psiconet',
-        'username' => 'root',
-        'password' => '',
+        'port' => '5432',
+        'database' => 'db_psiconetPG',
+        'username' => 'wild',
+        'password' => '12345678',
         'unix_socket' => '',
         'charset' => 'utf8mb4',
         'collation' => 'utf8mb4_unicode_ci',
@@ -368,10 +363,10 @@
         'driver' => 'mariadb',
         'url' => NULL,
         'host' => '127.0.0.1',
-        'port' => '3306',
-        'database' => 'db_psiconet',
-        'username' => 'root',
-        'password' => '',
+        'port' => '5432',
+        'database' => 'db_psiconetPG',
+        'username' => 'wild',
+        'password' => '12345678',
         'unix_socket' => '',
         'charset' => 'utf8mb4',
         'collation' => 'utf8mb4_unicode_ci',
@@ -388,10 +383,10 @@
         'driver' => 'pgsql',
         'url' => NULL,
         'host' => '127.0.0.1',
-        'port' => '3306',
-        'database' => 'db_psiconet',
-        'username' => 'root',
-        'password' => '',
+        'port' => '5432',
+        'database' => 'db_psiconetPG',
+        'username' => 'wild',
+        'password' => '12345678',
         'charset' => 'utf8',
         'prefix' => '',
         'prefix_indexes' => true,
@@ -404,10 +399,10 @@
         'driver' => 'sqlsrv',
         'url' => NULL,
         'host' => '127.0.0.1',
-        'port' => '3306',
-        'database' => 'db_psiconet',
-        'username' => 'root',
-        'password' => '',
+        'port' => '5432',
+        'database' => 'db_psiconetPG',
+        'username' => 'wild',
+        'password' => '12345678',
         'charset' => 'utf8',
         'prefix' => '',
         'prefix_indexes' => true,
@@ -424,7 +419,7 @@
       'options' => 
       array (
         'cluster' => 'redis',
-        'prefix' => 'psiconet360_database_',
+        'prefix' => 'psiconet_360_database_',
         'persistent' => false,
       ),
       'default' => 
@@ -449,13 +444,13 @@
   ),
   'filesystems' => 
   array (
-    'default' => 'local',
+    'default' => 'uploads',
     'disks' => 
     array (
       'local' => 
       array (
         'driver' => 'local',
-        'root' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\app/private',
+        'root' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\app/private',
         'serve' => true,
         'throw' => false,
         'report' => false,
@@ -463,7 +458,7 @@
       'public' => 
       array (
         'driver' => 'local',
-        'root' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\app/public',
+        'root' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\app/public',
         'url' => 'http://localhost/storage',
         'visibility' => 'public',
         'throw' => false,
@@ -485,25 +480,25 @@
       'uploads' => 
       array (
         'driver' => 'local',
-        'root' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\app/public',
+        'root' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\app/public',
         'url' => 'http://localhost/storage',
         'visibility' => 'public',
       ),
     ),
     'links' => 
     array (
-      'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\public\\storage' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\app/public',
+      'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\public\\storage' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\app/public',
     ),
   ),
   'filesystems copy' => 
   array (
-    'default' => 'local',
+    'default' => 'uploads',
     'disks' => 
     array (
       'local' => 
       array (
         'driver' => 'local',
-        'root' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\app/private',
+        'root' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\app/private',
         'serve' => true,
         'throw' => false,
         'report' => false,
@@ -511,7 +506,7 @@
       'public' => 
       array (
         'driver' => 'local',
-        'root' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\app/public',
+        'root' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\app/public',
         'url' => 'http://localhost/storage',
         'visibility' => 'public',
         'throw' => false,
@@ -533,7 +528,7 @@
     ),
     'links' => 
     array (
-      'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\public\\storage' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\app/public',
+      'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\public\\storage' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\app/public',
     ),
   ),
   'fortify-options' => 
@@ -639,10 +634,10 @@
   ),
   'laravelpwa' => 
   array (
-    'name' => 'Psiconet360',
+    'name' => 'Psiconet-360',
     'manifest' => 
     array (
-      'name' => 'Psiconet360',
+      'name' => 'Psiconet-360',
       'short_name' => 'PWA',
       'start_url' => '/',
       'background_color' => '#ffffff',
@@ -752,7 +747,7 @@
   'livewire' => 
   array (
     'class_namespace' => 'App\\Livewire',
-    'view_path' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\resources\\views/livewire',
+    'view_path' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\resources\\views/livewire',
     'layout' => 'components.layouts.app',
     'lazy_placeholder' => NULL,
     'temporary_file_upload' => 
@@ -804,7 +799,7 @@
     'default' => 'stack',
     'deprecations' => 
     array (
-      'channel' => 'null',
+      'channel' => NULL,
       'trace' => false,
     ),
     'channels' => 
@@ -821,14 +816,14 @@
       'single' => 
       array (
         'driver' => 'single',
-        'path' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\logs/laravel.log',
+        'path' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\logs/laravel.log',
         'level' => 'debug',
         'replace_placeholders' => true,
       ),
       'daily' => 
       array (
         'driver' => 'daily',
-        'path' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\logs/laravel.log',
+        'path' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\logs/laravel.log',
         'level' => 'debug',
         'days' => 14,
         'replace_placeholders' => true,
@@ -893,7 +888,7 @@
       ),
       'emergency' => 
       array (
-        'path' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\logs/laravel.log',
+        'path' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\logs/laravel.log',
       ),
     ),
   ),
@@ -962,14 +957,14 @@
     'from' => 
     array (
       'address' => 'hello@example.com',
-      'name' => 'Psiconet360',
+      'name' => 'Psiconet-360',
     ),
     'markdown' => 
     array (
       'theme' => 'default',
       'paths' => 
       array (
-        0 => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\resources\\views/vendor/mail',
+        0 => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\resources\\views/vendor/mail',
       ),
     ),
   ),
@@ -1070,13 +1065,13 @@
     ),
     'batching' => 
     array (
-      'database' => 'mysql',
+      'database' => 'pgsql',
       'table' => 'job_batches',
     ),
     'failed' => 
     array (
       'driver' => 'database-uuids',
-      'database' => 'mysql',
+      'database' => 'pgsql',
       'table' => 'failed_jobs',
     ),
   ),
@@ -1132,10 +1127,10 @@
   'session' => 
   array (
     'driver' => 'database',
-    'lifetime' => 120,
+    'lifetime' => 43200,
     'expire_on_close' => false,
     'encrypt' => false,
-    'files' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\framework/sessions',
+    'files' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\framework/sessions',
     'connection' => NULL,
     'table' => 'sessions',
     'store' => NULL,
@@ -1144,10 +1139,10 @@
       0 => 2,
       1 => 100,
     ),
-    'cookie' => 'psiconet360_session',
+    'cookie' => 'psiconet_360_session',
     'path' => '/',
     'domain' => NULL,
-    'secure' => true,
+    'secure' => false,
     'http_only' => true,
     'same_site' => 'lax',
     'partitioned' => false,
@@ -1244,7 +1239,7 @@
       array (
         'enabled' => true,
       ),
-      'helpers' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\vendor/_laravel_lang',
+      'helpers' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\vendor/_laravel_lang',
     ),
     'translators' => 
     array (
@@ -1288,7 +1283,7 @@
   array (
     'plugins' => 
     array (
-      'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\vendor\\laravel-lang\\lang' => 
+      'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\vendor\\laravel-lang\\lang' => 
       array (
         0 => 'LaravelLang\\Lang\\Plugins\\Breeze\\Master',
         1 => 'LaravelLang\\Lang\\Plugins\\Breeze\\V2',
@@ -1313,7 +1308,7 @@
     ),
     'packages' => 
     array (
-      'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\vendor\\laravel-lang\\lang' => 
+      'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\vendor\\laravel-lang\\lang' => 
       array (
         'class' => 'LaravelLang\\Lang\\Plugin',
         'name' => 'laravel-lang/lang',
@@ -1321,7 +1316,7 @@
     ),
     'models' => 
     array (
-      'directory' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\app',
+      'directory' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\app',
     ),
     'map' => 
     array (
@@ -2091,7 +2086,7 @@
     ),
     'temporary_files' => 
     array (
-      'local_path' => 'C:\\Users\\chuturubi\\Documents\\REPOSITORIO\\Psiconet-360\\storage\\framework/cache/laravel-excel',
+      'local_path' => 'C:\\Users\\wild-sis\\Documents\\MI REPOSITORIO\\Psiconet-360\\storage\\framework/cache/laravel-excel',
       'local_permissions' => 
       array (
       ),
