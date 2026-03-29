@@ -16,7 +16,7 @@
         <ul class="space-y-2 flex-1">
             @foreach ([
         'admin.panel' => ['icon' => 'fa-solid fa-globe', 'label' => 'Portal (Admin)'],
-        'estudiante.feed' => ['icon' => 'fa-house', 'label' => 'Muroo'],
+        'estudiante.feed' => ['icon' => 'fa-house', 'label' => 'Muro'],
         'estudiante.buscar' => ['icon' => 'fa-magnifying-glass', 'label' => 'Buscar Amigos'],
         'estudiante.consultas' => ['icon' => 'fa-comment-dots', 'label' => 'Consultas'],
         'estudiante.documentos.formales' => ['icon' => 'fa-file-alt', 'label' => 'Documentos Formales'],
