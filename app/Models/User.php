@@ -39,6 +39,7 @@ class User extends Authenticatable
         'estadoCuenta',
         'profile_photo_path',
         'portada_photo_path',
+        'datos_actualizados',
     ];
 
     public function consultas()

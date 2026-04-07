@@ -23,6 +23,7 @@ class Estudiante extends Component
     public $email;
     public $registroUniversitario;
     public $numeroCi;
+    public $password;
 
     // registro Masivo
     public $openModalMasivo = false;
@@ -90,17 +91,26 @@ class Estudiante extends Component
     {
         $this->validate();
 
+        $data = [
+            'name' => $this->name,
+            'apellido' => $this->apellido,
+            'numeroCi' => $this->numeroCi,
+            'email' => $this->email,
+            'registroUniversitario' => $this->registroUniversitario,
+            'estadoCuenta' => $this->estadoCuenta ?? true,
+        ];
+
+        // Solo actualizar contraseña si se ha ingresado una nueva
+        if (!empty($this->password)) {
+            $data['password'] = Hash::make($this->password);
+        } elseif (!$this->estudiante_id) {
+            // Si es nuevo y no ingresan contraseña, se usa el CI
+            $data['password'] = Hash::make($this->numeroCi);
+        }
+
         User::updateOrCreate(
             ['id' => $this->estudiante_id],
-            [
-                'name' => $this->name,
-                'apellido' => $this->apellido,
-                'numeroCi' => $this->numeroCi,
-                'email' => $this->email,
-                'registroUniversitario' => $this->registroUniversitario,
-                'estadoCuenta' => $this->estadoCuenta ?? true,
-                'password' => Hash::make($this->numeroCi), // Contraseña por defecto
-            ]
+            $data
         );
 
         session()->flash('success', $this->estudiante_id
@@ -119,7 +129,8 @@ class Estudiante extends Component
             'numeroCi',
             'email',
             'registroUniversitario',
-            'estadoCuenta'
+            'estadoCuenta',
+            'password'
         ]);
 
         $this->resetErrorBag();

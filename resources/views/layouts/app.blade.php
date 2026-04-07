@@ -49,6 +49,7 @@
 
     </div>
 
+    @livewire('update-student-profile-modal')
     @stack('modals')
 
     @livewireScripts

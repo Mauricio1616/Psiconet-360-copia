@@ -25,7 +25,7 @@
         'estudiante.boletines' => ['icon' => 'fa-book', 'label' => 'Boletines'],
         'estudiante.encuestas' => ['icon' => 'fa-poll', 'label' => 'Encuestas'],
         'estudiante.herramienta' => ['icon' => 'fa-solid fa-layer-group', 'label' => 'Herramientas'],
-        'estudiante.programa' => ['icon' => 'fa-solid fa-layer-group', 'label' => 'Gestión Academica'],
+        //'estudiante.programa' => ['icon' => 'fa-solid fa-layer-group', 'label' => 'Gestión Academica'],
     ] as $ruta => $info)
                 @if ($ruta === 'admin.panel')
                     @can('cambiar-panel-admin')

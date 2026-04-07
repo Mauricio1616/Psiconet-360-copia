@@ -130,6 +130,9 @@
             });
         });
     </script>
+    @livewire('update-student-profile-modal')
+    @stack('modals')
+
     <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
     <!-- Include the Jodit JS Library -->
     <script src="//unpkg.com/jodit@4.1.16/es2021/jodit.min.js"></script>

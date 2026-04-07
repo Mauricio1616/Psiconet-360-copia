@@ -42,6 +42,22 @@
                         @error('numeroCi') <span class="text-red-600 text-sm">{{ $message }}</span> @enderror
                 </div>
 
+                <div class="mb-4" x-data="{ showPass: false }">
+                    <label class="block text-gray-700">Contraseña 
+                        <span class="text-xs text-gray-400 font-normal">
+                            {{ $estudiante_id ? '(Dejar en blanco para no cambiar)' : '(Opcional: Por defecto es su C.I.)' }}
+                        </span>
+                    </label>
+                    <div class="relative">
+                        <input x-bind:type="showPass ? 'text' : 'password'" wire:model="password"
+                            class="w-full border rounded-lg px-3 py-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        <button type="button" x-on:click="showPass = !showPass" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 focus:outline-none focus:text-indigo-500">
+                            <i class="fa-solid" x-bind:class="showPass ? 'fa-eye-slash' : 'fa-eye'"></i>
+                        </button>
+                    </div>
+                    @error('password') <span class="text-red-600 text-sm">{{ $message }}</span> @enderror
+                </div>
+
                 <div class="mb-4">
                     <label class="block text-gray-700">Estado de Cuenta</label>
                     <select wire:model="estadoCuenta"

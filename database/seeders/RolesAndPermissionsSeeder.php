@@ -65,6 +65,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         // Asignar permisos a los roles
         $adminRole->syncPermissions(Permission::all()); // Todos los permisos
+        
         $administrativoRole->syncPermissions(Permission::whereIn('name', ['ver usuarios', 'ver roles', 'ver consultas'])->get());
         $docenteRole->syncPermissions(Permission::whereIn('name', ['ver consultas', 'responder consultas'])->get());
         $estudianteRole->syncPermissions(Permission::whereIn('name', ['ver consultas'])->get());
