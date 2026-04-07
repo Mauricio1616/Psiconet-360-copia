@@ -15,6 +15,7 @@ use Livewire\Component;
 class Estudiante extends Component
 {
     use WithFileUploads, WithPagination;
+    public $search = '';
     // modal
     public $openModal = false;
     // Campos del formulario
@@ -45,18 +46,37 @@ class Estudiante extends Component
         'email' => 'required|email',
         'registroUniversitario' => 'required|string',
     ];
+    public function updatingSearch()
+    {
+        $this->resetPage();
+    }
+
     public function render()
     {
+        $query = User::role('estudiante');
+
+        if ($this->search) {
+            $query->where(function ($q) {
+                $q->where('name', 'like', '%' . $this->search . '%')
+                  ->orWhere('apellido', 'like', '%' . $this->search . '%')
+                  ->orWhere('email', 'like', '%' . $this->search . '%')
+                  ->orWhere('registroUniversitario', 'like', '%' . $this->search . '%')
+                  ->orWhere('numeroCi', 'like', '%' . $this->search . '%');
+            });
+        }
+
+        $totalEstudiantes = User::role('estudiante')->count();
 
         if ($this->mostrarEliminados) {
-            $usuarios = User::onlyTrashed()->role('estudiante')->paginate(100);
+            $usuarios = clone $query;
+            $usuarios = $usuarios->onlyTrashed()->paginate(100);
         } else {
-            $usuarios = User::role('estudiante')->paginate(100);
+            $usuarios = $query->paginate(100);
         }
 
         $roles = Role::pluck('name', 'id');
 
-        return view('livewire.admin.estudiante.index', compact('usuarios', 'roles'))
+        return view('livewire.admin.estudiante.index', compact('usuarios', 'roles', 'totalEstudiantes'))
             ->layout('layouts.admin')
             ->title('Lista de Estudiantes - Psiconet 360');
     }

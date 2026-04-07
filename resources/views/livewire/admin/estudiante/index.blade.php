@@ -10,6 +10,7 @@
             <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
                 <i class="fa-solid fa-user-graduate text-indigo-600"></i>
                 Gestión de Estudiantes
+                <span class="bg-indigo-100 text-indigo-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded ml-2">{{ $totalEstudiantes }} registrados</span>
             </h1>
             <p class="text-gray-500 text-sm">Administra los estudiantes inscritos en el sistema.</p>
         </div>
@@ -32,6 +33,16 @@
                 <span class="hidden sm:inline">Eliminados</span>
             </button>
 
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="mb-4">
+        <div class="relative w-full max-w-md flex items-center">
+            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                <i class="fa-solid fa-search text-gray-400"></i>
+            </div>
+            <input type="text" wire:model.live="search" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-2.5 shadow-sm" placeholder="Buscar por nombre, CI, RU o email...">
         </div>
     </div>
 
