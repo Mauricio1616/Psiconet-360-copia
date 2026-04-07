@@ -8,6 +8,7 @@
     "require": {
         "php": "^8.2",
         "aprendible/storage-link-route": "^1.0",
+        "doctrine/dbal": "^4.4",
         "intervention/image": "^3.11",
         "laravel/framework": "^12.0",
         "laravel/jetstream": "^5.3",

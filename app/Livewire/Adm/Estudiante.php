@@ -29,6 +29,7 @@ class Estudiante extends Component
     public $openModalMasivo = false;
     public $archivoExcel;
     public $errores = [];
+    public $registrados = [];
     public $estudiante_id;
     public $estadoCuenta = true;
 
@@ -139,7 +140,7 @@ class Estudiante extends Component
     // registro masivo
     public function abrirModalMasivo()
     {
-        $this->reset('archivoExcel');
+        $this->reset('archivoExcel', 'errores', 'registrados');
         $this->openModalMasivo = true;
     }
     public function cerrarModalMasivo()
@@ -148,6 +149,9 @@ class Estudiante extends Component
     }
     public function importar()
     {
+        // Prevenir Error 500 por Timeout de 60 segundos con Excel archivos grandes
+        set_time_limit(0);
+
         $this->validate([
             'archivoExcel' => 'required|mimes:xlsx,xls,csv',
         ]);
@@ -165,8 +169,14 @@ class Estudiante extends Component
             ];
         })->toArray();
 
-        if (empty($this->errores)) {
-            session()->flash('success', 'Usuarios importados correctamente.');
+        $this->registrados = $import->registrados;
+
+        if (empty($this->errores) && count($this->registrados) > 0) {
+            session()->flash('success', 'Se han importado ' . count($this->registrados) . ' estudiantes correctamente.');
+        } elseif (!empty($this->errores) && count($this->registrados) > 0) {
+            session()->flash('warning', 'Se importaron ' . count($this->registrados) . ' estudiantes, pero hubo ' . count($this->errores) . ' errores.');
+        } elseif (empty($this->registrados) && !empty($this->errores)) {
+             session()->flash('error', 'No se pudo importar ningún estudiante debido a errores.');
         }
     }
 
