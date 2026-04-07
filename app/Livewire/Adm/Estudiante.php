@@ -5,6 +5,7 @@ namespace App\Livewire\Adm;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Livewire\WithFileUploads;
+use Livewire\WithPagination;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\UsersImport;
 use Spatie\Permission\Models\Role;
@@ -13,7 +14,7 @@ use Livewire\Component;
 
 class Estudiante extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads, WithPagination;
     // modal
     public $openModal = false;
     // Campos del formulario
@@ -48,9 +49,9 @@ class Estudiante extends Component
     {
 
         if ($this->mostrarEliminados) {
-            $usuarios = User::onlyTrashed()->role('estudiante')->get();
+            $usuarios = User::onlyTrashed()->role('estudiante')->paginate(100);
         } else {
-            $usuarios = User::role('estudiante')->get();
+            $usuarios = User::role('estudiante')->paginate(100);
         }
 
         $roles = Role::pluck('name', 'id');

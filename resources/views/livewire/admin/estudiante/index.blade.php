@@ -44,6 +44,7 @@
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Nombre</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Registro</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Email</th>
+                    <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Fecha Registro</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Rol Actual</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Cambiar Rol</th>
 
@@ -60,6 +61,7 @@
                         <td class="px-6 py-4 text-gray-900">{{ $row->name }} {{ $row->apellido }}</td>
                         <td class="px-6 py-4 text-gray-600">{{ $row->registroUniversitario ?? '-' }}</td>
                         <td class="px-6 py-4 text-gray-600">{{ $row->email }}</td>
+                        <td class="px-6 py-4 text-gray-600">{{ $row->created_at->format('d/m/Y H:i') }}</td>
 
                         <td class="px-6 py-4 whitespace-nowrap text-sm">
                            {{ implode(', ', $row->getRoleNames()->toArray()) }}
@@ -131,4 +133,10 @@
             </tbody>
         </table>
     </div>
+    
+    @if ($usuarios->hasPages())
+        <div class="mt-4">
+            {{ $usuarios->links() }}
+        </div>
+    @endif
 </div>
