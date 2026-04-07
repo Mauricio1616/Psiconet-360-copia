@@ -43,7 +43,7 @@
                                     <!-- numeroCi -->
                                     <div>
                                         <x-label for="numeroCi" value="Número de CI *" />
-                                        <x-input id="numeroCi" type="text" class="mt-1 block w-full" wire:model.defer="numeroCi" required />
+                                        <x-input id="numeroCi" type="number" class="mt-1 block w-full" wire:model.defer="numeroCi" required />
                                         <x-input-error for="numeroCi" class="mt-2" />
                                     </div>
 
@@ -51,7 +51,7 @@
                                     <div>
                                         <x-label for="numeroCi_confirmation" value="Vuelve a ingresar tu número de CI *" />
                                         <p class="text-xs text-blue-600 mb-1">(Nota: esta será tu nueva contraseña)</p>
-                                        <x-input id="numeroCi_confirmation" type="text" class="mt-1 block w-full" wire:model.defer="numeroCi_confirmation" required />
+                                        <x-input id="numeroCi_confirmation" type="number" class="mt-1 block w-full" wire:model.defer="numeroCi_confirmation" required />
                                         <x-input-error for="numeroCi_confirmation" class="mt-2" />
                                     </div>
 
