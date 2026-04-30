@@ -84,7 +84,7 @@
                     'icon' => 'fa-solid fa-bug',
                     'route' => 'admin.reportes',
                     'label' => 'Reportes',
-                    'permiso' => 'ruta-usuarios-administrador',
+                    'permiso' => 'ruta-reportes-administrador',
                 ],
 
                 [
