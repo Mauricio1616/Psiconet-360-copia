@@ -22,6 +22,7 @@ class Programa extends Model
         'ser',
         'compartir',
         'evaluacion',
+        'archivo_pdf',
         'bibliografia',
         'estado',
     ];

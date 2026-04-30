@@ -141,18 +141,18 @@
             <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
                 {{-- Validar si la clave existe en el array --}}
                 <div class="bg-gradient-to-r from-c-pri to-indigo-600 px-6 py-4">
-                    <h3 class="text-xl font-bold text-white flex items-center">
-                        <span class="bg-white/20 px-3 py-1 rounded-lg mr-3 text-sm">
+                    <h3 class="text-xl font-bold text-black flex items-center">
+                        <span class="text-black px-3 py-1 rounded-lg mr-3 text-sm">
                             {{ $semestre }}°
                         </span>
                         {{ $semestres[$semestre] ?? 'Semestre ' . $semestre }}
                     </h3>
                 </div>
 
-                <div class="p-6">
+                <div class="p-2">
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         @foreach($grupoMaterias as $materia)
-                            <div wire:click="openPrograma({{ $materia->id }})"
+                            <div wire:click="handleCardClick({{ $materia->id }})"
                                 class="cursor-pointer group relative bg-white rounded-xl border-2 border-gray-100 hover:border-c-pri/50 transition-all duration-300 hover:shadow-lg overflow-hidden flex flex-col h-full">
                                 {{-- Top Accent Line based on Group --}}
                                 <div
@@ -165,9 +165,20 @@
                                             class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $materia->grupo == 'A' ? 'bg-blue-100 text-blue-800' : ($materia->grupo == 'B' ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800') }}">
                                             Grupo {{ $materia->grupo ?? 'Único' }}
                                         </span>
-                                        <span class="text-xs font-mono text-gray-400 bg-gray-50 px-2 py-1 rounded">
-                                            {{ $materia->codigo ?? 'S/C' }}
-                                        </span>
+                                        <div class="flex gap-2 items-center">
+                                            @if($materia->programas->first()?->archivo_pdf)
+                                                <span class="text-xs font-medium text-green-600 bg-green-50 border border-green-200 px-2 py-1 rounded flex items-center gap-1" title="Programa subido">
+                                                    <i class="fa-solid fa-circle-check"></i> SUBIDO
+                                                </span>
+                                            @else
+                                                <span class="text-xs font-medium text-red-600 bg-red-50 border border-red-200 px-2 py-1 rounded flex items-center gap-1" title="Programa no subido">
+                                                    <i class="fa-solid fa-circle-xmark"></i> NO SUBIDO
+                                                </span>
+                                            @endif
+                                            <span class="text-xs font-mono text-gray-400 bg-gray-50 px-2 py-1 rounded">
+                                                {{ $materia->codigo ?? 'S/C' }}
+                                            </span>
+                                        </div>
                                     </div>
 
                                     <h4 class="text-lg font-bold text-gray-800 mb-2 group-hover:text-c-pri transition-colors">
@@ -175,8 +186,8 @@
                                     </h4>
 
                                     <div class="flex items-center text-sm text-gray-500 mb-4">
-                                        <i class="fa-regular fa-clock mr-2"></i>
-                                        {{ $materia->horas ?? 0 }} horas académicas
+                                        <i class="fa-solid fa-graduation-cap mr-2"></i>
+                                        {{ $semestres[$materia->semestre] ?? $materia->semestre . '° Semestre' }}
                                     </div>
 
                                     <hr class="border-gray-100 my-3">
@@ -189,11 +200,7 @@
 
                                         @php
                                             // Get the first assignment that matches the logic
-                                            // Backend already filtered relations, so we can just grab the first one if it exists
-                                            // If Admin selected a Docente, the relation is already filtered to that Docente in the query
                                             $asignacion = $materia->asignaciones->first();
-                                            // DEBUG
-                                            // echo "Count: " . $materia->asignaciones->count();
                                         @endphp
 
                                         @if($asignacion && $asignacion->user)
@@ -208,7 +215,7 @@
                                                         {{ $asignacion->user->name }} {{ $asignacion->user->apellido }}
                                                     </p>
                                                     <p class="text-xs text-gray-500 truncate">
-                                                        Gestión {{ $activeGestion->nombre }}
+                                                        Gestión {{ $activeGestion->nombre ?? '' }}
                                                     </p>
                                                 </div>
                                             </div>
@@ -232,4 +239,5 @@
     </div>
 
     @include('livewire.estudiante.programa.createDetalle')
+    @include('livewire.estudiante.programa.seguimientoModal')
 </div>

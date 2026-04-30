@@ -3,11 +3,13 @@
 namespace App\Livewire\Estudiante;
 
 use Livewire\Component;
+use Livewire\WithFileUploads;
 use App\Models\Materia;
 use App\Models\Gestion;
 
 class Programa extends Component
 {
+    use WithFileUploads;
 
     public $searchDocente = '';
     public $selectedDocenteId = null;
@@ -70,10 +72,50 @@ class Programa extends Component
     public $ser;
     public $compartir;
     public $evaluacion;
+    public $archivo_pdf;
+    public $archivo_pdf_actual;
     public $bibliografia;
 
     // Unidades Data
     public $unidades = []; // Array of arrays ['id' => null, 'nombre' => '', 'horas' => 0]
+
+    // Seguimiento Modal State (Estudiantes)
+    public $openSeguimientoModal = false;
+    public $seguimientoMateriaNombre = '';
+    public $seguimientoPdf = null;
+    public $seguimientoAvance = 0;
+    public $seguimientoCalificacion = 0;
+    public $seguimientoComentario = '';
+
+    public function handleCardClick($materiaId)
+    {
+        $user = auth()->user();
+        if ($user->hasRole('estudiante') && !$user->hasRole('administrador') && !$user->hasRole('docente')) {
+            $this->openSeguimiento($materiaId);
+        } else {
+            $this->openPrograma($materiaId);
+        }
+    }
+
+    public function openSeguimiento($materiaId)
+    {
+        $materia = Materia::with('programas')->find($materiaId);
+        $this->seguimientoMateriaNombre = $materia->nombre;
+        $this->seguimientoPdf = $materia->programas->first()?->archivo_pdf;
+        
+        $this->seguimientoAvance = 0;
+        $this->seguimientoCalificacion = 5;
+        $this->seguimientoComentario = '';
+        
+        $this->openSeguimientoModal = true;
+    }
+
+    public function saveSeguimiento()
+    {
+        // Fake logic para guardar el seguimiento
+        $this->openSeguimientoModal = false;
+        // session()->flash('message', 'Evaluación guardada exitosamente.');
+    }
 
     public function openPrograma($materiaId)
     {
@@ -97,6 +139,8 @@ class Programa extends Component
             $this->ser = $programa->ser;
             $this->compartir = $programa->compartir;
             $this->evaluacion = $programa->evaluacion;
+            $this->archivo_pdf_actual = $programa->archivo_pdf;
+            $this->archivo_pdf = null;
             $this->bibliografia = $programa->bibliografia;
 
             // Load Unidades
@@ -123,6 +167,8 @@ class Programa extends Component
             $this->ser = '';
             $this->compartir = '';
             $this->evaluacion = '';
+            $this->archivo_pdf = null;
+            $this->archivo_pdf_actual = null;
             $this->bibliografia = '';
             $this->unidades = [
                 ['id' => null, 'nombre' => 'Unidad 1', 'horas' => 10, 'contenido' => '']
@@ -172,6 +218,7 @@ class Programa extends Component
         $this->validate([
             'facultad' => 'required|string',
             'materiaId' => 'required|exists:materias,id',
+            'archivo_pdf' => 'nullable|file|mimes:pdf,doc,docx,xls,xlsx|max:10240',
             // Add other validations as needed
         ]);
 
@@ -193,6 +240,11 @@ class Programa extends Component
                 'estado' => true
             ]
         );
+
+        if ($this->archivo_pdf) {
+            $path = $this->archivo_pdf->store('programas', 'public');
+            $programa->update(['archivo_pdf' => $path]);
+        }
 
         // Save Unidades
         foreach ($this->unidades as $location => $data) {
@@ -268,10 +320,16 @@ class Programa extends Component
                     $q->whereNull('id');
                 }
             });
+        } elseif ($user->hasRole('estudiante') && !$user->hasRole('administrador') && !$user->hasRole('docente')) {
+            // Filtrar solo las materias en las que está inscrito el estudiante
+            $query->whereHas('inscripciones', function ($q) use ($user) {
+                $q->where('user_id', $user->id);
+            });
         }
 
         // Eager Load Relations (Always, filtered by current gestion)
         $query->with([
+            'programas',
             'asignaciones' => function ($q) use ($activeGestion, $filterUserId) {
                 if ($activeGestion) {
                     $q->where('gestion_id', $activeGestion->id);
