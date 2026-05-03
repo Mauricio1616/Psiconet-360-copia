@@ -30,6 +30,11 @@
                     //     'label' => 'Amigos',
                     //     'color' => 'bg-green-100 text-green-600',
                     // ],
+                    'estudiante.instituciones.index' => [
+                        'icon' => 'fa-building',
+                        'label' => 'Instituciones / Páginas',
+                        'color' => 'bg-teal-100 text-teal-600',
+                    ],
                     'estudiante.buscar' => [
                         'icon' => 'fa-magnifying-glass',
                         'label' => 'Buscar amigos',

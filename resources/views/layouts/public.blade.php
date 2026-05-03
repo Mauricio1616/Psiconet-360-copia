@@ -65,7 +65,7 @@
             </div>
 
             {{-- MENÚ --}}
-            <div class="flex items-center space-x-6 text-sm font-medium text-white">
+            <div class="flex items-center space-x-6 text-sm font-medium text-white gap-3 ">
                 <a wire:navigate href="{{ url('/') }}" class="hover:underline">Inicio</a>
                 <a wire:navigate href="{{ route('memorias') }}" class="hover:underline">Memorias</a>
                 <a wire:navigate href="{{ route('boletines') }}" class="hover:underline">Boletines</a>
@@ -98,7 +98,7 @@
     </main>
 
     {{-- FOOTER --}}
-    <footer class="bg-[#0a2f6b] text-white py-10 mt-20">
+    <footer class="bg-c-pri text-white py-10 mt-20">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
                 <h3 class="font-bold mb-2">PSICONET360</h3>

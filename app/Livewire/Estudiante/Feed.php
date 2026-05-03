@@ -86,8 +86,9 @@ class Feed extends Component
     public function render()
     {
         $posts = $this->readyToLoad
-            ? Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])
+            ? Publicacion::with(['user', 'institucion', 'comentarios.user', 'reacciones.user'])
             ->where('reportadoPost', 0)
+                ->orderBy('is_pinned', 'desc')
                 ->latest()
                 ->simplePaginate($this->perPage)
             : collect();
@@ -105,6 +106,11 @@ class Feed extends Component
     {
         $this->openModal = false;
         $this->contenidoPost = '';
+        $this->imagenPost = null;
+    }
+
+    public function removerImagen()
+    {
         $this->imagenPost = null;
     }
 
@@ -126,7 +132,7 @@ class Feed extends Component
             $messages,
         );
 
-        $imagenPath = null;
+        $imagenesPaths = [];
 
         if ($this->imagenPost) {
             // Crear carpeta si no existe
@@ -139,7 +145,7 @@ class Feed extends Component
             // Crear imagen desde archivo
             $image = imagecreatefromstring(file_get_contents($this->imagenPost->getRealPath()));
 
-            // Si es PNG → convertir a JPG con fondo blanco
+            // Si es PNG -> convertir a JPG con fondo blanco
             if (strtolower($extension) === 'png') {
                 $jpg = imagecreatetruecolor(imagesx($image), imagesy($image));
                 $white = imagecolorallocate($jpg, 255, 255, 255);
@@ -147,7 +153,7 @@ class Feed extends Component
                 imagecopy($jpg, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
                 imagedestroy($image);
                 $image = $jpg;
-                $filename = pathinfo($filename, PATHINFO_FILENAME) . '.jpg'; // cambiar extensión
+                $filename = pathinfo($filename, PATHINFO_FILENAME) . '.jpg';
             }
 
             // Guardar temporalmente
@@ -161,15 +167,13 @@ class Feed extends Component
             // Eliminar temporal
             unlink($tempPath);
 
-            // Guardar ruta relativa (sin /storage)
-            $imagenPath = 'imagenes_posts/' . $filename;
+            $imagenesPaths[] = 'imagenes_posts/' . $filename;
         }
 
-        // Crear publicación
         Publicacion::create([
             'user_id' => auth()->id(),
             'contenidoPost' => $this->contenidoPost,
-            'imagenPost' => $imagenPath,
+            'imagenes' => empty($imagenesPaths) ? null : $imagenesPaths,
         ]);
 
         // Resetear formulario
@@ -177,18 +181,37 @@ class Feed extends Component
         $this->imagenPost = null;
         $this->cerrarModal();
 
-        session()->flash('success', 'Publicación creada exitosamente.');
+        $this->dispatch('alert', [
+            'type' => 'success',
+            'message' => 'Publicación creada exitosamente.',
+        ]);
     }
+
     public function eliminarPost($id)
     {
         $post = Publicacion::findOrFail($id);
-        // Eliminar imagen si existe
-        if ($post->imagenPost) {
-            Storage::disk('uploads')->delete($post->imagenPost);
+        // Eliminar imágenes si existen
+        if (is_array($post->imagenes) && count($post->imagenes) > 0) {
+            foreach ($post->imagenes as $imagen) {
+                Storage::disk('uploads')->delete($imagen);
+            }
         }
         $post->delete();
 
         session()->flash('success', 'Publicación eliminada exitosamente.');
+    }
+
+    public function togglePin($id)
+    {
+        $post = Publicacion::findOrFail($id);
+
+        if ($post->user_id === auth()->id()) {
+            $post->is_pinned = !$post->is_pinned;
+            $post->save();
+
+            $mensaje = $post->is_pinned ? 'Publicación anclada.' : 'Publicación desanclada.';
+            session()->flash('success', $mensaje);
+        }
     }
 
     // COMENTARIOS---------------------------------

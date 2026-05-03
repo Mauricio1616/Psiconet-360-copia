@@ -27,12 +27,7 @@
 
         <p class="text-gray-700 mb-4">{{ $post->contenidoPost }}</p>
 
-        @if ($post->imagenPost)
-            <div class="w-full aspect-square rounded-lg overflow-hidden mb-4">
-                <img src="{{ asset('storage/' . $post->imagenPost) }}" class="w-full h-full object-cover"
-                    alt="Imagen del post">
-            </div>
-        @endif
+        <x-post-images :imagenes="$post->imagenes" />
 
         <div class="flex justify-around items-center py-4 bg-white border-t border-gray-200 rounded-b-lg">
             <!-- Me gusta -->

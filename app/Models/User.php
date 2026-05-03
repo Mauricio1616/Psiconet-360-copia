@@ -82,12 +82,17 @@ class User extends Authenticatable
     {
         return $this->hasMany(Inscripcion::class);
     }
+    // instituciones que el usuario ha creado
+    public function institucionesPropias()
+    {
+        return $this->hasMany(Institucion::class, 'user_id');
+    }
 
-
-
-
-
-
+    // instituciones que el usuario sigue
+    public function institucionesSeguidas()
+    {
+        return $this->belongsToMany(Institucion::class, 'institucion_user');
+    }
 
     protected $hidden = [
         'password',

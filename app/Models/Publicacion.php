@@ -14,11 +14,20 @@ class Publicacion extends Model
     use SoftDeletes;
     use HasFactory;
     protected $table = 'publicacions';
-    protected $fillable = ['user_id', 'contenidoPost', 'imagenPost', 'estadoPost', 'reportadoPost', 'descripcionReportePost', 'slug'];
+    protected $fillable = ['user_id', 'institucion_id', 'contenidoPost', 'imagenes', 'estadoPost', 'reportadoPost', 'descripcionReportePost', 'slug', 'is_pinned'];
+
+    protected $casts = [
+        'imagenes' => 'array',
+    ];
     //RELACION CON USER
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+    // RELACION CON INSTITUCION
+    public function institucion()
+    {
+        return $this->belongsTo(Institucion::class);
     }
     // Comentarios polimórficos
     public function comentarios()

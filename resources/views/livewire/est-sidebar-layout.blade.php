@@ -26,6 +26,7 @@
         'estudiante.encuestas' => ['icon' => 'fa-poll', 'label' => 'Encuestas'],
         'estudiante.herramienta' => ['icon' => 'fa-solid fa-layer-group', 'label' => 'Herramientas'],
         'estudiante.programa' => ['icon' => 'fa-solid fa-layer-group', 'label' => 'Gestión Academica'],
+        'estudiante.instituciones.index' => ['icon' => 'fa-solid fa-layer-group', 'label' => 'Instituciones'],
         
     ] as $ruta => $info)
                 @if ($ruta === 'admin.panel')

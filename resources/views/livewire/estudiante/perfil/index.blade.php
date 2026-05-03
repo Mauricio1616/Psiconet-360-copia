@@ -2,220 +2,273 @@
 
     @include('components.alert')
     @include('livewire.estudiante.perfil.comentario')
+    @include('livewire.estudiante.feed.delete')
 
-    <div class="w-full mt-10">
+    <div class="w-full mt-4 sm:mt-10">
 
-        {{-- TARJETA DE PERFIL AMPLIA --}}
-        <div class="bg-white rounded-2xl shadow-lg overflow-hidden relative w-full">
+        {{-- TARJETA DE PERFIL AMPLIA (HEADER) --}}
+        <div class="bg-white rounded-b-2xl sm:rounded-2xl shadow-sm border sm:border-gray-200 overflow-hidden relative w-full mb-6">
 
             {{-- PORTADA --}}
-            <div class="h-60 w-full relative">
+            <div class="h-48 sm:h-80 w-full relative bg-gray-200">
                 <img src="https://i.ibb.co/Y7ZJxHQM/portada.png" alt="Portada" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/50"></div>
-            </div>
-            {{-- FOTO PERFIL --}}
-            <div
-                class="relative z-10 -mt-16 mx-auto w-32 h-32 sm:w-28 sm:h-28 rounded-full overflow-hidden border-4 border-white shadow-2xl">
-
-                {{-- Imagen --}}
-                @if ($profile_photo)
-                    <img src="{{ $profile_photo->temporaryUrl() }}" alt="Foto perfil" class="w-full h-full object-cover">
-                @elseif(Auth::user()->profile_photo_path)
-                    <img src="{{ asset('storage/' . Auth::user()->profile_photo_path) }}" alt="Foto perfil"
-                        class="w-full h-full object-cover">
-                @else
-                    <img src="https://i.ibb.co/WNXVHhT9/perfil1.png" alt="Perfil" class="w-full h-full object-cover">
-                @endif
-
-                {{-- Botón de cámara dentro del círculo --}}
-                @if ($editMode)
-                    <label for="profile_photo"
-                        class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/50 cursor-pointer rounded-full transition">
-                        <i class="fas fa-camera text-white text-xl"></i>
-                    </label>
-                    <input id="profile_photo" type="file" class="hidden" wire:model="profile_photo" accept="image/*">
-                @endif
-
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/30"></div>
             </div>
 
+            {{-- PERFIL INFO --}}
+            <div class="px-4 sm:px-8 pb-6">
+                <div class="flex flex-col sm:flex-row sm:items-end -mt-16 sm:-mt-20 mb-4 gap-4">
+                    {{-- FOTO PERFIL --}}
+                    <div class="relative inline-block mx-auto sm:mx-0">
+                        <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-white shadow-md bg-white">
+                            @if ($profile_photo)
+                                <img src="{{ $profile_photo->temporaryUrl() }}" alt="Foto perfil" class="w-full h-full object-cover">
+                            @elseif(Auth::user()->profile_photo_path)
+                                <img src="{{ asset('storage/' . Auth::user()->profile_photo_path) }}" alt="Foto perfil" class="w-full h-full object-cover">
+                            @else
+                                <img src="https://i.ibb.co/WNXVHhT9/perfil1.png" alt="Perfil" class="w-full h-full object-cover">
+                            @endif
 
-            {{-- BOTÓN EDITAR --}}
-            <button wire:click="$toggle('editMode')"
-                class="absolute top-4 right-4
-                   bg-indigo-600 text-white
-                   px-4 py-2 rounded-lg shadow
-                   hover:bg-indigo-700 transition
-                   text-sm sm:text-xs">
-                {{ $editMode ? 'Cancelar' : 'Editar' }}
-            </button>
-
-            {{-- CONTENIDO PERFIL --}}
-            <div class="pt-20 pb-6 px-4 sm:px-6">
-
-                {{-- NOMBRE --}}
-                <div class="text-center mb-6">
-                    {{-- Modo lectura --}}
-                    <h2 class="text-2xl font-bold text-gray-800 truncate {{ $editMode ? 'hidden' : '' }}">
-                        {{ Auth::user()->name }} {{ Auth::user()->apellido }}
-                    </h2>
-
-                    {{-- Modo edición --}}
-                    <div
-                        class="{{ $editMode ? '' : 'hidden' }}
-                        flex flex-col sm:flex-row justify-center gap-2">
-                        <input type="text" wire:model.defer="name"
-                            class="border rounded-xl px-3 py-1
-                              focus:ring-indigo-500 focus:border-indigo-500
-                              w-full sm:w-auto"
-                            readonly disabled>
-                        <input type="text" wire:model.defer="apellido"
-                            class="border rounded-xl px-3 py-1
-                              focus:ring-indigo-500 focus:border-indigo-500
-                              w-full sm:w-auto"
-                            readonly disabled>
-                    </div>
-                </div>
-
-                {{-- DATOS --}}
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-gray-700">
-
-                    {{-- Email --}}
-                    <div>
-                        <span class="font-semibold">Email:</span>
-                        <span class="ml-1 {{ $editMode ? 'hidden' : '' }} truncate">
-                            {{ Auth::user()->email }}
-                        </span>
-                        <input type="email" wire:model.defer="email"
-                            class="{{ $editMode ? '' : 'hidden' }}
-                              w-full border rounded-xl px-3 py-1
-                              focus:ring-indigo-500 focus:border-indigo-500">
+                            @if ($editMode)
+                                <label for="profile_photo" class="absolute inset-0 flex items-center justify-center bg-black/40 hover:bg-black/60 cursor-pointer rounded-full transition z-10">
+                                    <i class="fas fa-camera text-white text-2xl"></i>
+                                </label>
+                                <input id="profile_photo" type="file" class="hidden" wire:model="profile_photo" accept="image/*">
+                            @endif
+                        </div>
                     </div>
 
-                    {{-- Whatsapp --}}
-                    <div>
-                        <span class="font-semibold">Whatsapp:</span>
-                        <span class="ml-1 {{ $editMode ? 'hidden' : '' }}">
-                            {{ Auth::user()->numWhatsapp }}
-                        </span>
-                        <input type="text" wire:model.defer="numWhatsapp"
-                            class="{{ $editMode ? '' : 'hidden' }}
-                              w-full border rounded-xl px-3 py-1
-                              focus:ring-indigo-500 focus:border-indigo-500">
+                    {{-- INFO PRINCIPAL Y BOTÓN EDITAR --}}
+                    <div class="flex-1 flex flex-col sm:flex-row justify-between items-center sm:items-end pb-2">
+                        <div class="text-center sm:text-left mb-4 sm:mb-0">
+                            @if(!$editMode)
+                                <h1 class="text-3xl font-bold text-gray-900">{{ Auth::user()->name }} {{ Auth::user()->apellido }}</h1>
+                                <p class="text-[15px] font-medium text-gray-500 mt-1">Estudiante</p>
+                            @else
+                                <div class="flex flex-col sm:flex-row gap-2 mt-2">
+                                    <input type="text" wire:model.defer="name" class="border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500 w-full sm:w-auto text-lg font-semibold" placeholder="Nombre">
+                                    <input type="text" wire:model.defer="apellido" class="border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500 w-full sm:w-auto text-lg font-semibold" placeholder="Apellido">
+                                </div>
+                            @endif
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button wire:click="$toggle('editMode')" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold px-4 py-2 rounded-lg transition flex items-center gap-2">
+                                @if($editMode)
+                                    <i class="fa-solid fa-times"></i> Cancelar
+                                @else
+                                    <i class="fa-solid fa-pen"></i> Editar perfil
+                                @endif
+                            </button>
+                            @if($editMode)
+                            <button wire:click="save" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg transition flex items-center gap-2 shadow-sm">
+                                <i class="fa-solid fa-save"></i> Guardar
+                            </button>
+                            @endif
+                        </div>
                     </div>
-
-                    {{-- Registro Universitario --}}
-                    <div>
-                        <span class="font-semibold">Registro Universitario:</span>
-                        <span class="ml-1 {{ $editMode ? 'hidden' : '' }}">
-                            {{ Auth::user()->registroUniversitario }}
-                        </span>
-                        <input type="text" wire:model.defer="registroUniversitario"
-                            class="{{ $editMode ? '' : 'hidden' }}
-                              w-full border rounded-xl px-3 py-1
-                              bg-gray-100 cursor-not-allowed"
-                            readonly disabled>
-                    </div>
-
-                    {{-- Número de CI --}}
-                    <div class="sm:col-span-2 lg:col-span-1">
-                        <span class="font-semibold">Número de CI:</span>
-                        <span class="ml-1 {{ $editMode ? 'hidden' : '' }}">
-                            {{ Auth::user()->numeroCi }}
-                        </span>
-                        <input type="text" wire:model.defer="numeroCi"
-                            class="{{ $editMode ? '' : 'hidden' }}
-                              w-full border rounded-xl px-3 py-1
-                              focus:ring-indigo-500 focus:border-indigo-500"
-                            readonly disabled>
-                    </div>
-                </div>
-
-                {{-- BOTÓN GUARDAR --}}
-                <div class="{{ $editMode ? '' : 'hidden' }} text-center mt-6">
-                    <button wire:click="save"
-                        class="bg-indigo-600 text-white
-                           px-6 py-2 rounded-full
-                           hover:bg-indigo-700 transition
-                           font-semibold shadow-md
-                           text-sm sm:text-base">
-                        Guardar cambios
-                    </button>
                 </div>
             </div>
         </div>
 
-        {{-- PUBLICACIONES --}}
-        <div class="mt-5 space-y-3 sm:px-0 ">
-            <h3 class="text-xl font-bold text-indigo-800 mb-4">Mis publicaciones</h3>
-
-            @if ($publicaciones->count())
-                @foreach ($publicaciones as $publicacion)
-                    <div class="max-w-xl mx-auto bg-white sm:rounded-2xl shadow-md p-4 flex flex-col space-y-3">
-                        <!-- Cabecera: perfil -->
-                        <div class="flex items-center space-x-3 sm:space-x-4">
-                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden">
-                                @if ($publicacion->user->profile_photo_path)
-                                    <img src="{{ asset('storage/' . $publicacion->user->profile_photo_path) }}"
-                                        alt="Foto de perfil" class="w-full h-full object-cover">
+        {{-- CONTENIDO PERFIL (2 COLUMNAS) --}}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            {{-- COLUMNA IZQUIERDA: Detalles --}}
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+                    <h2 class="text-xl font-bold text-gray-900 mb-4">Detalles</h2>
+                    
+                    <div class="space-y-4 text-[15px] text-gray-700">
+                        {{-- Email --}}
+                        <div class="flex flex-col">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-envelope text-gray-400 text-xl w-6 text-center"></i>
+                                @if(!$editMode)
+                                    <span class="break-all">{{ Auth::user()->email }}</span>
                                 @else
-                                    <img src="https://i.pravatar.cc/150?u={{ $publicacion->user->id }}"
-                                        alt="Foto de perfil" class="w-full h-full object-cover">
+                                    <input type="email" wire:model.defer="email" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500">
                                 @endif
                             </div>
-                            <div class="truncate">
-                                <p class="font-semibold truncate">{{ $publicacion->user->name }}</p>
-                                <p class="text-xs text-gray-500">{{ $publicacion->created_at->diffForHumans() }}</p>
+                        </div>
+
+                        {{-- Whatsapp --}}
+                        <div class="flex flex-col">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-brands fa-whatsapp text-gray-400 text-xl w-6 text-center"></i>
+                                @if(!$editMode)
+                                    <span>{{ Auth::user()->numWhatsapp ?: 'No especificado' }}</span>
+                                @else
+                                    <input type="text" wire:model.defer="numWhatsapp" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500">
+                                @endif
                             </div>
                         </div>
 
-                        <!-- Contenido -->
-                        <p class="text-gray-700 break-words">{{ $publicacion->contenidoPost }}</p>
-
-                        <!-- Imagen cuadrada 1:1 -->
-                        @if ($publicacion->imagenPost)
-                            <div class="w-full aspect-square rounded-lg overflow-hidden">
-                                <img src="{{ asset('storage/' . $publicacion->imagenPost) }}"
-                                    class="w-full h-full object-cover">
+                        {{-- Registro Universitario --}}
+                        <div class="flex flex-col">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-id-card text-gray-400 text-xl w-6 text-center"></i>
+                                @if(!$editMode)
+                                    <span>Registro: {{ Auth::user()->registroUniversitario ?: 'No especificado' }}</span>
+                                @else
+                                    <input type="text" wire:model.defer="registroUniversitario" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 bg-gray-100 cursor-not-allowed" readonly disabled>
+                                @endif
                             </div>
-                        @endif
-
-                          <div
-                            class="flex justify-around items-center py-4 bg-white border-t border-gray-200 rounded-b-lg">
-                            <!-- Me gusta -->
-                            <button wire:click="reaccionar({{ $publicacion->id }}, 'like')"
-                                class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3
-                                    {{ $publicacion->reacciones->where('tipo', 'like')->where('user_id', auth()->id())->count()? 'text-red-500 font-bold': '' }}">
-                                <i class="fa-solid fa-heart fa-lg"></i>
-                                <span class="text-base">{{ $publicacion->reacciones->where('tipo', 'like')->count() }} Me
-                                    gusta</span>
-                            </button>
-
-                            <!-- Comentar -->
-                            <button wire:click="abrirModalComentario({{ $publicacion->id }})"
-                                class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3
-                                   {{ $publicacion->reacciones->where('tipo', 'comment')->where('user_id', auth()->id())->count()? 'text-blue-500 font-bold': '' }}">
-                                <i class="fa-solid fa-comment fa-lg"></i>
-                                <span
-                                    class="text-base">{{ $publicacion->comentarios->where('contenido', '!=', null)->count() }}
-                                    Comentar</span>
-                            </button>
-
-                            <!-- Reportar -->
-                            <button wire:click="reportar({{ $publicacion->id }})"
-                                class="flex-1 flex justify-center items-center space-x-2 text-gray-600 hover:text-c-pri text-lg py-3">
-                                <i class="fa-solid fa-flag fa-lg"></i>
-                                <span class="text-base">Reportar</span>
-                            </button>
                         </div>
 
+                        {{-- Número de CI --}}
+                        <div class="flex flex-col">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-address-card text-gray-400 text-xl w-6 text-center"></i>
+                                @if(!$editMode)
+                                    <span>CI: {{ Auth::user()->numeroCi ?: 'No especificado' }}</span>
+                                @else
+                                    <input type="text" wire:model.defer="numeroCi" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 bg-gray-100 cursor-not-allowed" readonly disabled>
+                                @endif
+                            </div>
+                        </div>
                     </div>
-                @endforeach
-            @else
-                <div class="bg-white rounded-2xl shadow-md p-4 text-center">
-                    <p class="text-gray-500">Aún no has realizado ninguna publicación.</p>
                 </div>
-            @endif
-        </div>
+            </div>
 
+            {{-- COLUMNA DERECHA: Publicaciones --}}
+            <div class="lg:col-span-2 space-y-4">
+                
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-4 flex items-center justify-between">
+                    <h3 class="text-xl font-bold text-gray-900">Publicaciones</h3>
+                </div>
+
+                @if ($publicaciones->count())
+                    @foreach ($publicaciones as $publicacion)
+                        <!-- Unified Facebook-like Card -->
+                        <div class="bg-white sm:rounded-xl shadow-sm sm:border sm:border-gray-200 mb-4 overflow-hidden relative">
+                            {{-- Opciones (solo dueño) --}}
+                            @auth
+                                @if ($publicacion->user_id === auth()->id())
+                                    <div x-data="{ open: false }" @click.outside="open = false" class="absolute top-4 right-4 z-10">
+                                        <button @click="open = !open" class="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 transition">
+                                            <i class="fa-solid fa-ellipsis"></i>
+                                        </button>
+                                        <div x-show="open" x-transition style="display: none;" class="absolute right-0 mt-1 w-40 bg-white border border-gray-200 rounded-lg shadow-lg">
+                                            <button wire:click="togglePin({{ $publicacion->id }})" class="block w-full text-left text-sm text-gray-700 px-4 py-2 hover:bg-gray-50 rounded-t-lg font-medium">
+                                                <i class="fa-solid fa-thumbtack mr-2"></i> 
+                                                {{ $publicacion->is_pinned ? 'Desanclar' : 'Anclar publicación' }}
+                                            </button>
+                                            <button @click="$dispatch('confirm-delete', { id: {{ $publicacion->id }} })" class="block w-full text-left text-sm text-red-600 px-4 py-2 hover:bg-red-50 rounded-b-lg font-medium border-t border-gray-100">
+                                                <i class="fa-solid fa-trash mr-2"></i> Eliminar
+                                            </button>
+                                        </div>
+                                    </div>
+                                @endif
+                            @endauth
+
+                            {{-- Header --}}
+                            <div class="px-4 pt-4 pb-2 flex items-center space-x-3">
+                                {{-- Avatar --}}
+                                <div class="h-10 w-10 rounded-full overflow-hidden bg-gray-100 flex-shrink-0 border border-gray-200">
+                                    @if ($publicacion->institucion)
+                                        @if ($publicacion->institucion->profile_photo_path)
+                                            <img src="{{ asset('storage/' . $publicacion->institucion->profile_photo_path) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <div class="w-full h-full flex items-center justify-center bg-indigo-100 text-indigo-500 font-bold">
+                                                {{ strtoupper(substr($publicacion->institucion->nombre, 0, 1)) }}
+                                            </div>
+                                        @endif
+                                    @else
+                                        @if ($publicacion->user->profile_photo_path)
+                                            <img src="{{ asset('storage/' . $publicacion->user->profile_photo_path) }}" class="w-full h-full object-cover">
+                                        @else
+                                            <div class="w-full h-full flex items-center justify-center bg-gray-200 text-gray-600 font-bold">
+                                                {{ strtoupper(substr($publicacion->user->name ?? 'A', 0, 1)) }}
+                                            </div>
+                                        @endif
+                                    @endif
+                                </div>
+
+                                {{-- Info --}}
+                                <div class="flex flex-col">
+                                    <a href="#" class="text-[15px] font-semibold text-gray-900 hover:underline">
+                                        @if ($publicacion->institucion)
+                                            {{ $publicacion->institucion->nombre }}
+                                        @else
+                                            {{ $publicacion->user->name }} {{ $publicacion->user->apellido }}
+                                        @endif
+                                    </a>
+                                    <div class="flex items-center text-[13px] text-gray-500">
+                                        <span class="hover:underline cursor-pointer">{{ $publicacion->created_at->diffForHumans() }}</span>
+                                        <span class="mx-1">&middot;</span>
+                                        <i class="fa-solid fa-earth-americas text-[11px]"></i>
+                                        @if($publicacion->is_pinned)
+                                            <span class="mx-1">&middot;</span>
+                                            <i class="fa-solid fa-thumbtack text-[11px] text-gray-500" title="Publicación anclada"></i>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- Contenido --}}
+                            @if($publicacion->contenidoPost)
+                                <div class="px-4 pb-3 text-[15px] text-gray-800 whitespace-pre-line break-words">
+                                    {!! preg_replace(
+                                        '/(https?:\/\/[^\s]+)/',
+                                        '<a href="$1" target="_blank" class="text-blue-600 hover:underline">$1</a>',
+                                        e($publicacion->contenidoPost),
+                                    ) !!}
+                                </div>
+                            @endif
+
+                            {{-- Imágenes --}}
+                            <div wire:click="abrirModalComentario({{ $publicacion->id }})">
+                                <x-post-images :imagenes="$publicacion->imagenes" />
+                            </div>
+
+                            {{-- Footer Stats --}}
+                            <div class="px-4 py-2.5 mx-4 flex items-center justify-between text-gray-500 text-[14px] border-b border-gray-200">
+                                <div class="flex items-center space-x-1.5 cursor-pointer hover:underline">
+                                    <div class="bg-red-500 rounded-full flex items-center justify-center w-5 h-5">
+                                        <i class="fa-solid fa-heart text-white text-[10px]"></i>
+                                    </div>
+                                    <span>{{ $publicacion->reacciones->where('tipo', 'like')->count() }}</span>
+                                </div>
+                                <div class="flex space-x-3">
+                                    <span class="hover:underline cursor-pointer" wire:click="abrirModalComentario({{ $publicacion->id }})">
+                                        {{ $publicacion->comentarios->where('contenido', '!=', null)->count() }} comentarios
+                                    </span>
+                                </div>
+                            </div>
+
+                            {{-- Action Buttons --}}
+                            <div class="px-2 py-1 flex items-center justify-between">
+                                <button wire:click="reaccionar({{ $publicacion->id }}, 'like')"
+                                    class="flex-1 flex items-center justify-center space-x-2 py-2 mx-1 text-gray-600 hover:bg-gray-100 rounded-md font-semibold text-[15px] transition
+                                    {{ $publicacion->reacciones->contains(fn($r) => $r->tipo === 'like' && $r->user_id === auth()->id()) ? 'text-red-500' : '' }}">
+                                    <i class="fa-{{ $publicacion->reacciones->contains(fn($r) => $r->tipo === 'like' && $r->user_id === auth()->id()) ? 'solid' : 'regular' }} fa-heart text-[20px]"></i>
+                                    <span>Me encanta</span>
+                                </button>
+
+                                <button wire:click="abrirModalComentario({{ $publicacion->id }})"
+                                    class="flex-1 flex items-center justify-center space-x-2 py-2 mx-1 text-gray-600 hover:bg-gray-100 rounded-md font-semibold text-[15px] transition">
+                                    <i class="fa-regular fa-comment text-[20px]"></i>
+                                    <span>Comentar</span>
+                                </button>
+
+                                <button @click="$dispatch('abrir-reporte', { id: {{ $publicacion->id }} })"
+                                    class="flex-1 flex items-center justify-center space-x-2 py-2 mx-1 text-gray-600 hover:bg-gray-100 rounded-md font-semibold text-[15px] transition">
+                                    <i class="fa-regular fa-flag text-[20px]"></i>
+                                    <span>Reportar</span>
+                                </button>
+                            </div>
+                        </div>
+                    @endforeach
+                @else
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 text-center">
+                        <i class="fa-solid fa-images text-gray-300 text-4xl mb-3"></i>
+                        <h3 class="text-lg font-bold text-gray-900 mb-1">Sin publicaciones</h3>
+                        <p class="text-gray-500">Aún no has realizado ninguna publicación.</p>
+                    </div>
+                @endif
+            </div>
+
+        </div>
     </div>
 </div>

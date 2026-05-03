@@ -29,38 +29,34 @@
 
                 <!-- Subir imagen -->
                 <div>
-                    <label class="block text-gray-600">Imagen (opcional)</label>
+                    <label class="block text-gray-600 text-sm font-medium">Imagen (opcional)</label>
 
                     <!-- Botón custom para subir -->
-                    <div class="border-2 border-dashed border-gray-300 rounded-md p-1 text-center cursor-pointer hover:bg-gray-50 transition relative"
+                    <div class="mt-1 border-2 border-dashed border-gray-300 rounded-xl p-4 text-center cursor-pointer hover:bg-gray-50 transition relative group"
                         @click="$refs.imagenInput.click()">
-                        <i class="fa-solid fa-image text-2xl text-c-pri mb-1"></i>
-                        <p class="text-xs text-gray-500">Subir imagen</p>
+                        <div class="flex flex-col items-center">
+                            <i class="fa-solid fa-image text-4xl text-c-pri mb-2 group-hover:scale-110 transition-transform"></i>
+                            <p class="text-sm text-gray-500">Seleccionar imagen</p>
+                        </div>
                         <input type="file" wire:model="imagenPost" accept="image/*" x-ref="imagenInput"
                             class="hidden @error('imagenPost') border-red-500 @enderror">
                         @error('imagenPost')
-                            <span class="text-red-500 text-xs">{{ $message }}</span>
+                            <span class="text-red-500 text-xs block mt-1">{{ $message }}</span>
                         @enderror
                     </div>
 
                     <!-- Vista previa usando Livewire -->
                     @if ($imagenPost)
-                        <div class="mt-4 relative w-32 h-32 mx-auto group">
-                            <!-- Imagen de vista previa 1:1 -->
-                            <img src="{{ $imagenPost->temporaryUrl() }}" alt="Vista previa"
-                                class="w-full h-full object-cover rounded-lg shadow-md transition-transform duration-300 group-hover:scale-105">
-
-                            <!-- Overlay y botón para quitar imagen -->
-                            <div
-                                class="absolute inset-0 bg-black bg-opacity-20 flex items-start justify-end p-1 opacity-0 group-hover:opacity-100 rounded-lg transition-opacity duration-300">
-                                <button type="button" wire:click="$set('imagenPost', null)"
-                                    class="bg-red-600 hover:bg-red-700 text-white rounded-full px-2 py-1 text-xs shadow-md transition">
-                                    ✕
+                        <div class="mt-4 relative w-full aspect-video group">
+                            <img src="{{ $imagenPost->temporaryUrl() }}" alt="Vista previa" class="w-full h-full object-cover rounded-xl shadow-md">
+                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 rounded-xl transition-opacity">
+                                <button type="button" wire:click="removerImagen" class="bg-red-500 hover:bg-red-600 text-white rounded-full px-4 py-2 flex items-center space-x-2 shadow-lg transition">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                    <span class="text-sm font-bold">Quitar imagen</span>
                                 </button>
                             </div>
                         </div>
                     @endif
-
                 </div>
 
                 <!-- Botón publicar -->

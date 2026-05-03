@@ -75,8 +75,13 @@ Route::middleware([
     Route::get('/memorias', Memoria::class)->name('memorias');
     Route::get('/boletines', Boletin::class)->name('boletines');
     Route::get('/programa', Programa::class)->name('programa');
-});
 
+    // Instituciones
+    Route::get('/instituciones', \App\Livewire\Institucion\Index::class)->name('instituciones.index');
+    Route::get('/instituciones/crear', \App\Livewire\Institucion\Create::class)->name('instituciones.create');
+    Route::get('/instituciones/{slug}/editar', \App\Livewire\Institucion\Edit::class)->name('instituciones.edit');
+    Route::get('/instituciones/{slug}', \App\Livewire\Institucion\Show::class)->name('instituciones.show');
+});
 
 // ADMIN - USUARIOS ADMINISTRADOR
 Route::middleware([
