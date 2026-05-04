@@ -74,9 +74,9 @@
                 // revistas cientificas
                 [
                     'icon' => 'fa-solid fa-book',
-                    'route' => 'admin.revistas-cientificas',
+                    'route' => 'admin.revistas',
                     'label' => 'Revistas Científicas',
-                    // 'permiso' => 'ruta-revista-cientifica-administrador',
+                    'permiso' => 'ruta-revistas-administrador',
                 ],
 
                 [
