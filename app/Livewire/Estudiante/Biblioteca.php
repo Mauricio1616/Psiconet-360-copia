@@ -5,10 +5,13 @@ namespace App\Livewire\Estudiante;
 use Livewire\Component;
 use App\Models\Libro as modelLibro;
 use Livewire\WithFileUploads;
+use Livewire\WithPagination;
 
 class Biblioteca extends Component
 {
     use WithFileUploads;
+    use WithPagination;
+
     public bool $openModal = false;
     public ?modelLibro $libroSeleccionado = null;
 
@@ -16,9 +19,6 @@ class Biblioteca extends Component
     public bool $mostrarLector  = false;
 
     public string $search = '';
-    public $librosFiltrados; // Variable para almacenar resultados de búsqueda
-    public $areaLibros;
-    public $asignaturaLibros;
     public $selectedAsignatura = '';
     public $selectedArea = '';
 
@@ -27,51 +27,83 @@ class Biblioteca extends Component
     public $categorias = [
         'Psicología',
         'Otro',
+    ];
 
+    protected $queryString = [
+        'search' => ['except' => ''],
     ];
 
     public function mount()
     {
-        $this->asignaturaLibros = modelLibro::select('asignaturaLibro')->distinct()->get();
-        $this->areaLibros = modelLibro::select('areaLibro')->distinct()->get();
-
-        // Inicialmente mostrar solo los libros publicados
-        $this->librosFiltrados = modelLibro::with('user')
-            ->where('estadoLibro', 'publicado')
-            ->orderBy('created_at', 'desc')
-            ->get();
-    }
-    public function filtrarLibros()
-    {
-        // No reiniciamos ningún select, solo filtramos los libros publicados
-        $this->librosFiltrados = modelLibro::query()
-            ->where('estadoLibro', 'publicado')
-            ->when($this->selectedArea, fn($q) => $q->where('areaLibro', $this->selectedArea))
-            ->when($this->selectedAsignatura, fn($q) => $q->where('asignaturaLibro', $this->selectedAsignatura))
-            ->orderByDesc('created_at')
-            ->get();
-        $this->cargarSelect();
-    }
-    public function cargarSelect()
-    {
-        $this->asignaturaLibros = modelLibro::select('asignaturaLibro')->distinct()->get();
-        $this->areaLibros = modelLibro::select('areaLibro')->distinct()->get();
+        // Si hay un término de búsqueda, verificar si es un slug exacto para abrir el modal
+        if ($this->search) {
+            $libro = modelLibro::where('slug', $this->search)->first();
+            if ($libro) {
+                $this->abrirModal($libro->id);
+            }
+        }
     }
 
+    public function updatingSearch()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingSelectedArea()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingSelectedAsignatura()
+    {
+        $this->resetPage();
+    }
+
+    public function compartir($slug)
+    {
+        $url = route('estudiante.biblioteca', ['search' => $slug]);
+        $this->dispatch('copiarEnlace', $url);
+    }
 
     public function render()
     {
-        return view('livewire.estudiante.biblioteca.index', [
-            'libros' => $this->librosFiltrados,
-            'areaLibros' => $this->areaLibros,
-            'asignaturaLibros' => $this->asignaturaLibros,
+        $query = modelLibro::query()
+            ->where('estadoLibro', 'publicado')
+            ->when($this->search, function ($q) {
+                $q->where(function ($sq) {
+                    $sq->where('tituloLibro', 'like', '%' . $this->search . '%')
+                        ->orWhere('autorLibro', 'like', '%' . $this->search . '%')
+                        ->orWhere('categoriaLibro', 'like', '%' . $this->search . '%')
+                        ->orWhere('descripcionLibro', 'like', '%' . $this->search . '%')
+                        ->orWhere('slug', $this->search);
+                });
+            })
+            ->when($this->selectedArea, fn($q) => $q->where('areaLibro', $this->selectedArea))
+            ->when($this->selectedAsignatura, fn($q) => $q->where('asignaturaLibro', $this->selectedAsignatura))
+            ->orderByDesc('created_at');
 
+        $libros = $query->paginate(15);
+
+        $areaLibros = modelLibro::select('areaLibro')
+            ->where('estadoLibro', 'publicado')
+            ->distinct()
+            ->whereNotNull('areaLibro')
+            ->get();
+
+        $asignaturaLibros = modelLibro::select('asignaturaLibro')
+            ->where('estadoLibro', 'publicado')
+            ->distinct()
+            ->whereNotNull('asignaturaLibro')
+            ->get();
+
+        return view('livewire.estudiante.biblioteca.index', [
+            'libros' => $libros,
+            'areaLibros' => $areaLibros,
+            'asignaturaLibros' => $asignaturaLibros,
         ])
             ->layout('layouts.feed')
-            ->title('Feed - Psiconet 360');
+            ->title('Biblioteca Digital - Psiconet 360');
     }
-
-
 
     public function abrirModal($id)
     {
@@ -97,27 +129,12 @@ class Biblioteca extends Component
         $this->mostrarLector  = true;
     }
 
-    // Nuevo método para buscar al presionar botón
-    public function buscar()
-    {
-        $this->librosFiltrados = modelLibro::with('user')
-            ->where('estadoLibro', 'publicado')
-            ->where(function($query) {
-                $query->where('tituloLibro', 'like', "%{$this->search}%")
-                      ->orWhere('autorLibro', 'like', "%{$this->search}%")
-                      ->orWhere('categoriaLibro', 'like', "%{$this->search}%");
-            })
-            ->orderBy('created_at', 'desc')
-            ->get();
-        $this->cargarSelect();
-    }
     public function resetearSelect()
     {
-        $this->selectedArea = '';
-        $this->selectedAsignatura = '';
-        $this->filtrarLibros();
+        $this->reset(['selectedArea', 'selectedAsignatura', 'search']);
+        $this->resetPage();
     }
-    // subir libro
+
     public function subirLibro()
     {
         $this->validate([
@@ -151,18 +168,10 @@ class Biblioteca extends Component
         session()->flash('success', '📚 Libro registrado correctamente.');
 
         $this->reset([
-            'tituloLibro','autorLibro','categoriaLibro','descripcionLibro',
-            'estadoLibro','archivoLibro','portadaLibro','areaLibro','asignaturaLibro'
+            'tituloLibro', 'autorLibro', 'categoriaLibro', 'descripcionLibro',
+            'estadoLibro', 'archivoLibro', 'portadaLibro', 'areaLibro', 'asignaturaLibro'
         ]);
 
-                // Recargar la lista de libros después de subir uno nuevo (solo publicados)
-        $this->librosFiltrados = modelLibro::with('user')
-            ->where('estadoLibro', 'publicado')
-            ->orderBy('created_at', 'desc')
-            ->get();
-        $this->cargarSelect();
-
-        // Emitir evento para cerrar el modal
         $this->dispatch('cerrar-modal-crear');
     }
 }

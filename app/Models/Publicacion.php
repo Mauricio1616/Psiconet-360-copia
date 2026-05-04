@@ -19,7 +19,17 @@ class Publicacion extends Model
     protected $casts = [
         'imagenes' => 'array',
     ];
-    //RELACION CON USER
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($publicacion) {
+            if (empty($publicacion->slug)) {
+                $publicacion->slug = Str::slug(Str::limit($publicacion->contenidoPost, 50)) . '-' . Str::random(5);
+            }
+        });
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);

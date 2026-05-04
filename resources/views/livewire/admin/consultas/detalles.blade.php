@@ -96,6 +96,16 @@
                             <span class="text-red-500 text-sm">{{ $message }}</span>
                         @enderror
 
+                        <label class="block text-sm font-semibold text-gray-700 mt-3">Adjuntar Documento (Opcional):</label>
+                        <select wire:model="documento_slug"
+                            class="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">Ninguno</option>
+                            @foreach($documentos as $doc)
+                                <option value="{{ $doc->slug }}">{{ $doc->tituloDF }}</option>
+                            @endforeach
+                        </select>
+                        <p class="text-[10px] text-gray-500 mt-1">El estudiante podrá ver el enlace directo al documento.</p>
+
                         <button type="submit"
                             class="w-full mt-2 bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition">
                             Enviar Respuesta

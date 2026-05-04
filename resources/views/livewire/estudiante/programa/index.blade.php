@@ -140,9 +140,9 @@
         @foreach($materiasPorSemestre as $semestre => $grupoMaterias)
             <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
                 {{-- Validar si la clave existe en el array --}}
-                <div class="bg-gradient-to-r from-c-pri to-indigo-600 px-6 py-4">
-                    <h3 class="text-xl font-bold text-black flex items-center">
-                        <span class="text-black px-3 py-1 rounded-lg mr-3 text-sm">
+                <div class="bg-c-pri px-6 py-4">
+                    <h3 class="text-xl font-bold text-white flex items-center">
+                        <span class="text-white px-2 py-1 rounded-lg mr-3 text-sm">
                             {{ $semestre }}°
                         </span>
                         {{ $semestres[$semestre] ?? 'Semestre ' . $semestre }}

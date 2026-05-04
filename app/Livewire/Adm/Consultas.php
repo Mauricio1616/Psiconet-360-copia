@@ -4,6 +4,7 @@ namespace App\Livewire\Adm;
 
 use Livewire\Component;
 use App\Models\Consulta;
+use App\Models\DocumentoFormal;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Notifications\NuevaConsulta;
@@ -11,30 +12,34 @@ use App\Notifications\NuevaConsulta;
 class Consultas extends Component
 {
     // modal
-    public $selectedConsulta = null; // consulta seleccionada para el modal
-    public $openModal = false; // controla la visibilidad del modal
+    public $selectedConsulta = null; 
+    public $openModal = false; 
+    
     // Formulario de respuesta
     public $respuesta = '';
     public $estadoRespuesta = '';
     public $adminResponder = '';
-    public function render()
+    public $documento_slug = '';
 
+    public function render()
     {
         $consultas = Consulta::with('user')
             ->orderByRaw('CASE WHEN "estadoConsulta" = \'pendiente\' THEN 0 ELSE 1 END')
             ->orderBy('created_at', 'desc')
             ->get();
 
+        $documentos = DocumentoFormal::where('estadoDF', 'publicado')->orderBy('tituloDF')->get();
 
-        return view('livewire.admin.consultas.index', ['consultas' => $consultas])
-            ->layout('layouts.admin')
-            ->title('Lista de Consultas - Psiconet 360');
+        return view('livewire.admin.consultas.index', [
+            'consultas' => $consultas,
+            'documentos' => $documentos
+        ])
+        ->layout('layouts.admin')
+        ->title('Lista de Consultas - Psiconet 360');
     }
 
     public function verDetalle($id)
     {
-
-
         $this->selectedConsulta = Consulta::find($id);
         $this->openModal = true;
 
@@ -42,28 +47,29 @@ class Consultas extends Component
         $this->respuesta = $this->selectedConsulta->respuestaConsulta ?? '';
         $this->estadoRespuesta = $this->selectedConsulta->estadoConsulta;
         $this->adminResponder = $this->selectedConsulta->adminResponder;
+        $this->documento_slug = $this->selectedConsulta->documento_slug ?? '';
     }
+
     public function cerrarModal()
     {
         $this->openModal = false;
         $this->selectedConsulta = null;
+        $this->reset(['respuesta', 'estadoRespuesta', 'documento_slug']);
     }
+
     public function responderConsulta()
     {
         // usuario logueado
         $user = Auth::user();
-        $name = $user->name;
-        $apellido = $user->apellido;
-        $apellido = $user->apellido;
-        $nombreCompleto = $name . ' ' . $apellido;
+        $nombreCompleto = $user->name . ' ' . $user->apellido;
 
         $this->validate([
             'respuesta' => 'required|string|max:1000',
             'estadoRespuesta' => 'required|in:atendido,rechazado',
+            'documento_slug' => 'nullable|string',
         ], [
             'respuesta.required' => 'Debe escribir una respuesta.',
             'estadoRespuesta.required' => 'Debe seleccionar un estado.',
-            'estadoRespuesta.in' => 'El estado seleccionado no es válido.',
         ]);
 
         if ($this->selectedConsulta) {
@@ -71,23 +77,13 @@ class Consultas extends Component
                 'respuestaConsulta' => $this->respuesta,
                 'estadoConsulta' => $this->estadoRespuesta,
                 'adminResponder' => $nombreCompleto,
+                'documento_slug' => $this->documento_slug,
             ]);
 
             session()->flash('success', 'Respuesta enviada correctamente ✅');
 
-
-            // enviar notificación únicamente al estudiante que realizó la consulta
+            // enviar notificación al estudiante
             $this->selectedConsulta->user->notify(new NuevaConsulta($this->selectedConsulta));
-            // // enviar notificación al usuario que realizó la consulta
-            // $this->selectedConsulta->user->notify(new NuevaConsulta($this->selectedConsulta));
-
-
-
-
-
-            // Reiniciar los campos del formulario después de enviar
-            $this->reset(['respuesta', 'estadoRespuesta']);
-
 
             $this->cerrarModal();
         }

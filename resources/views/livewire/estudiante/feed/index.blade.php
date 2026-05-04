@@ -21,13 +21,13 @@
     </div>
 
     <!-- Crear publicación -->
-    <div class="max-w-3xl mx-auto sm:px-2 lg:px-2 py-4">
+    <div class="max-w-3xl mx-auto px-0 sm:px-0 lg:px-0 py-2 sm:py-4">
         <button wire:click="abrirModal"
-            class="w-full bg-white shadow rounded-lg p-4 flex items-center space-x-3 hover:shadow-md transition">
-            <div class="h-10 w-10 rounded-full bg-c-pri flex items-center justify-center text-white font-bold">
+            class="w-full bg-white sm:rounded-xl shadow-sm border-y sm:border border-gray-200 p-3 sm:p-4 flex items-center space-x-3 hover:bg-gray-50 transition">
+            <div class="h-10 w-10 rounded-full bg-c-pri flex items-center justify-center text-white font-bold flex-shrink-0">
                 {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
             </div>
-            <span class="text-gray-600">¿Qué estás pensando, {{ Auth::user()->name }}?</span>
+            <span class="text-gray-500 text-[15px] sm:text-base font-medium">¿Qué estás pensando, {{ Auth::user()->name }}?</span>
         </button>
     </div>
 
@@ -37,7 +37,7 @@
             <div class="mt-4 space-y-3">
                 @foreach ($posts as $post)
                     <!-- Unified Facebook-like Card -->
-                    <div class="bg-white sm:rounded-xl shadow-sm sm:border sm:border-gray-200 mb-4 overflow-hidden relative">
+                    <div class="bg-white sm:rounded-xl shadow-sm border-y sm:border border-gray-200 mb-3 sm:mb-4 overflow-hidden relative">
                         {{-- Opciones (solo dueño) --}}
                         @auth
                             @if ($post->user_id === auth()->id())
@@ -134,24 +134,24 @@
                         </div>
 
                         {{-- Action Buttons --}}
-                        <div class="px-2 py-1 flex items-center justify-between">
+                        <div class="px-1 sm:px-2 py-1 flex items-center justify-between border-t sm:border-none border-gray-100">
                             <button wire:click="reaccionar({{ $post->id }}, 'like')"
-                                class="flex-1 flex items-center justify-center space-x-2 py-2 mx-1 text-gray-600 hover:bg-gray-100 rounded-md font-semibold text-[15px] transition
+                                class="flex-1 flex flex-row items-center justify-center gap-1.5 sm:gap-2 py-2 mx-0.5 sm:mx-1 text-gray-600 hover:bg-gray-100 rounded-md font-semibold text-[13px] sm:text-[15px] transition
                                 {{ $post->reacciones->contains(fn($r) => $r->tipo === 'like' && $r->user_id === auth()->id()) ? 'text-red-500' : '' }}">
-                                <i class="fa-{{ $post->reacciones->contains(fn($r) => $r->tipo === 'like' && $r->user_id === auth()->id()) ? 'solid' : 'regular' }} fa-heart text-[20px]"></i>
-                                <span>Me encanta</span>
+                                <i class="fa-{{ $post->reacciones->contains(fn($r) => $r->tipo === 'like' && $r->user_id === auth()->id()) ? 'solid' : 'regular' }} fa-heart text-[18px] sm:text-[20px]"></i>
+                                <span class="hidden xs:inline sm:inline">Me encanta</span>
                             </button>
 
                             <button wire:click="abrirModalComentario({{ $post->id }})"
-                                class="flex-1 flex items-center justify-center space-x-2 py-2 mx-1 text-gray-600 hover:bg-gray-100 rounded-md font-semibold text-[15px] transition">
-                                <i class="fa-regular fa-comment text-[20px]"></i>
-                                <span>Comentar</span>
+                                class="flex-1 flex flex-row items-center justify-center gap-1.5 sm:gap-2 py-2 mx-0.5 sm:mx-1 text-gray-600 hover:bg-gray-100 rounded-md font-semibold text-[13px] sm:text-[15px] transition">
+                                <i class="fa-regular fa-comment text-[18px] sm:text-[20px]"></i>
+                                <span class="hidden xs:inline sm:inline">Comentar</span>
                             </button>
 
                             <button @click="$dispatch('abrir-reporte', { id: {{ $post->id }} })"
-                                class="flex-1 flex items-center justify-center space-x-2 py-2 mx-1 text-gray-600 hover:bg-gray-100 rounded-md font-semibold text-[15px] transition">
-                                <i class="fa-regular fa-flag text-[20px]"></i>
-                                <span>Reportar</span>
+                                class="flex-1 flex flex-row items-center justify-center gap-1.5 sm:gap-2 py-2 mx-0.5 sm:mx-1 text-gray-600 hover:bg-gray-100 rounded-md font-semibold text-[13px] sm:text-[15px] transition">
+                                <i class="fa-regular fa-flag text-[18px] sm:text-[20px]"></i>
+                                <span class="hidden xs:inline sm:inline">Reportar</span>
                             </button>
                         </div>
                     </div>
@@ -179,7 +179,7 @@
             <div class="mt-6 space-y-6">
                 @for ($i = 0; $i < 3; $i++)
                     <!-- Unified Skeleton -->
-                    <div class="bg-white sm:rounded-xl shadow-sm sm:border sm:border-gray-200 mb-4 overflow-hidden relative p-4 animate-pulse">
+                    <div class="bg-white sm:rounded-xl shadow-sm border-y sm:border border-gray-200 mb-3 sm:mb-4 overflow-hidden relative p-4 animate-pulse">
                         <div class="flex items-center space-x-3 mb-4">
                             <div class="h-10 w-10 rounded-full bg-gray-200"></div>
                             <div class="flex-1 space-y-2">

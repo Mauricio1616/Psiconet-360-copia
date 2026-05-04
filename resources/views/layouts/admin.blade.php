@@ -71,6 +71,13 @@
                     'label' => 'Boletines',
                     'permiso' => 'ruta-boletin-administrador',
                 ],
+                // revistas cientificas
+                [
+                    'icon' => 'fa-solid fa-book',
+                    'route' => 'admin.revistas-cientificas',
+                    'label' => 'Revistas Científicas',
+                    // 'permiso' => 'ruta-revista-cientifica-administrador',
+                ],
 
                 [
                     'icon' => 'fa-poll',

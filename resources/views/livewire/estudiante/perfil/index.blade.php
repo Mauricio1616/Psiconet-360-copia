@@ -4,6 +4,17 @@
     @include('livewire.estudiante.perfil.comentario')
     @include('livewire.estudiante.feed.delete')
 
+    @if ($errors->any())
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mt-4">
+            <strong class="font-bold">¡Error de validación!</strong>
+            <ul class="list-disc pl-5 mt-2">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="w-full mt-4 sm:mt-10">
 
         {{-- TARJETA DE PERFIL AMPLIA (HEADER) --}}
@@ -45,9 +56,17 @@
                                 <h1 class="text-3xl font-bold text-gray-900">{{ Auth::user()->name }} {{ Auth::user()->apellido }}</h1>
                                 <p class="text-[15px] font-medium text-gray-500 mt-1">Estudiante</p>
                             @else
-                                <div class="flex flex-col sm:flex-row gap-2 mt-2">
-                                    <input type="text" wire:model.defer="name" class="border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500 w-full sm:w-auto text-lg font-semibold" placeholder="Nombre">
-                                    <input type="text" wire:model.defer="apellido" class="border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500 w-full sm:w-auto text-lg font-semibold" placeholder="Apellido">
+                                <div class="flex flex-col mt-2 w-full gap-2">
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <div class="w-full sm:w-auto">
+                                            <input type="text" wire:model="name" class="border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500 w-full text-lg font-semibold" placeholder="Nombre">
+                                            @error('name') <span class="text-red-500 text-xs block">{{ $message }}</span> @enderror
+                                        </div>
+                                        <div class="w-full sm:w-auto">
+                                            <input type="text" wire:model="apellido" class="border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500 w-full text-lg font-semibold" placeholder="Apellido">
+                                            @error('apellido') <span class="text-red-500 text-xs block">{{ $message }}</span> @enderror
+                                        </div>
+                                    </div>
                                 </div>
                             @endif
                         </div>
@@ -87,7 +106,10 @@
                                 @if(!$editMode)
                                     <span class="break-all">{{ Auth::user()->email }}</span>
                                 @else
-                                    <input type="email" wire:model.defer="email" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <div class="w-full">
+                                        <input type="email" wire:model="email" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500">
+                                        @error('email') <span class="text-red-500 text-xs block">{{ $message }}</span> @enderror
+                                    </div>
                                 @endif
                             </div>
                         </div>
@@ -99,7 +121,10 @@
                                 @if(!$editMode)
                                     <span>{{ Auth::user()->numWhatsapp ?: 'No especificado' }}</span>
                                 @else
-                                    <input type="text" wire:model.defer="numWhatsapp" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <div class="w-full">
+                                        <input type="text" wire:model="numWhatsapp" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500">
+                                        @error('numWhatsapp') <span class="text-red-500 text-xs block">{{ $message }}</span> @enderror
+                                    </div>
                                 @endif
                             </div>
                         </div>
@@ -111,7 +136,7 @@
                                 @if(!$editMode)
                                     <span>Registro: {{ Auth::user()->registroUniversitario ?: 'No especificado' }}</span>
                                 @else
-                                    <input type="text" wire:model.defer="registroUniversitario" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 bg-gray-100 cursor-not-allowed" readonly disabled>
+                                    <input type="text" wire:model="registroUniversitario" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 bg-gray-100 cursor-not-allowed" readonly disabled>
                                 @endif
                             </div>
                         </div>
@@ -123,7 +148,7 @@
                                 @if(!$editMode)
                                     <span>CI: {{ Auth::user()->numeroCi ?: 'No especificado' }}</span>
                                 @else
-                                    <input type="text" wire:model.defer="numeroCi" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 bg-gray-100 cursor-not-allowed" readonly disabled>
+                                    <input type="text" wire:model="numeroCi" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 bg-gray-100 cursor-not-allowed" readonly disabled>
                                 @endif
                             </div>
                         </div>

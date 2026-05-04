@@ -233,16 +233,6 @@ class Feed extends Component
             'comentario' => 'required|string|max:200',
         ]);
 
-        $comentariosCount = $this->selectedPost
-            ->comentarios()
-            ->where('user_id', auth()->id())
-            ->count();
-
-        if ($comentariosCount >= 2) {
-            session()->flash('error', 'Solo puedes comentar 2 veces por publicación.');
-            return;
-        }
-
         $this->selectedPost->comentarios()->create([
             'user_id' => auth()->id(),
             'contenido' => $this->comentario,

@@ -10,7 +10,9 @@
         <div class="w-full h-full md:w-[90%] md:h-[90%] flex flex-col md:flex-row overflow-hidden bg-white md:rounded-xl shadow-2xl">
 
             <!-- Lado izquierdo: Imagen del post o globo de pensamiento -->
-            <div class="w-full md:w-2/3 bg-black flex flex-col items-center justify-center relative p-4">
+            <div class="w-full md:w-2/3 bg-black flex-col items-center justify-center relative shrink-0 
+                {{ (is_array($selectedPost->imagenes) && count($selectedPost->imagenes) > 0) ? 'flex h-[40vh] sm:h-[50vh] md:h-full' : 'hidden md:flex md:h-full' }}">
+                
                 @if (is_array($selectedPost->imagenes) && count($selectedPost->imagenes) > 0)
                     <div x-data="{ activeSlide: 0, totalSlides: {{ count($selectedPost->imagenes) }} }" class="w-full h-full relative flex items-center justify-center overflow-hidden">
                         
@@ -20,30 +22,35 @@
                                  x-transition:enter="transition ease-out duration-300"
                                  x-transition:enter-start="opacity-0 scale-95"
                                  x-transition:enter-end="opacity-100 scale-100"
-                                 class="absolute inset-0 flex items-center justify-center w-full h-full p-4">
-                                <img src="{{ asset('storage/' . $imagen) }}" alt="Imagen" class="object-contain max-w-full max-h-full shadow-lg">
+                                 class="absolute inset-0 flex items-center justify-center w-full h-full p-0 md:p-4">
+                                <img src="{{ asset('storage/' . $imagen) }}" alt="Imagen" class="object-contain w-full h-full shadow-lg">
                             </div>
                         @endforeach
 
                         <!-- Controles (Flechas) si hay más de 1 imagen -->
                         @if (count($selectedPost->imagenes) > 1)
                             <button @click="activeSlide = activeSlide === 0 ? totalSlides - 1 : activeSlide - 1" 
-                                    class="absolute left-2 sm:left-4 bg-white/10 hover:bg-white/30 text-white rounded-full w-10 h-10 flex items-center justify-center transition backdrop-blur-sm z-10">
-                                <i class="fa-solid fa-chevron-left text-lg"></i>
+                                    class="absolute left-2 sm:left-4 bg-black/50 hover:bg-black/70 text-white rounded-full w-8 h-8 md:w-10 md:h-10 flex items-center justify-center transition backdrop-blur-sm z-10">
+                                <i class="fa-solid fa-chevron-left text-sm md:text-lg"></i>
                             </button>
                             
                             <button @click="activeSlide = activeSlide === totalSlides - 1 ? 0 : activeSlide + 1" 
-                                    class="absolute right-2 sm:right-4 bg-white/10 hover:bg-white/30 text-white rounded-full w-10 h-10 flex items-center justify-center transition backdrop-blur-sm z-10">
-                                <i class="fa-solid fa-chevron-right text-lg"></i>
+                                    class="absolute right-2 sm:right-4 bg-black/50 hover:bg-black/70 text-white rounded-full w-8 h-8 md:w-10 md:h-10 flex items-center justify-center transition backdrop-blur-sm z-10">
+                                <i class="fa-solid fa-chevron-right text-sm md:text-lg"></i>
                             </button>
 
                             <!-- Indicadores (Puntos) -->
-                            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 bg-black/30 px-3 py-1.5 rounded-full backdrop-blur-md">
+                            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 bg-black/40 px-3 py-1.5 rounded-full backdrop-blur-md">
                                 @foreach ($selectedPost->imagenes as $index => $imagen)
                                     <button @click="activeSlide = {{ $index }}" 
-                                            :class="{'bg-white w-3': activeSlide === {{ $index }}, 'bg-white/50 w-2': activeSlide !== {{ $index }}}" 
-                                            class="h-2 rounded-full transition-all duration-300"></button>
+                                            :class="{'bg-blue-500 w-3': activeSlide === {{ $index }}, 'bg-white/70 w-1.5': activeSlide !== {{ $index }}}" 
+                                            class="h-1.5 rounded-full transition-all duration-300"></button>
                                 @endforeach
+                            </div>
+                            
+                            <!-- Contador visual (e.g. 1/3) -->
+                            <div class="absolute top-3 right-3 bg-black/60 text-white text-xs px-2 py-1 rounded-full z-10 font-medium">
+                                <span x-text="activeSlide + 1"></span>/{{ count($selectedPost->imagenes) }}
                             </div>
                         @endif
 
@@ -69,9 +76,12 @@
                     </div>
                 </div>
 
-                <!-- Contenido del post (si hay imagen) -->
-                @if (is_array($selectedPost->imagenes) && count($selectedPost->imagenes) > 0 && $selectedPost->contenidoPost)
-                    <div class="p-4 text-[15px] text-gray-800 whitespace-pre-line border-b border-gray-100">
+                <!-- Contenido del post -->
+                @if ($selectedPost->contenidoPost)
+                    @php
+                        $hasImages = is_array($selectedPost->imagenes) && count($selectedPost->imagenes) > 0;
+                    @endphp
+                    <div class="p-4 text-[15px] text-gray-800 whitespace-pre-line border-b border-gray-100 {{ $hasImages ? '' : 'md:hidden' }}">
                         {{ $selectedPost->contenidoPost }}
                     </div>
                 @endif

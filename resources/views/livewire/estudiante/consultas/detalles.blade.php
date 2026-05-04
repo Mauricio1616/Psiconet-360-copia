@@ -82,6 +82,24 @@
                             <span class="text-sm text-gray-600">Esperando Respuesta...</span>
                         </div>
                     @endif
+
+                    @if($selectedConsulta->documento_slug)
+                        <div class="mt-4 p-4 bg-indigo-50 border border-indigo-200 rounded-xl flex items-center justify-between group hover:bg-indigo-100 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-indigo-600 rounded-lg text-white">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-indigo-900 uppercase">Documento Adjunto</p>
+                                    <p class="text-[10px] text-indigo-600">Referencia académica sugerida</p>
+                                </div>
+                            </div>
+                            <a href="{{ route('estudiante.documentos.formales', ['search' => $selectedConsulta->documento_slug]) }}" 
+                               class="px-4 py-2 bg-white text-indigo-600 text-xs font-bold rounded-lg border border-indigo-200 hover:bg-indigo-600 hover:text-white transition-all shadow-sm">
+                                Ver Documento
+                            </a>
+                        </div>
+                    @endif
                 </div>
 
                 {{-- FIRMA --}}

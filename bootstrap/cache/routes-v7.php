@@ -13,7 +13,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::H7THaSXUET40XtNE',
+            '_route' => 'generated::k0MvIPlz2T0obXb8',
           ),
           1 => NULL,
           2 => 
@@ -498,7 +498,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::firWr2QURkwPOPDR',
+            '_route' => 'generated::2Srhy0M7FHO2D7se',
           ),
           1 => NULL,
           2 => 
@@ -518,7 +518,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::IdJGN0LITReWoIgI',
+            '_route' => 'generated::GqAsyX1E8WLR36Nv',
           ),
           1 => NULL,
           2 => 
@@ -557,7 +557,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::VgKlL9hTVVNRnBQX',
+            '_route' => 'generated::1c2z7rhKGLEdvvgp',
           ),
           1 => NULL,
           2 => 
@@ -577,7 +577,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::fgvkOaAkzBQhKE4n',
+            '_route' => 'generated::sk5mt3NlhvPjuo1i',
           ),
           1 => NULL,
           2 => 
@@ -638,6 +638,26 @@ app('router')->setCompiledRoutes(
           0 => 
           array (
             '_route' => 'boletines',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
+      '/revistas-cientificas' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'revistas-cientificas',
           ),
           1 => NULL,
           2 => 
@@ -911,6 +931,26 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
+      '/estudiante/revista' => 
+      array (
+        0 => 
+        array (
+          0 => 
+          array (
+            '_route' => 'estudiante.revista',
+          ),
+          1 => NULL,
+          2 => 
+          array (
+            'GET' => 0,
+            'HEAD' => 1,
+          ),
+          3 => NULL,
+          4 => false,
+          5 => false,
+          6 => NULL,
+        ),
+      ),
       '/estudiante/instituciones' => 
       array (
         0 => 
@@ -1151,13 +1191,13 @@ app('router')->setCompiledRoutes(
           6 => NULL,
         ),
       ),
-      '/admin/revistas' => 
+      '/admin/revistas-cientificas' => 
       array (
         0 => 
         array (
           0 => 
           array (
-            '_route' => 'admin.revistas',
+            '_route' => 'admin.revistas-cientificas',
           ),
           1 => NULL,
           2 => 
@@ -1317,7 +1357,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::bpv2mIDKMHqqJkNp',
+            '_route' => 'generated::U7b56dYYJkgXZxK5',
           ),
           1 => NULL,
           2 => 
@@ -1337,7 +1377,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::aA7QThWG5bANlB2u',
+            '_route' => 'generated::kRmSO4WfdFNt7o8U',
           ),
           1 => NULL,
           2 => 
@@ -1531,7 +1571,7 @@ app('router')->setCompiledRoutes(
   ),
   'attributes' => 
   array (
-    'generated::H7THaSXUET40XtNE' => 
+    'generated::k0MvIPlz2T0obXb8' => 
     array (
       'methods' => 
       array (
@@ -1543,7 +1583,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Aprendible\\StorageLinkRoute\\Http\\Controllers\\StorageLinkController@__invoke',
         'controller' => 'Aprendible\\StorageLinkRoute\\Http\\Controllers\\StorageLinkController',
-        'as' => 'generated::H7THaSXUET40XtNE',
+        'as' => 'generated::k0MvIPlz2T0obXb8',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2560,7 +2600,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::firWr2QURkwPOPDR' => 
+    'generated::2Srhy0M7FHO2D7se' => 
     array (
       'methods' => 
       array (
@@ -2572,7 +2612,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile',
         'controller' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@returnJavaScriptAsFile',
-        'as' => 'generated::firWr2QURkwPOPDR',
+        'as' => 'generated::2Srhy0M7FHO2D7se',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2588,7 +2628,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::IdJGN0LITReWoIgI' => 
+    'generated::GqAsyX1E8WLR36Nv' => 
     array (
       'methods' => 
       array (
@@ -2600,7 +2640,7 @@ app('router')->setCompiledRoutes(
       array (
         'uses' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@maps',
         'controller' => 'Livewire\\Mechanisms\\FrontendAssets\\FrontendAssets@maps',
-        'as' => 'generated::IdJGN0LITReWoIgI',
+        'as' => 'generated::GqAsyX1E8WLR36Nv',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2671,7 +2711,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::VgKlL9hTVVNRnBQX' => 
+    'generated::1c2z7rhKGLEdvvgp' => 
     array (
       'methods' => 
       array (
@@ -2688,13 +2728,13 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:77:"function (\\Illuminate\\Http\\Request $request) {
     return $request->user();
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"000000000000097f0000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009810000000000000000";}}',
         'namespace' => NULL,
         'prefix' => 'api',
         'where' => 
         array (
         ),
-        'as' => 'generated::VgKlL9hTVVNRnBQX',
+        'as' => 'generated::1c2z7rhKGLEdvvgp',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2710,7 +2750,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::fgvkOaAkzBQhKE4n' => 
+    'generated::sk5mt3NlhvPjuo1i' => 
     array (
       'methods' => 
       array (
@@ -2738,8 +2778,8 @@ app('router')->setCompiledRoutes(
                     return response(\\Illuminate\\Support\\Facades\\View::file(\'C:\\\\Users\\\\wild-sis\\\\Documents\\\\MI REPOSITORIO\\\\Psiconet-360\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Configuration\'.\'/../resources/health-up.blade.php\', [
                         \'exception\' => $exception,
                     ]), status: $exception ? 500 : 200);
-                }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"000000000000097d0000000000000000";}}',
-        'as' => 'generated::fgvkOaAkzBQhKE4n',
+                }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"000000000000097f0000000000000000";}}',
+        'as' => 'generated::sk5mt3NlhvPjuo1i',
       ),
       'fallback' => false,
       'defaults' => 
@@ -2851,6 +2891,43 @@ app('router')->setCompiledRoutes(
         array (
         ),
         'as' => 'boletines',
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'revistas-cientificas' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'revistas-cientificas',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+        ),
+        'uses' => 'App\\Livewire\\Public\\RevistaCientifica@__invoke',
+        'controller' => 'App\\Livewire\\Public\\RevistaCientifica',
+        'namespace' => NULL,
+        'prefix' => '',
+        'where' => 
+        array (
+        ),
+        'as' => 'revistas-cientificas',
       ),
       'fallback' => false,
       'defaults' => 
@@ -3366,6 +3443,46 @@ app('router')->setCompiledRoutes(
         'uses' => 'App\\Livewire\\Estudiante\\Programa@__invoke',
         'controller' => 'App\\Livewire\\Estudiante\\Programa',
         'as' => 'estudiante.programa',
+        'namespace' => NULL,
+        'prefix' => '/estudiante',
+        'where' => 
+        array (
+        ),
+      ),
+      'fallback' => false,
+      'defaults' => 
+      array (
+      ),
+      'wheres' => 
+      array (
+      ),
+      'bindingFields' => 
+      array (
+      ),
+      'lockSeconds' => NULL,
+      'waitSeconds' => NULL,
+      'withTrashed' => false,
+    ),
+    'estudiante.revista' => 
+    array (
+      'methods' => 
+      array (
+        0 => 'GET',
+        1 => 'HEAD',
+      ),
+      'uri' => 'estudiante/revista',
+      'action' => 
+      array (
+        'middleware' => 
+        array (
+          0 => 'web',
+          1 => 'auth:sanctum',
+          2 => 'Laravel\\Jetstream\\Http\\Middleware\\AuthenticateSession',
+          3 => 'verified',
+        ),
+        'uses' => 'App\\Livewire\\Estudiante\\RevistaCientifica@__invoke',
+        'controller' => 'App\\Livewire\\Estudiante\\RevistaCientifica',
+        'as' => 'estudiante.revista',
         'namespace' => NULL,
         'prefix' => '/estudiante',
         'where' => 
@@ -3956,14 +4073,14 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'admin.revistas' => 
+    'admin.revistas-cientificas' => 
     array (
       'methods' => 
       array (
         0 => 'GET',
         1 => 'HEAD',
       ),
-      'uri' => 'admin/revistas',
+      'uri' => 'admin/revistas-cientificas',
       'action' => 
       array (
         'middleware' => 
@@ -3974,9 +4091,9 @@ app('router')->setCompiledRoutes(
           3 => 'verified',
           4 => 'role:administrador,administrativo,editor,documentalista',
         ),
-        'uses' => 'App\\Livewire\\Adm\\Revistas@__invoke',
-        'controller' => 'App\\Livewire\\Adm\\Revistas',
-        'as' => 'admin.revistas',
+        'uses' => 'App\\Livewire\\Adm\\RevistaCientifica@__invoke',
+        'controller' => 'App\\Livewire\\Adm\\RevistaCientifica',
+        'as' => 'admin.revistas-cientificas',
         'namespace' => NULL,
         'prefix' => '/admin',
         'where' => 
@@ -4284,7 +4401,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::bpv2mIDKMHqqJkNp' => 
+    'generated::U7b56dYYJkgXZxK5' => 
     array (
       'methods' => 
       array (
@@ -4300,13 +4417,13 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:46:"function () {
     return \\view(\'offline\');
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009820000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009850000000000000000";}}',
         'namespace' => NULL,
         'prefix' => '',
         'where' => 
         array (
         ),
-        'as' => 'generated::bpv2mIDKMHqqJkNp',
+        'as' => 'generated::U7b56dYYJkgXZxK5',
       ),
       'fallback' => false,
       'defaults' => 
@@ -4322,7 +4439,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::aA7QThWG5bANlB2u' => 
+    'generated::kRmSO4WfdFNt7o8U' => 
     array (
       'methods' => 
       array (
@@ -4342,13 +4459,13 @@ app('router')->setCompiledRoutes(
         \'upload_max_filesize\' => \\ini_get(\'upload_max_filesize\'),
         \'post_max_size\' => \\ini_get(\'post_max_size\')
     ]);
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009a70000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009ab0000000000000000";}}',
         'namespace' => NULL,
         'prefix' => '',
         'where' => 
         array (
         ),
-        'as' => 'generated::aA7QThWG5bANlB2u',
+        'as' => 'generated::kRmSO4WfdFNt7o8U',
       ),
       'fallback' => false,
       'defaults' => 
@@ -4451,7 +4568,7 @@ app('router')->setCompiledRoutes(
                         $config,
                         $isProduction
                     ))($request, $path);
-                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"00000000000009560000000000000000";}}',
+                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"00000000000009580000000000000000";}}',
         'as' => 'storage.local',
       ),
       'fallback' => false,

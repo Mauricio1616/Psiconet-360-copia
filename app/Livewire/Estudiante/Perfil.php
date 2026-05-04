@@ -66,8 +66,6 @@ class Perfil extends Component
             'apellido' => 'required|string|max:255',
             'numWhatsapp' => 'nullable|string|max:20',
             'email' => ['required', 'email', Rule::unique('users')->ignore($user->id)],
-            'registroUniversitario' => ['required', Rule::unique('users')->ignore($user->id)],
-            'numeroCi' => ['required', Rule::unique('users')->ignore($user->id)],
             'password' => 'nullable|string|min:6|confirmed',
         ]);
         if ($this->profile_photo) {
@@ -124,8 +122,6 @@ class Perfil extends Component
         $user->apellido = $this->apellido;
         $user->numWhatsapp = $this->numWhatsapp;
         $user->email = $this->email;
-        $user->registroUniversitario = $this->registroUniversitario;
-        $user->numeroCi = $this->numeroCi;
 
         if ($this->password) {
             $user->password = Hash::make($this->password);
@@ -139,10 +135,11 @@ class Perfil extends Component
 
     public function render()
     {
-        // mostrar las publicaciones del usuario
+        // mostrar las publicaciones del usuario (excluyendo publicaciones de instituciones)
         $user = Auth::user();
         $publicaciones = Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])
             ->where('user_id', $user->id)
+            ->whereNull('institucion_id')
             ->latest()
             ->get();
 

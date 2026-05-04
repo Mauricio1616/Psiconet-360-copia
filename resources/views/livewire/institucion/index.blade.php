@@ -1,4 +1,5 @@
 <div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8">
+    @include('components.alert')
     <div class="flex justify-between items-center mb-8">
         <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
             Instituciones
@@ -17,10 +18,37 @@
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 group">
                 <div class="h-32 bg-gray-200 dark:bg-gray-700 relative">
                     @if($inst->portada_photo_path)
-                        <img src="{{ asset('storage/' . $inst->portada_photo_path) }}" class="w-full h-full object-cover" alt="Portada">
+                        <img src="{{ asset('storage/' . $inst->portada_photo_path) }}" class="w-full h-full object-cover {{ $inst->trashed() ? 'opacity-50 grayscale' : '' }}" alt="Portada">
                     @else
-                        <div class="w-full h-full bg-gradient-to-r from-indigo-500 to-purple-600"></div>
+                        <div class="w-full h-full bg-gradient-to-r from-indigo-500 to-purple-600 {{ $inst->trashed() ? 'opacity-50 grayscale' : '' }}"></div>
                     @endif
+                    
+                    @if($inst->trashed())
+                        <div class="absolute inset-0 flex items-center justify-center z-0 pointer-events-none">
+                            <span class="bg-red-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg">Eliminada</span>
+                        </div>
+                    @endif
+                    
+                    <div class="absolute top-2 right-2 z-10">
+                        @if(auth()->user()->hasRole('administrador'))
+                            <div x-data="{ open: false }" @click.away="open = false" class="relative">
+                                <button @click="open = !open" class="text-white bg-black/30 hover:bg-black/50 rounded-full p-1.5 focus:outline-none transition">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path></svg>
+                                </button>
+                                <div x-show="open" style="display: none;" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-20 border border-gray-100">
+                                    @if($inst->trashed())
+                                        <button wire:click="restoreInstitucion({{ $inst->id }})" class="block w-full text-left px-4 py-2 text-sm text-green-600 hover:bg-gray-50">
+                                            <i class="fa-solid fa-trash-arrow-up mr-2"></i> Restaurar
+                                        </button>
+                                    @else
+                                        <button onclick="confirm('¿Estás seguro de eliminar esta institución? (Se podrá restaurar luego)') || event.stopImmediatePropagation()" wire:click="deleteInstitucion({{ $inst->id }})" class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-50">
+                                            <i class="fa-solid fa-trash mr-2"></i> Eliminar
+                                        </button>
+                                    @endif
+                                </div>
+                            </div>
+                        @endif
+                    </div>
                     
                     <div class="absolute -bottom-8 left-4">
                         @if($inst->profile_photo_path)

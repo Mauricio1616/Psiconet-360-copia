@@ -15,7 +15,20 @@ class DocumentoFormal extends Model
         'descripcionDF',
         'estadoDF',
         'user_id',
+        'is_pinned',
+        'slug',
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($doc) {
+            if (empty($doc->slug)) {
+                $doc->slug = \Illuminate\Support\Str::slug($doc->tituloDF) . '-' . \Illuminate\Support\Str::random(5);
+            }
+        });
+    }
 
 
     //RELACION CON USER

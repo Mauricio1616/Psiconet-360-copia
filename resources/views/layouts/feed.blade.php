@@ -128,6 +128,22 @@
                     }
                 }
             });
+            // Escuchar evento para copiar enlace o compartir
+            Livewire.on('copiarEnlace', (url) => {
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Psiconet-360',
+                        text: 'Mira este recurso interesante:',
+                        url: url
+                    }).catch(console.error);
+                } else {
+                    navigator.clipboard.writeText(url).then(() => {
+                        notyf.success('Enlace copiado al portapapeles');
+                    }).catch(() => {
+                        alert('No se pudo copiar el enlace: ' + url);
+                    });
+                }
+            });
         });
     </script>
     @livewire('update-student-profile-modal')

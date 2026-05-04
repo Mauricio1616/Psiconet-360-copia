@@ -14,6 +14,7 @@ use App\Livewire\Estudiante\Herramienta;
 use App\Livewire\Estudiante\Memoria;
 use App\Livewire\Estudiante\Boletin;
 use App\Livewire\Estudiante\Programa;
+use App\Livewire\Estudiante\RevistaCientifica;
 
 
 
@@ -26,8 +27,8 @@ use App\Livewire\Adm\Libro;
 use App\Livewire\Adm\Usuario;
 use App\Livewire\Adm\Permisos;
 use App\Livewire\Adm\Reportes;
-use App\Livewire\Adm\Revistas;
 use App\Livewire\Adm\Memoria as AdmMemoria;
+use App\Livewire\Adm\RevistaCientifica as AdmRevistaCientifica;
 use App\Livewire\Adm\Boletin as AdmBoletin;
 use App\Livewire\Adm\Docente as AdmDocente;
 use App\Livewire\Adm\Materia as AdmMateria;
@@ -43,6 +44,7 @@ use App\Livewire\Adm\Inscripcion as AdmInscripcion;
 use App\Livewire\Public\Inicio;
 use App\Livewire\Public\Memoria as PublicMemoria;
 use App\Livewire\Public\Boletin as PublicBoletin;
+use App\Livewire\Public\RevistaCientifica as PublicRevistaCientifica;
 
 
 
@@ -55,6 +57,7 @@ use App\Livewire\EstMenuLayoutMobile;
 Route::get('/', Inicio::class)->name('inicio');
 Route::get('/memorias', PublicMemoria::class)->name('memorias');
 Route::get('/boletines', PublicBoletin::class)->name('boletines');
+Route::get('/revistas-cientificas', PublicRevistaCientifica::class)->name('revistas-cientificas');
 
 // PUBLIC ESTUDIANTE - DOCENTE
 Route::middleware([
@@ -75,6 +78,7 @@ Route::middleware([
     Route::get('/memorias', Memoria::class)->name('memorias');
     Route::get('/boletines', Boletin::class)->name('boletines');
     Route::get('/programa', Programa::class)->name('programa');
+    Route::get('/revista', RevistaCientifica::class)->name('revista');
 
     // Instituciones
     Route::get('/instituciones', \App\Livewire\Institucion\Index::class)->name('instituciones.index');
@@ -103,7 +107,7 @@ Route::middleware([
         Route::get('/encuestas', \App\Livewire\Adm\Encuestas::class)->name('encuestas');
         Route::get('/permisos', Permisos::class)->name('permisos');
         Route::get('/reportes', Reportes::class)->name('reportes');
-        Route::get('/revistas', Revistas::class)->name('revistas');
+        Route::get('/revistas-cientificas', AdmRevistaCientifica::class)->name('revistas-cientificas');
         Route::get('/memorias', AdmMemoria::class)->name('memorias');
         Route::get('/boletines', AdmBoletin::class)->name('boletines');
         Route::get('/docentes', AdmDocente::class)->name('docentes');
@@ -130,4 +134,3 @@ Route::get('/phpinfo', function () {
 
 
 Route::get('/posts/{post}', [Feed::class, 'show'])->name('posts.show');
-
