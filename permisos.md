@@ -14,6 +14,10 @@ ruta-memoria-administrador = Permite ingresar al modulo de memoria en el panel a
 ruta-boletin-administrador = Permite ingresar al modulo de boletin en el panel administrador
 
 
+crear-instituciones = Permite crear instituciones
+
+
+
 
 
 

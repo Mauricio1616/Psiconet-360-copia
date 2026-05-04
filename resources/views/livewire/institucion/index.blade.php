@@ -4,13 +4,14 @@
         <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
             Instituciones
         </h2>
-        <!-- solo se muestra para usuarios administradores -->
-        @if (auth()->user()->hasRole('administrador') || auth()->user()->hasRole('administrativo'))
+        <!-- crear un permiso "crear instituciones" -->
+        @if(auth()->user()->can('crear-instituciones'))
         <a href="{{ route('estudiante.instituciones.create') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-lg font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 active:bg-indigo-900 focus:outline-none focus:border-indigo-900 focus:ring focus:ring-indigo-300 disabled:opacity-25 transition shadow-lg hover:shadow-indigo-500/50 transform hover:-translate-y-0.5">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
             Crear Institución
         </a>
         @endif
+        
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
