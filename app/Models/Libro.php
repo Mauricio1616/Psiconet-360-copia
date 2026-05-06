@@ -22,7 +22,19 @@ class Libro extends Model
         'estadoLibro',
         'areaLibro',
         'asignaturaLibro',
+        'slug',
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($libro) {
+            if (empty($libro->slug)) {
+                $libro->slug = \Illuminate\Support\Str::slug($libro->tituloLibro) . '-' . \Illuminate\Support\Str::random(5);
+            }
+        });
+    }
 
     // relacion con usuario
     public function user()

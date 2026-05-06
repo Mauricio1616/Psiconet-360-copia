@@ -11,6 +11,10 @@ use App\Livewire\Estudiante\DocumentosFormales;
 use App\Livewire\Estudiante\Perfil;
 use App\Livewire\Estudiante\Biblioteca;
 use App\Livewire\Estudiante\Herramienta;
+use App\Livewire\Estudiante\Memoria;
+use App\Livewire\Estudiante\Boletin;
+use App\Livewire\Estudiante\Programa;
+use App\Livewire\Estudiante\RevistaCientifica;
 
 
 
@@ -21,15 +25,39 @@ use App\Livewire\Adm\Estudiante as AdmEstudiante;
 use App\Livewire\Adm\Roles;
 use App\Livewire\Adm\Libro;
 use App\Livewire\Adm\Usuario;
+use App\Livewire\Adm\Permisos;
+use App\Livewire\Adm\Reportes;
+use App\Livewire\Adm\Memoria as AdmMemoria;
+use App\Livewire\Adm\RevistaCientifica as AdmRevistaCientifica;
+use App\Livewire\Adm\Boletin as AdmBoletin;
+use App\Livewire\Adm\Docente as AdmDocente;
+use App\Livewire\Adm\Materia as AdmMateria;
+use App\Livewire\Adm\AsignacionAcademica as AdmAsignacionAcademica;
+use App\Livewire\Adm\Gestion as AdmGestion;
+use App\Livewire\Adm\Inscripcion as AdmInscripcion;
+
+
+// use App\Livewire\Adm\Programa;
+// use App\Livewire\Adm\Unidad;
+
+// PUBLIC
+use App\Livewire\Public\Inicio;
+use App\Livewire\Public\Memoria as PublicMemoria;
+use App\Livewire\Public\Boletin as PublicBoletin;
+use App\Livewire\Public\RevistaCientifica as PublicRevistaCientifica;
+
+
+
 
 
 // layouts
 use App\Livewire\EstMenuLayoutMobile;
 
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', Inicio::class)->name('inicio');
+Route::get('/memorias', PublicMemoria::class)->name('memorias');
+Route::get('/boletines', PublicBoletin::class)->name('boletines');
+Route::get('/revistas-cientificas', PublicRevistaCientifica::class)->name('revistas-cientificas');
 
 // PUBLIC ESTUDIANTE - DOCENTE
 Route::middleware([
@@ -47,15 +75,24 @@ Route::middleware([
     Route::get('/biblioteca', Biblioteca::class)->name('biblioteca');
     Route::get('/encuestas', \App\Livewire\Estudiante\Encuestas::class)->name('encuestas');
     Route::get('/herramienta', Herramienta::class)->name('herramienta');
-});
+    Route::get('/memorias', Memoria::class)->name('memorias');
+    Route::get('/boletines', Boletin::class)->name('boletines');
+    Route::get('/programa', Programa::class)->name('programa');
+    Route::get('/revista', RevistaCientifica::class)->name('revista');
 
+    // Instituciones
+    Route::get('/instituciones', \App\Livewire\Institucion\Index::class)->name('instituciones.index');
+    Route::get('/instituciones/crear', \App\Livewire\Institucion\Create::class)->name('instituciones.create');
+    Route::get('/instituciones/{slug}/editar', \App\Livewire\Institucion\Edit::class)->name('instituciones.edit');
+    Route::get('/instituciones/{slug}', \App\Livewire\Institucion\Show::class)->name('instituciones.show');
+});
 
 // ADMIN - USUARIOS ADMINISTRADOR
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
     'verified',
-    'role:administrador'
+    'role:administrador,administrativo,editor,documentalista',
 ])
     ->prefix('admin')
     ->name('admin.')
@@ -68,6 +105,17 @@ Route::middleware([
         Route::get('/libros', Libro::class)->name('libros');
         Route::get('/usuarios', Usuario::class)->name('usuarios');
         Route::get('/encuestas', \App\Livewire\Adm\Encuestas::class)->name('encuestas');
+        Route::get('/permisos', Permisos::class)->name('permisos');
+        Route::get('/reportes', Reportes::class)->name('reportes');
+        Route::get('/revistas-cientificas', AdmRevistaCientifica::class)->name('revistas-cientificas');
+        Route::get('/memorias', AdmMemoria::class)->name('memorias');
+        Route::get('/boletines', AdmBoletin::class)->name('boletines');
+        Route::get('/docentes', AdmDocente::class)->name('docentes');
+        Route::get('/materias', AdmMateria::class)->name('materias');
+        Route::get('/asignaciones', AdmAsignacionAcademica::class)->name('asignaciones');
+        Route::get('/gestiones', AdmGestion::class)->name('gestiones');
+        Route::get('/inscripcion', AdmInscripcion::class)->name('inscripcion');
+
     });
 
 
@@ -76,10 +124,13 @@ Route::get('/offline', function () {
     return view('offline');
 });
 
-Route::get('/phpinfo', function() {
+Route::get('/phpinfo', function () {
     return response()->json([
         'php_ini_path' => php_ini_loaded_file(),
         'upload_max_filesize' => ini_get('upload_max_filesize'),
         'post_max_size' => ini_get('post_max_size')
     ]);
 });
+
+
+Route::get('/posts/{post}', [Feed::class, 'show'])->name('posts.show');

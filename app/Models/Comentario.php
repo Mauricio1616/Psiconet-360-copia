@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Comentario extends Model
 {
     use SoftDeletes;
-    protected $fillable = ['contenido', 'user_id'];
+    protected $fillable = ['contenido', 'user_id', 'commentable_id', 'commentable_type'];
 
     // Polimórfica: comentario puede pertenecer a varios modelos
     public function commentable()

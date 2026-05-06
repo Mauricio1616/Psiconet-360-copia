@@ -43,14 +43,13 @@
         <main>
             {{ $slot }}
         </main>
-        <main>
+        {{-- <main>
             @livewire('sidebar-layout')
-            {{-- {{ $slot }} --}}
-
-        </main>
+        </main> --}}
 
     </div>
 
+    @livewire('update-student-profile-modal')
     @stack('modals')
 
     @livewireScripts

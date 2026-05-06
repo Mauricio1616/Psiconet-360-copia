@@ -5,6 +5,8 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Gate;
+
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,10 +26,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-       Carbon::setLocale('es');
-       if (config('app.env') === 'production') {
-        URL::forceScheme('https');
-    }
+        Carbon::setLocale('es');
+        if (config('app.env') === 'production') {
+            URL::forceScheme('https');
+        }
+        Gate::before(function ($user, $ability) {
+            if ($user && method_exists($user, 'hasRole')) {
+                return $user->hasRole('administrador') ? true : null;
+            }
+        });
 
     }
 }

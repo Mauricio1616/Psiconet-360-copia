@@ -10,6 +10,7 @@
             <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
                 <i class="fa-solid fa-user-graduate text-indigo-600"></i>
                 Gestión de Estudiantes
+                <span class="bg-indigo-100 text-indigo-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded ml-2">{{ $totalEstudiantes }} registrados</span>
             </h1>
             <p class="text-gray-500 text-sm">Administra los estudiantes inscritos en el sistema.</p>
         </div>
@@ -35,6 +36,16 @@
         </div>
     </div>
 
+    <!-- Search -->
+    <div class="mb-4">
+        <div class="relative w-full max-w-md flex items-center">
+            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                <i class="fa-solid fa-search text-gray-400"></i>
+            </div>
+            <input type="text" wire:model.live="search" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-2.5 shadow-sm" placeholder="Buscar por nombre, CI, RU o email...">
+        </div>
+    </div>
+
     <!-- Tabla -->
     <div class="bg-white shadow-lg rounded-xl overflow-hidden border border-gray-100">
         <table class="min-w-full text-sm text-left text-gray-700">
@@ -44,6 +55,7 @@
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Nombre</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Registro</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Email</th>
+                    <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Fecha Registro</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Rol Actual</th>
                     <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Cambiar Rol</th>
 
@@ -60,6 +72,7 @@
                         <td class="px-6 py-4 text-gray-900">{{ $row->name }} {{ $row->apellido }}</td>
                         <td class="px-6 py-4 text-gray-600">{{ $row->registroUniversitario ?? '-' }}</td>
                         <td class="px-6 py-4 text-gray-600">{{ $row->email }}</td>
+                        <td class="px-6 py-4 text-gray-600">{{ $row->created_at->format('d/m/Y H:i') }}</td>
 
                         <td class="px-6 py-4 whitespace-nowrap text-sm">
                            {{ implode(', ', $row->getRoleNames()->toArray()) }}
@@ -131,4 +144,10 @@
             </tbody>
         </table>
     </div>
+    
+    @if ($usuarios->hasPages())
+        <div class="mt-4">
+            {{ $usuarios->links() }}
+        </div>
+    @endif
 </div>

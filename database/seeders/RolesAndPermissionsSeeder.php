@@ -6,6 +6,7 @@ use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 use App\Models\User;
+use App\Models\Materia;
 use Illuminate\Support\Facades\Hash;
 
 class RolesAndPermissionsSeeder extends Seeder
@@ -22,17 +23,37 @@ class RolesAndPermissionsSeeder extends Seeder
 
         // Crear permisos con descripción
         $permisos = [
+
             'cambiar-panel-admin' => 'Permite cambiar al panel de administración-estudiante',
-            'ver usuarios'       => 'Permite visualizar la lista de usuarios',
-            'crear usuarios'     => 'Permite agregar nuevos usuarios al sistema',
-            'editar usuarios'    => 'Permite modificar los datos de los usuarios',
-            'eliminar usuarios'  => 'Permite borrar usuarios del sistema',
-            'ver roles'          => 'Permite ver los roles existentes',
-            'crear roles'        => 'Permite crear nuevos roles',
-            'editar roles'       => 'Permite modificar los roles existentes',
-            'eliminar roles'     => 'Permite eliminar roles',
-            'ver consultas'      => 'Permite visualizar las consultas enviadas por los usuarios',
-            'responder consultas' => 'Permite responder consultas de los usuarios',
+
+            'crear-roles' => 'Permite crear nuevos roles',
+            'crear-usuarios' => 'Permite agregar nuevos usuarios al sistema',
+
+            'editar-roles' => 'Permite modificar los roles existentes',
+            'editar-usuarios' => 'Permite modificar los datos de los usuarios',
+
+            'eliminar-roles' => 'Permite eliminar roles',
+            'eliminar-usuarios' => 'Permite borrar usuarios del sistema',
+
+            'responder-consultas' => 'Permite responder consultas de los usuarios',
+
+            'ruta-biblioteca-administrador' => 'Permite ingresar al modulo de Biblioteca en el panel administrador',
+            'ruta-consultas-administrador' => 'Permite ingresar al modulo de consultas en el panel administrador',
+            'ruta-documentos-formales-administrador' => 'Permite ingresar al modulo de Documentos formales',
+            'ruta-encuestas-administrador' => 'Permite ingresar al modulo de encuestas en el panel administrador',
+            'ruta-estudiantes-administrador' => 'Permite ingresar al modulo de estudiantes en el panel administrador',
+            'ruta-roles-administrador' => 'Permite ingresar al modulo de roles en el panel administrador',
+            'ruta-usuarios-administrador' => 'Permite ingresar al modulo de usuario en el panel administrador',
+            'ruta-memoria-administrador' => 'Permite ingresar al modulo de memoria en el panel administrador',
+            'ruta-boletin-administrador' => 'Permite ingresar al modulo de boletin en el panel administrador',
+
+            'subir-libro-biblioteca-vista-estudiante' => 'Permite subir libros en la vista de Estudiante',
+
+            'ver-consultas' => 'Permite visualizar las consultas enviadas por los usuarios',
+            'ver-roles' => 'Permite ver los roles existentes',
+            'ver-usuarios' => 'Permite visualizar la lista de usuarios',
+            // memoria
+
         ];
 
         foreach ($permisos as $name => $description) {
@@ -44,6 +65,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         // Asignar permisos a los roles
         $adminRole->syncPermissions(Permission::all()); // Todos los permisos
+        
         $administrativoRole->syncPermissions(Permission::whereIn('name', ['ver usuarios', 'ver roles', 'ver consultas'])->get());
         $docenteRole->syncPermissions(Permission::whereIn('name', ['ver consultas', 'responder consultas'])->get());
         $estudianteRole->syncPermissions(Permission::whereIn('name', ['ver consultas'])->get());

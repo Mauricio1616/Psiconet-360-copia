@@ -14,9 +14,10 @@ class AdminPanel extends Component
 
     public function mount()
     {
-        if (!Auth::user() || !Auth::user()->hasRole('administrador')) {
-            return redirect()->route('estudiante.feed')->with('error', 'No tienes permisos para acceder a esta página.');
-        }
+       if (!Auth::user() || !Auth::user()->hasAnyRole(['administrador','administrativo','editor','documentalista'])) {
+    return redirect()->route('estudiante.feed')->with('error', 'No tienes permisos para acceder a esta página.');
+}
+
 
         $this->loadData();
     }

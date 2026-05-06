@@ -45,6 +45,25 @@
 
 
 
+            @if (!empty($registrados))
+                <div class="bg-green-50 text-green-800 p-4 rounded mb-4 max-h-48 overflow-y-auto border border-green-200">
+                    <h3 class="font-bold mb-2 sticky top-0 bg-green-50 py-1 border-b border-green-200">
+                        ✅ Se registraron {{ count($registrados) }} estudiantes:
+                    </h3>
+                    <ul class="list-none space-y-1 text-sm mt-2">
+                        @foreach ($registrados as $index => $reg)
+                            <li class="border-b last:border-0 border-green-100 py-1 flex items-center justify-between">
+                                <div>
+                                    <span class="font-semibold text-green-700">Registrado {{ $index + 1 }}:</span> 
+                                    {{ $reg['nombre'] }}
+                                </div>
+                                <span class="text-xs text-gray-500 bg-white px-2 py-0.5 rounded border border-gray-100">{{ $reg['registro'] }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             @if (!empty($errores))
                 <div class="bg-red-100 text-red-700 p-4 rounded mb-4 max-h-64 overflow-y-auto">
                     <h3 class="font-bold mb-3">Errores en la importación:</h3>
@@ -88,9 +107,12 @@
                         class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 py-2 rounded-lg font-semibold">
                         Cancelar
                     </button>
-                    <button type="submit"
-                        class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-semibold">
-                        Importar Excel
+                    <button type="submit" wire:loading.attr="disabled"
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-semibold flex items-center min-w-[150px] justify-center">
+                        <span wire:loading.remove wire:target="importar">Importar Excel</span>
+                        <span wire:loading wire:target="importar" class="flex items-center">
+                            <i class="fa-solid fa-spinner fa-spin mr-2"></i> Importando...
+                        </span>
                     </button>
                 </div>
             </form>

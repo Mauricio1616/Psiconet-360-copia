@@ -19,7 +19,7 @@ class Usuario extends Component
     public $registroUniversitario;
     public $estadoCuenta;
     public $rol;
-      public $mostrarEliminados = false;
+    public $mostrarEliminados = false;
 
     protected $rules = [
         'name' => 'required|string|min:3',
@@ -32,8 +32,12 @@ class Usuario extends Component
 
     public function render()
     {
-        $this->usuarios = User::role(['administrador', 'administrativo', 'docente'])->get();
-        $roles = Role::whereIn('name', ['administrador', 'administrativo', 'docente','estudiante'])->pluck('name', 'id');
+        $this->usuarios = User::whereDoesntHave('roles', function ($q) {
+            $q->where('name', 'estudiante');
+        })->get();
+
+        $roles = Role::pluck('name', 'id');
+
 
         return view('livewire.admin.usuario.index', compact('roles'))
             ->layout('layouts.admin');

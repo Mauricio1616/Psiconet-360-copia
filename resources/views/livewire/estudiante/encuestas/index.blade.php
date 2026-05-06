@@ -3,9 +3,11 @@
     <!-- Header -->
     <div class="bg-white shadow">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="py-6">
-                <h1 class="text-3xl font-bold text-gray-900">Encuestas</h1>
-                <p class="mt-2 text-gray-600">Participa en las encuestas de la comunidad</p>
+            <div class="flex justify-between items-center py-6">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Encuestas</h1>
+                    <p class="mt-2 text-gray-600">Participa en las encuestas de la comunidad</p>
+                </div>
             </div>
         </div>
     </div>
@@ -23,12 +25,40 @@
         </div>
     @endif
 
+
+    <!-- Featured Card: Psiconet360 -->
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl shadow-xl overflow-hidden text-white relative">
+            <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white opacity-10 rounded-full blur-xl"></div>
+            <div class="absolute bottom-0 left-0 -mb-4 -ml-4 w-24 h-24 bg-white opacity-10 rounded-full blur-xl"></div>
+            
+            <div class="flex flex-col sm:flex-row items-center p-6 sm:p-8 gap-6">
+                <!-- Icono/Imagen -->
+                <div class="flex-shrink-0 bg-white/20 p-4 rounded-full backdrop-blur-sm">
+                    <i class="fas fa-brain text-4xl sm:text-5xl text-white"></i>
+                </div>
+
+                <!-- Contenido -->
+                <div class="flex-1 text-center sm:text-left">
+                    <h2 class="text-2xl font-bold mb-2">Primera Encuesta - Psiconet 360</h2>
+                    <p class="text-indigo-100 mb-4 text-sm sm:text-base">
+                        Encuesta para Estudiantes sobre Situación Académica y Transición al Nuevo Currículo.
+                    </p>
+                    <a href="https://test.psiconet360.cloud/" target="_blank"
+                        class="inline-flex items-center gap-2 px-6 py-3 bg-white text-indigo-700 font-bold rounded-full hover:bg-indigo-50 transition transform hover:scale-105 shadow-lg">
+                        <span>Ir a la Encuesta</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Lista de Encuestas -->
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         @if ($encuestas->count() > 0)
             @foreach ($encuestas as $encuesta)
-                <div
-                    class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-2xl transition-shadow duration-300">
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-2xl transition-shadow duration-300">
 
                     <!-- Header: Usuario -->
                     <div class="flex items-center gap-3 p-4 border-b border-gray-100">
@@ -53,8 +83,8 @@
                                 @php
                                     $porcentaje =
                                         $encuesta->total_votos > 0
-                                            ? round(($opcion->votos / $encuesta->total_votos) * 100, 1)
-                                            : 0;
+                                        ? round(($opcion->votos / $encuesta->total_votos) * 100, 1)
+                                        : 0;
                                 @endphp
                                 <div
                                     class="bg-gray-100 rounded-full min-h-[2rem] flex items-center px-4 justify-between hover:bg-gray-200 transition-colors cursor-pointer">

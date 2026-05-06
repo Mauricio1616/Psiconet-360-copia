@@ -39,6 +39,7 @@ class User extends Authenticatable
         'estadoCuenta',
         'profile_photo_path',
         'portada_photo_path',
+        'datos_actualizados',
     ];
 
     public function consultas()
@@ -71,11 +72,27 @@ class User extends Authenticatable
         return $this->hasMany(VotoEncuesta::class);
     }
 
+    // relacion con materias (para docentes)
+    public function materias()
+    {
+        return $this->belongsToMany(Materia::class, 'materia_docentes');
+    }
+    // relacion con inscripciones
+    public function inscripciones()
+    {
+        return $this->hasMany(Inscripcion::class);
+    }
+    // instituciones que el usuario ha creado
+    public function institucionesPropias()
+    {
+        return $this->hasMany(Institucion::class, 'user_id');
+    }
 
-
-
-
-
+    // instituciones que el usuario sigue
+    public function institucionesSeguidas()
+    {
+        return $this->belongsToMany(Institucion::class, 'institucion_user');
+    }
 
     protected $hidden = [
         'password',

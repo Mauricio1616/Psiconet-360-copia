@@ -1,4 +1,6 @@
-<div x-data="{ openModal: false }" class="p-4">
+<div x-data="{ openModal: false }"
+     x-on:close-modal.window="openModal = false"
+     class="p-4">
 
     @include('components.alert')
     @include('components.delete-modal')
@@ -7,7 +9,7 @@
         <h2 class="text-xl font-bold text-indigo-800 mb-6 text-center">Biblioteca de Libros Digitales</h2>
 
         <div class="flex justify-end mb-6">
-            <button @click="openModal = true"
+            <button wire:click="$set('isEditing', false)" @click="openModal = true"
                 class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition transform hover:scale-105">
                 Subir Libro
             </button>
@@ -67,6 +69,8 @@
                                 <a href="{{ Storage::url($libro->archivoLibro) }}" target="_blank"
                                     class="bg-indigo-600 text-white px-3 py-1 rounded-lg hover:bg-indigo-700">Ver
                                     PDF</a>
+                                <button wire:click="edit({{ $libro->id }})" @click="openModal = true"
+                                    class="bg-yellow-600 text-white px-3 py-1 rounded-lg hover:bg-yellow-700">Editar</button>
                                 <button @click="$dispatch('confirm-delete', { id: {{ $libro->id }} })"
                                     class="bg-red-600 text-white px-3 py-1 rounded-lg hover:bg-red-700">Eliminar</button>
                             </td>
@@ -83,12 +87,20 @@
     </div>
 
     {{-- Modal --}}
-    <div x-show="openModal" x-transition class="fixed inset-0 flex items-center justify-center z-50"
-        style="display: none;">
-        <div class="absolute inset-0 bg-black/40" @click="openModal=false"></div>
+    <div x-show="openModal"
+         x-transition
+         class="fixed inset-0 flex items-center justify-center z-50"
+         style="display: none;"
+         x-on:keydown.escape.window="openModal = false; $wire.resetForm()"
+         x-on:close-modal.window="openModal = false">
+        <div class="absolute inset-0 bg-black/40" @click="openModal=false; $wire.resetForm()"></div>
 
-        <div class="relative bg-white rounded-xl shadow-2xl max-w-5xl w-full p-6 space-y-4 z-10">
-            @include('livewire.admin.biblioteca.create')
+        <div class="relative bg-white rounded-xl shadow-2xl max-w-5xl w-full p-6 space-y-4 z-10 max-h-[90vh] overflow-y-auto" @click.stop>
+            @if($isEditing)
+                @include('livewire.admin.biblioteca.update')
+            @else
+                @include('livewire.admin.biblioteca.create')
+            @endif
         </div>
     </div>
 </div>

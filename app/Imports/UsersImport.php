@@ -15,6 +15,8 @@ class UsersImport implements ToModel, WithHeadingRow, WithValidation, SkipsOnFai
 {
     use SkipsFailures;
 
+    public $registrados = [];
+
     public function model(array $row)
     {
         // Normalizar claves (minúsculas y sin espacios)
@@ -33,10 +35,13 @@ class UsersImport implements ToModel, WithHeadingRow, WithValidation, SkipsOnFai
             'password' => Hash::make($row['numeroci'] ?? '123456'),
         ]);
 
-        // Asignar rol estudiante si no lo tiene
-        if (!$user->hasRole('estudiante')) {
-            $user->assignRole('estudiante');
-        }
+        // El rol 'estudiante' se asigna en el booted() del modelo User.
+
+        // Registrar como exitoso
+        $this->registrados[] = [
+            'nombre' => $user->name . ' ' . $user->apellido,
+            'registro' => $user->registroUniversitario,
+        ];
 
         return $user;
     }
@@ -46,7 +51,7 @@ class UsersImport implements ToModel, WithHeadingRow, WithValidation, SkipsOnFai
         return [
             '*.nombre' => 'required|string|max:255',
             '*.apellido' => 'required|string|max:255',
-            '*.numeroci' => 'required|numeric|unique:users,numeroCi',
+            '*.numeroci' => 'required|numeric',
             '*.registrouniversitario' => 'required|unique:users,registroUniversitario',
             '*.email' => 'nullable|email|unique:users,email',
         ];

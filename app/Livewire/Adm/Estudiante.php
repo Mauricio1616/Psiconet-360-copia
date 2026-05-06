@@ -5,6 +5,7 @@ namespace App\Livewire\Adm;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Livewire\WithFileUploads;
+use Livewire\WithPagination;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\UsersImport;
 use Spatie\Permission\Models\Role;
@@ -13,7 +14,8 @@ use Livewire\Component;
 
 class Estudiante extends Component
 {
-    use WithFileUploads;
+    use WithFileUploads, WithPagination;
+    public $search = '';
     // modal
     public $openModal = false;
     // Campos del formulario
@@ -23,11 +25,13 @@ class Estudiante extends Component
     public $email;
     public $registroUniversitario;
     public $numeroCi;
+    public $password;
 
     // registro Masivo
     public $openModalMasivo = false;
     public $archivoExcel;
     public $errores = [];
+    public $registrados = [];
     public $estudiante_id;
     public $estadoCuenta = true;
 
@@ -42,17 +46,37 @@ class Estudiante extends Component
         'email' => 'required|email',
         'registroUniversitario' => 'required|string',
     ];
+    public function updatingSearch()
+    {
+        $this->resetPage();
+    }
+
     public function render()
     {
+        $query = User::role('estudiante');
 
-        if ($this->mostrarEliminados) {
-            $usuarios = User::onlyTrashed()->role('estudiante')->get();
-        } else {
-            $usuarios = User::role('estudiante')->get();
+        if ($this->search) {
+            $query->where(function ($q) {
+                $q->where('name', 'like', '%' . $this->search . '%')
+                  ->orWhere('apellido', 'like', '%' . $this->search . '%')
+                  ->orWhere('email', 'like', '%' . $this->search . '%')
+                  ->orWhere('registroUniversitario', 'like', '%' . $this->search . '%')
+                  ->orWhere('numeroCi', 'like', '%' . $this->search . '%');
+            });
         }
 
-        $roles = Role::whereIn('name', ['administrador', 'administrativo', 'docente'])->pluck('name', 'id');
-        return view('livewire.admin.estudiante.index', compact('usuarios', 'roles'))
+        $totalEstudiantes = User::role('estudiante')->count();
+
+        if ($this->mostrarEliminados) {
+            $usuarios = clone $query;
+            $usuarios = $usuarios->onlyTrashed()->paginate(100);
+        } else {
+            $usuarios = $query->paginate(100);
+        }
+
+        $roles = Role::pluck('name', 'id');
+
+        return view('livewire.admin.estudiante.index', compact('usuarios', 'roles', 'totalEstudiantes'))
             ->layout('layouts.admin')
             ->title('Lista de Estudiantes - Psiconet 360');
     }
@@ -89,17 +113,26 @@ class Estudiante extends Component
     {
         $this->validate();
 
+        $data = [
+            'name' => $this->name,
+            'apellido' => $this->apellido,
+            'numeroCi' => $this->numeroCi,
+            'email' => $this->email,
+            'registroUniversitario' => $this->registroUniversitario,
+            'estadoCuenta' => $this->estadoCuenta ?? true,
+        ];
+
+        // Solo actualizar contraseña si se ha ingresado una nueva
+        if (!empty($this->password)) {
+            $data['password'] = Hash::make($this->password);
+        } elseif (!$this->estudiante_id) {
+            // Si es nuevo y no ingresan contraseña, se usa el CI
+            $data['password'] = Hash::make($this->numeroCi);
+        }
+
         User::updateOrCreate(
             ['id' => $this->estudiante_id],
-            [
-                'name' => $this->name,
-                'apellido' => $this->apellido,
-                'numeroCi' => $this->numeroCi,
-                'email' => $this->email,
-                'registroUniversitario' => $this->registroUniversitario,
-                'estadoCuenta' => $this->estadoCuenta ?? true,
-                'password' => Hash::make($this->numeroCi), // Contraseña por defecto
-            ]
+            $data
         );
 
         session()->flash('success', $this->estudiante_id
@@ -118,7 +151,8 @@ class Estudiante extends Component
             'numeroCi',
             'email',
             'registroUniversitario',
-            'estadoCuenta'
+            'estadoCuenta',
+            'password'
         ]);
 
         $this->resetErrorBag();
@@ -127,7 +161,7 @@ class Estudiante extends Component
     // registro masivo
     public function abrirModalMasivo()
     {
-        $this->reset('archivoExcel');
+        $this->reset('archivoExcel', 'errores', 'registrados');
         $this->openModalMasivo = true;
     }
     public function cerrarModalMasivo()
@@ -136,6 +170,9 @@ class Estudiante extends Component
     }
     public function importar()
     {
+        // Prevenir Error 500 por Timeout de 60 segundos con Excel archivos grandes
+        set_time_limit(0);
+
         $this->validate([
             'archivoExcel' => 'required|mimes:xlsx,xls,csv',
         ]);
@@ -153,8 +190,14 @@ class Estudiante extends Component
             ];
         })->toArray();
 
-        if (empty($this->errores)) {
-            session()->flash('success', 'Usuarios importados correctamente.');
+        $this->registrados = $import->registrados;
+
+        if (empty($this->errores) && count($this->registrados) > 0) {
+            session()->flash('success', 'Se han importado ' . count($this->registrados) . ' estudiantes correctamente.');
+        } elseif (!empty($this->errores) && count($this->registrados) > 0) {
+            session()->flash('warning', 'Se importaron ' . count($this->registrados) . ' estudiantes, pero hubo ' . count($this->errores) . ' errores.');
+        } elseif (empty($this->registrados) && !empty($this->errores)) {
+             session()->flash('error', 'No se pudo importar ningún estudiante debido a errores.');
         }
     }
 

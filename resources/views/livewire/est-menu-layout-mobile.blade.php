@@ -30,6 +30,11 @@
                     //     'label' => 'Amigos',
                     //     'color' => 'bg-green-100 text-green-600',
                     // ],
+                    'estudiante.instituciones.index' => [
+                        'icon' => 'fa-building',
+                        'label' => 'Instituciones / Páginas',
+                        'color' => 'bg-teal-100 text-teal-600',
+                    ],
                     'estudiante.buscar' => [
                         'icon' => 'fa-magnifying-glass',
                         'label' => 'Buscar amigos',
@@ -50,6 +55,17 @@
                         'label' => 'Biblioteca',
                         'color' => 'bg-indigo-100 text-indigo-600',
                     ],
+                    // MEMORIA
+                    'estudiante.memorias' => [
+                        'icon' => 'fa-book',
+                        'label' => 'Memorias',
+                        'color' => 'bg-indigo-100 text-indigo-600',
+                    ],
+                    'estudiante.revista' => [
+                        'icon' => 'fa-book',
+                        'label' => 'Revista Científica',
+                        'color' => 'bg-indigo-100 text-indigo-600',
+                    ],
                     'estudiante.encuestas' => [
                         'icon' => 'fa-poll',
                         'label' => 'Encuestas/Votación',
@@ -58,6 +74,16 @@
                     'estudiante.herramienta' => [
                         'icon' => 'fa-solid fa-layer-group',
                         'label' => 'Herramientas',
+                        'color' => 'bg-indigo-100 text-indigo-600',
+                    ],
+                    'estudiante.programa' => [
+                        'icon' => 'fa-solid fa-layer-group',
+                        'label' => 'Programa',
+                        'color' => 'bg-indigo-100 text-indigo-600',
+                    ],
+                    'estudiante.instituciones.index' => [
+                        'icon' => 'fa-solid fa-layer-group',
+                        'label' => 'Instituciones',
                         'color' => 'bg-indigo-100 text-indigo-600',
                     ],
                 ];

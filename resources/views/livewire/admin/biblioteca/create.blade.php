@@ -1,144 +1,182 @@
-<form wire:submit.prevent="create" class="space-y-4">
-    @php $inputClass = 'w-full border rounded-lg p-2 focus:outline-none focus:ring-2'; @endphp
+<form wire:submit.prevent="create" class="space-y-6">
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    @php
+        $input = 'w-full rounded-lg border-gray-300 bg-gray-50 p-2 text-sm
+                  focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500';
+        $label = 'block text-sm font-semibold text-gray-700 mb-1';
+    @endphp
+
+    {{-- HEADER --}}
+    <div class="flex justify-between items-center border-b pb-3">
+        <h3 class="text-xl font-bold text-indigo-800">📘 Subir Nuevo Libro</h3>
+        <button type="button"
+            @click="openModal=false; $wire.resetForm()"
+            class="text-gray-400 hover:text-gray-600 transition">
+            <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
         {{-- IZQUIERDA --}}
-        <div class="space-y-3">
-            <label class="block text-sm font-semibold text-gray-700">Título</label>
-            <input wire:model="tituloLibro" type="text" class="{{ $inputClass }}" required>
+        <div class="space-y-4">
 
-            <label class="block text-sm font-semibold text-gray-700">Autor</label>
-            <input wire:model="autorLibro" type="text" class="{{ $inputClass }}" required>
+            {{-- Título --}}
+            <div>
+                <label class="{{ $label }}">Título</label>
+                <input wire:model.defer="tituloLibro" type="text" class="{{ $input }}">
+                @error('tituloLibro') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
 
-            <label class="block text-sm font-semibold text-gray-700">Área</label>
-            <input wire:model="areaLibro" type="text" class="{{ $inputClass }}">
-<label class="block text-sm font-semibold text-gray-700">Área</label>
-            <select wire:model="areaLibro" class="{{ $inputClass }}">
-                <option value="">Seleccione un Area</option>
-                <option value="Clinica">Clinica</option>
-                <option value="Educacional">Educacional</option>
-                <option value="Organizacional">Organizacional</option>
-                <option value="Comunitaria">Comunitaria</option>
-                <option value="Forence">Forence</option>
-            </select>
-            <label class="block text-sm font-semibold text-gray-700">Asignatura</label>
-            <select wire:model="asignaturaLibro" class="{{ $inputClass }}">
-                <option value="">Seleccione una Asignatura</option>
-                <option>Antropología Cultural</option>
-                <option>Antropología Cultural Boliviana</option>
-                <option>Biopsicología</option>
-                <option>Psicofisiología</option>
-                <option>Neuro-psicología I</option>
-                <option>Neuro-psicología II</option>
-                <option>Sociología II</option>
-                <option>Sociología I</option>
-                <option>Psicología Social</option>
-                <option>Psicología de la Personalidad I</option>
-                <option>Etnoecología</option>
-                <option>Comportamiento Grupal y Organizacional I</option>
-                <option>Diagnóstico de Necesidades</option>
-                <option>Proyectos I</option>
-                <option>Técnicas de Intervención Socio-organizacional I</option>
-                <option>Proyectos II</option>
-                <option>Técnicas de Intervención Socio-organizacional II</option>
-                <option>Etología</option>
-                <option>Ética Profesional I</option>
-                <option>Ética Profesional II</option>
-                <option>Estadística I</option>
-                <option>Estadística II</option>
-                <option>Filosofía</option>
-                <option>Filosofía Epistemología</option>
-                <option>Investigación I</option>
-                <option>Investigación II</option>
-                <option>Investigación III</option>
-                <option>Investigación IV</option>
-                <option>Investigación V</option>
-                <option>Investigación VI</option>
-                <option>Psicología I</option>
-                <option>Psicología II</option>
-                <option>Desarrollo Humano I</option>
-                <option>Estrategias de Aprendizaje</option>
-                <option>Teorías y Sistemas I</option>
-                <option>Desarrollo Humano II</option>
-                <option>Psicología Cognitiva I</option>
-                <option>Teorías y Sistemas II</option>
-                <option>Módulo Electivo I</option>
-                <option>Evaluación Psicológica I</option>
-                <option>Psicología Cognitiva II</option>
-                <option>Psicopatología I</option>
-                <option>Psicología de la Personalidad II</option>
-                <option>Evaluación Psicológica II</option>
-                <option>(Asignatura sin nombre específico)</option>
-                <option>Técnicas de Intervención Educativa I</option>
-                <option>Psicopatología II</option>
-                <option>Técnicas de Intervención Clínica I</option>
-                <option>Técnicas Proyectivas</option>
-                <option>Técnicas de Intervención Educativa II / Módulo Electivo I</option>
-                <option>Técnicas de Intervención Clínica II</option>
+            {{-- Autor --}}
+            <div>
+                <label class="{{ $label }}">Autor</label>
+                <input wire:model.defer="autorLibro" type="text" class="{{ $input }}">
+                @error('autorLibro') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
 
-            </select>
+            {{-- Área y Categoría --}}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="{{ $label }}">Área</label>
+                    <select wire:model.defer="areaLibro" class="{{ $input }}">
+                        <option value="">Seleccione</option>
+                        <option value="Clinica">Psicología Clínica</option>
+                        <option value="Neuropsicologia">Neuropsicología</option>
+                        <option value="Educativa">Psicología Educativa</option>
+                        <option value="Social">Psicología Social</option>
+                        <option value="Desarrollo">Psicología del Desarrollo</option>
+                        <option value="Metodologia">Metodología</option>
+                        <option value="Organizacional">Psicología Organizacional</option>
+                        <option value="Psicoanalisis">Psicoanálisis</option>
+                        <option value="Forense">Psicología Forense</option>
+                        <option value="Salud">Psicología de la Salud</option>
+                    </select>
+                    @error('areaLibro') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
 
-            <label class="block text-sm font-semibold text-gray-700">Categoría</label>
-            <select wire:model="categoriaLibro" class="{{ $inputClass }}">
-                <option value="">Seleccione una categoría</option>
-                @foreach ($categorias as $cat)
-                    <option value="{{ $cat }}">{{ $cat }}</option>
-                @endforeach
-            </select>
+                <div>
+                    <label class="{{ $label }}">Categoría</label>
+                    <select wire:model.defer="categoriaLibro" class="{{ $input }}">
+                        <option value="">Seleccione</option>
+                        @foreach ($categorias as $cat)
+                            <option value="{{ $cat }}">{{ $cat }}</option>
+                        @endforeach
+                    </select>
+                    @error('categoriaLibro') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+            </div>
 
-            <label class="block text-sm font-semibold text-gray-700">Descripción</label>
-            <textarea wire:model="descripcionLibro" rows="4" class="{{ $inputClass }}"></textarea>
+            {{-- Asignatura --}}
+            <div>
+                <label class="{{ $label }}">Asignatura</label>
+                <select wire:model.defer="asignaturaLibro" class="{{ $input }}">
+                    <option value="">Seleccione</option>
+                    <option>Antropología Cultural</option>
+                    <option>Biopsicología</option>
+                    <option>Neuro-psicología I</option>
+                    <option>Psicología Social</option>
+                    <option>Investigación I</option>
+                    <option>Investigación II</option>
+                    <option>Estadística I</option>
+                    <option>Psicopatología I</option>
+                    <option>Técnicas de Intervención Clínica I</option>
+                    {{-- Agrega más asignaturas según necesites --}}
+                </select>
+                @error('asignaturaLibro') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
 
-            <label class="block text-sm font-semibold text-gray-700">Estado</label>
-            <select wire:model="estadoLibro" class="{{ $inputClass }}">
-                <option value="">Seleccione</option>
-                <option value="borrador">Borrador</option>
-                <option value="publicado">Publicado</option>
-                <option value="archivado">Archivado</option>
-            </select>
+            {{-- Descripción --}}
+            <div>
+                <label class="{{ $label }}">Descripción</label>
+                <textarea wire:model.defer="descripcionLibro" rows="4" class="{{ $input }}"></textarea>
+                @error('descripcionLibro') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
+
+            {{-- Estado --}}
+            <div>
+                <label class="{{ $label }}">Estado</label>
+                <select wire:model.defer="estadoLibro" class="{{ $input }}">
+                    <option value="">Seleccione</option>
+                    <option value="borrador">Borrador</option>
+                    <option value="publicado">Publicado</option>
+                    <option value="archivado">Archivado</option>
+                </select>
+                @error('estadoLibro') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
+
         </div>
 
         {{-- DERECHA --}}
-        <div class="space-y-3">
-            <div> <label class="block text-sm font-semibold text-gray-700">Archivo PDF</label> <input
-                    wire:model="archivoLibro" type="file" accept="application/pdf"
-                    class="{{ $inputClass }} @error('archivoLibro') border-red-500 focus:ring-red-500 @else border-gray-300 focus:ring-indigo-500 @enderror">
-                @error('archivoLibro')
-                    <span class="text-red-500 text-sm">{{ $message }}</span>
-                    @enderror @if ($archivoLibro)
-                        <div class="mt-2 text-xs text-gray-600 flex items-center gap-2"> <span
-                                class="font-medium">{{ $archivoLibro->getClientOriginalName() }}</span> <i
-                                class="fa-solid fa-circle-check text-green-600"></i> </div>
-                    @endif
-                    <div wire:loading wire:target="archivoLibro" class="text-indigo-600 text-sm">Subiendo PDF...
-                    </div>
+        <div class="space-y-5">
+
+            {{-- Archivo PDF --}}
+            <div>
+                <label class="{{ $label }}">Archivo PDF</label>
+                <input wire:model="archivoLibro" type="file" accept="application/pdf" class="{{ $input }}">
+                @error('archivoLibro') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+
+                <div wire:loading wire:target="archivoLibro" class="text-indigo-600 text-xs mt-1">
+                    Subiendo PDF...
                 </div>
 
-                <div> <label class="block text-sm font-semibold text-gray-700">Portada (opcional)</label> <input
-                        wire:model="portadaLibro" type="file" accept="image/*"
-                        class="{{ $inputClass }} @error('portadaLibro') border-red-500 focus:ring-red-500 @else border-gray-300 focus:ring-indigo-500 @enderror">
-                    @error('portadaLibro')
-                        <span class="text-red-500 text-sm">{{ $message }}</span>
-                    @enderror <div wire:loading wire:target="portadaLibro" class="mt-2 text-xs text-indigo-600">
-                        Cargando imagen...</div>
+                @if ($archivoLibro)
+                    <div class="mt-2 flex items-center gap-2 text-xs text-gray-600">
+                        <i class="fa-solid fa-circle-check text-green-600"></i>
+                        {{ $archivoLibro->getClientOriginalName() }}
+                    </div>
+                @endif
+            </div>
+
+            {{-- Portada tipo libro --}}
+            <div class="space-y-2">
+                <label class="{{ $label }}">Portada del libro <span class="text-gray-400">(opcional, tamaño libro)</span></label>
+
+                <div class="relative flex items-center justify-center w-[250px] h-[350px]
+                            border-2 border-dashed border-indigo-300 rounded-lg
+                            bg-indigo-50 hover:bg-indigo-100 transition">
+
+                    <input wire:model="portadaLibro" type="file" accept="image/*"
+                        class="absolute inset-0 opacity-0 cursor-pointer">
+
                     @if ($portadaLibro)
-                        <div class="mt-3 relative inline-block"> <img src="{{ $portadaLibro->temporaryUrl() }}"
-                                alt="Preview"
-                                class="w-[150px] h-[210px] object-cover rounded-lg border border-gray-300 shadow">
-                            <div class="absolute -top-2 -right-2 bg-white rounded-full p-1 shadow"> <i
-                                    class="fa-solid fa-circle-check text-green-600 text-lg"></i> </div>
+                        <img src="{{ $portadaLibro->temporaryUrl() }}"
+                            class="w-[250px] h-[350px] object-cover rounded shadow-lg border border-gray-300">
+                    @else
+                        <div class="text-center text-indigo-600">
+                            <i class="fa-solid fa-image text-3xl mb-2"></i>
+                            <p class="text-sm font-medium">Subir portada</p>
+                            <p class="text-xs text-indigo-400">JPG, PNG, WEBP (150x210px aprox)</p>
                         </div>
                     @endif
                 </div>
 
+                @error('portadaLibro')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
+                <div wire:loading wire:target="portadaLibro" class="text-indigo-600 text-xs mt-1">
+                    Cargando imagen...
+                </div>
             </div>
+
         </div>
 
-        <div class="flex justify-end space-x-3 pt-4">
-            <button type="button" @click="openModal=false"
-                class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">Cancelar</button>
-            <button type="submit"
-                class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Guardar</button>
-        </div>
-    </form>
+    </div>
+
+    {{-- FOOTER --}}
+    <div class="flex justify-end gap-3 pt-4 border-t">
+        <button type="button"
+            @click="openModal=false; $wire.resetForm()"
+            class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 text-sm">
+            Cancelar
+        </button>
+
+        <button type="submit"
+            wire:loading.attr="disabled"
+            class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm disabled:opacity-50">
+            <span wire:loading.remove wire:target="create">Guardar</span>
+            <span wire:loading wire:target="create">Guardando...</span>
+        </button>
+    </div>
+
+</form>

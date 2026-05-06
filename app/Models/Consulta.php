@@ -17,6 +17,7 @@ class Consulta extends Model
         'estadoConsulta',
         'respuestaConsulta',
         'adminResponder',
+        'documento_slug',
     ];
 
     public function user()

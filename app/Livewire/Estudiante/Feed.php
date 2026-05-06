@@ -11,6 +11,8 @@ use Intervention\Image\Facades\Image;
 
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+
+
 use Spatie\ImageOptimizer\OptimizerChainFactory;
 use Spatie\ImageOptimizer\Optimizers\Jpegoptim;
 
@@ -20,7 +22,7 @@ class Feed extends Component
 
     public $contenidoPost;
     public $imagenPost;
-    public $post;
+    // public $post;
     public $readyToLoad = false;
     public $perPage = 10; // cantidad inicial
     public $loading = false; // prevenir múltiples cargas
@@ -28,17 +30,15 @@ class Feed extends Component
     public $openModal = false;
 
     // reacciones y comentarios
-    public $comentarioId; // id del post donde se comenta
-    public $reaccionTipo; // tipo de reacción (like, love, etc.)
+    // public $reaccionTipo; // tipo de reacción (like, love, etc.)
     public $openCommentModal = false;
     public $selectedPost;
     public $comentario = '';
 
-
     public function mount()
     {
-        if (!Auth::user()->hasAnyRole(['estudiante', 'docente', 'administrador', 'administrativo'])) {
-            abort(403, 'Acceso denegado. Solo estudiantes y docentes pueden acceder al feed.');
+        if (!Auth::check()) {
+            abort(403, 'Acceso denegado. Debes iniciar sesión.');
         }
     }
 
@@ -86,16 +86,14 @@ class Feed extends Component
     public function render()
     {
         $posts = $this->readyToLoad
-            ? Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])
-            ->latest()
-            ->simplePaginate($this->perPage)
+            ? Publicacion::with(['user', 'institucion', 'comentarios.user', 'reacciones.user'])
+            ->where('reportadoPost', 0)
+                ->orderBy('is_pinned', 'desc')
+                ->latest()
+                ->simplePaginate($this->perPage)
             : collect();
 
-
-
-        return view('livewire.estudiante.feed.index', compact('posts'))
-            ->layout('layouts.feed')
-            ->title('Feed - Psiconet 360');
+        return view('livewire.estudiante.feed.index', compact('posts'))->layout('layouts.feed')->title('Feed - Psiconet 360');
     }
 
     // MODAL METHODS
@@ -111,6 +109,11 @@ class Feed extends Component
         $this->imagenPost = null;
     }
 
+    public function removerImagen()
+    {
+        $this->imagenPost = null;
+    }
+
     public function createPublicacion()
     {
         $messages = [
@@ -121,12 +124,15 @@ class Feed extends Component
             'imagenPost.mimes' => 'La imagen debe ser un archivo de tipo: jpeg, png.',
         ];
 
-        $this->validate([
-            'contenidoPost' => 'required|string|max:500',
-            'imagenPost' => 'nullable|image|max:5120|mimes:jpeg,png',
-        ], $messages);
+        $this->validate(
+            [
+                'contenidoPost' => 'required|string|max:500',
+                'imagenPost' => 'nullable|image|max:5120|mimes:jpeg,png',
+            ],
+            $messages,
+        );
 
-        $imagenPath = null;
+        $imagenesPaths = [];
 
         if ($this->imagenPost) {
             // Crear carpeta si no existe
@@ -139,7 +145,7 @@ class Feed extends Component
             // Crear imagen desde archivo
             $image = imagecreatefromstring(file_get_contents($this->imagenPost->getRealPath()));
 
-            // Si es PNG → convertir a JPG con fondo blanco
+            // Si es PNG -> convertir a JPG con fondo blanco
             if (strtolower($extension) === 'png') {
                 $jpg = imagecreatetruecolor(imagesx($image), imagesy($image));
                 $white = imagecolorallocate($jpg, 255, 255, 255);
@@ -147,7 +153,7 @@ class Feed extends Component
                 imagecopy($jpg, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
                 imagedestroy($image);
                 $image = $jpg;
-                $filename = pathinfo($filename, PATHINFO_FILENAME) . '.jpg'; // cambiar extensión
+                $filename = pathinfo($filename, PATHINFO_FILENAME) . '.jpg';
             }
 
             // Guardar temporalmente
@@ -161,15 +167,13 @@ class Feed extends Component
             // Eliminar temporal
             unlink($tempPath);
 
-            // Guardar ruta relativa (sin /storage)
-            $imagenPath = 'imagenes_posts/' . $filename;
+            $imagenesPaths[] = 'imagenes_posts/' . $filename;
         }
 
-        // Crear publicación
         Publicacion::create([
             'user_id' => auth()->id(),
             'contenidoPost' => $this->contenidoPost,
-            'imagenPost' => $imagenPath
+            'imagenes' => empty($imagenesPaths) ? null : $imagenesPaths,
         ]);
 
         // Resetear formulario
@@ -177,26 +181,44 @@ class Feed extends Component
         $this->imagenPost = null;
         $this->cerrarModal();
 
-        session()->flash('success', 'Publicación creada exitosamente.');
+        $this->dispatch('alert', [
+            'type' => 'success',
+            'message' => 'Publicación creada exitosamente.',
+        ]);
     }
+
     public function eliminarPost($id)
     {
         $post = Publicacion::findOrFail($id);
-        // Eliminar imagen si existe
-        if ($post->imagenPost) {
-            Storage::disk('uploads')->delete($post->imagenPost);
+        // Eliminar imágenes si existen
+        if (is_array($post->imagenes) && count($post->imagenes) > 0) {
+            foreach ($post->imagenes as $imagen) {
+                Storage::disk('uploads')->delete($imagen);
+            }
         }
         $post->delete();
 
         session()->flash('success', 'Publicación eliminada exitosamente.');
     }
 
+    public function togglePin($id)
+    {
+        $post = Publicacion::findOrFail($id);
+
+        if ($post->user_id === auth()->id()) {
+            $post->is_pinned = !$post->is_pinned;
+            $post->save();
+
+            $mensaje = $post->is_pinned ? 'Publicación anclada.' : 'Publicación desanclada.';
+            session()->flash('success', $mensaje);
+        }
+    }
+
     // COMENTARIOS---------------------------------
 
     public function abrirModalComentario($postId)
     {
-        $this->selectedPost = Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])
-            ->findOrFail($postId);
+        $this->selectedPost = Publicacion::with(['user', 'comentarios.user', 'reacciones.user'])->findOrFail($postId);
         $this->openCommentModal = true;
     }
     public function cerrarModalComentario()
@@ -210,15 +232,6 @@ class Feed extends Component
         $this->validate([
             'comentario' => 'required|string|max:200',
         ]);
-
-        $comentariosCount = $this->selectedPost->comentarios()
-            ->where('user_id', auth()->id())
-            ->count();
-
-        if ($comentariosCount >= 2) {
-            session()->flash('error', 'Solo puedes comentar 2 veces por publicación.');
-            return;
-        }
 
         $this->selectedPost->comentarios()->create([
             'user_id' => auth()->id(),
@@ -235,12 +248,16 @@ class Feed extends Component
         $publicacion = Publicacion::findOrFail($publicacionId);
 
         // Verificar si el usuario ya reaccionó
-        $existe = $publicacion->reacciones()
+        $existe = $publicacion
+            ->reacciones()
             ->where('user_id', auth()->id())
             ->exists();
 
         if ($existe) {
-            session()->flash('error', 'Solo puedes reaccionar una vez.');
+            $this->dispatch('alert', [
+                'type' => 'error',
+                'message' => 'Solo puedes reaccionar una vez.',
+            ]);
             return;
         }
 
@@ -249,6 +266,43 @@ class Feed extends Component
             'tipo' => $tipo,
         ]);
 
-        session()->flash('success', 'Has reaccionado a la publicación.');
+        $this->dispatch('alert', [
+                'type' => 'success',
+                'message' => '👌',
+            ]);
+    }
+
+    public function compartir($postId)
+    {
+        $post = Publicacion::find($postId);
+
+        // Generar un enlace único (ejemplo con slug o id encriptado)
+        $url = route('posts.show', $post->id);
+
+        // Si quieres copiar al portapapeles desde Livewire, emite un evento JS
+        $this->dispatch('copiarEnlace', $url);
+    }
+    public function show(Publicacion $post)
+    {
+        return view('livewire.estudiante.feed.show', compact('post'));
+    }
+    // REPORTAR ---------------------------------
+    public function reportar($id, $motivo = null)
+    {
+        $post = Publicacion::findOrFail($id);
+        $user = auth()->user();
+
+        if ($post->isReportedBy($user)) {
+            $this->dispatch('alert', [
+                'type' => 'warning',
+                'message' => 'Ya has reportado esta publicación.',
+            ]);
+            return;
+        }
+        $post->report($user, $motivo);
+        $this->dispatch('alert', [
+            'type' => 'success',
+            'message' => 'Publicación reportada exitosamente.',
+        ]);
     }
 }
