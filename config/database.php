@@ -96,6 +96,9 @@ return [
             'schema' => env('DB_SCHEMA', 'public'),
             'search_path' => 'public',
             'sslmode' => 'prefer',
+            'dump' => [
+                'dump_binary_path' => 'C:\Program Files\PostgreSQL\18\bin',
+            ],
         ],
 
         'sqlsrv' => [

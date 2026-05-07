@@ -31,7 +31,7 @@
                         class="px-4 py-2 text-sm rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
                         Cancelar
                     </button>
-                    <button type="button" wire:click="delete(id)" @click="open = false"
+                    <button type="button" @click="$wire.delete(id); open = false"
                         class="px-4 py-2 text-sm rounded-lg bg-red-600 text-white hover:bg-red-500">
                         Eliminar
                     </button>

@@ -117,6 +117,13 @@
                             'label' => 'Roles',
                             'permiso' => 'ruta-roles-administrador',
                         ],
+                        // respaldos
+                        [
+                            'icon' => 'fa-tags',
+                            'route' => 'admin.respaldos',
+                            'label' => 'Respaldos',
+                            'permiso' => 'ruta-respaldos-administrador',
+                        ],
                     ]
                 ],
 

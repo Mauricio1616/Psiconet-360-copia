@@ -38,7 +38,7 @@
                 </thead>
                 <tbody class="bg-white divide-y divide-indigo-100">
                     @forelse ($docs as $index => $doc)
-                        <tr class="hover:bg-indigo-50 transition-colors duration-200">
+                        <tr wire:key="doc-{{ $doc->id }}" class="hover:bg-indigo-50 transition-colors duration-200">
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-800">{{ $index + 1 }}</td>
                             {{-- caratula --}}
                             <td class="px-6 py-4 whitespace-nowrap">

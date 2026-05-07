@@ -33,4 +33,8 @@ return Application::configure(basePath: dirname(__DIR__))
             return redirect()->route('login')
                 ->with('message', 'Tu sesión expiró, vuelve a iniciar sesión');
         });
+    })
+    ->withSchedule(function ($schedule) {
+        $schedule->command('backup:clean')->daily()->at('01:00');
+        $schedule->command('system:backup --type=auto')->daily()->at('02:00');
     })->create();

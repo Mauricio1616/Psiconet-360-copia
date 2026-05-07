@@ -19,6 +19,7 @@
         "mantix/livewire-jodit-text-editor": "^1.6",
         "nesbot/carbon": "^3.10",
         "silviolleite/laravelpwa": "^2.0",
+        "spatie/laravel-backup": "^9.3",
         "spatie/laravel-image-optimizer": "^1.8",
         "spatie/laravel-permission": "^6.21"
     },

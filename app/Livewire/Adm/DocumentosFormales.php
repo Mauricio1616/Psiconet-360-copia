@@ -60,19 +60,44 @@ class DocumentosFormales extends Component
         session()->flash('success', 'Documento formal registrado correctamente ✅');
         $this->reset(['tituloDF', 'descripcionDF', 'estadoDF', 'documentoDF', 'caratulaDF', 'openModalCreate']);
     }
-    public function updateEstado($id)
+    public function updateEstado($id, $nuevoEstado)
     {
         $doc = DocumentoFormal::findOrFail($id);
-        $doc->estadoDF = $doc->estadoDF === 'publicado' ? 'borrador' : 'publicado';
+        $doc->estadoDF = $nuevoEstado;
         $doc->save();
 
         session()->flash('success', 'Estado del documento actualizado correctamente ✅');
     }
-     public function delete($id)
+
+    public function delete($id)
     {
-        $doc = DocumentoFormal::findOrFail($id);
-        $doc->delete();
-        session()->flash('success', 'Documento formal eliminado correctamente 🗑️');
+        \Illuminate\Support\Facades\Log::info('Ejecutando delete para ID: ' . $id);
+        
+        if (!$id) return;
+
+        try {
+            $doc = DocumentoFormal::find($id);
+
+            if (!$doc) {
+                session()->flash('error', 'Documento no encontrado.');
+                return;
+            }
+
+            // Eliminar archivos físicos
+            if ($doc->documentoDF && Storage::disk('uploads')->exists($doc->documentoDF)) {
+                Storage::disk('uploads')->delete($doc->documentoDF);
+            }
+            if ($doc->caratulaDF && Storage::disk('uploads')->exists($doc->caratulaDF)) {
+                Storage::disk('uploads')->delete($doc->caratulaDF);
+            }
+
+            $doc->delete();
+            session()->flash('success', 'Documento eliminado correctamente.');
+            
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Error al eliminar: ' . $e->getMessage());
+            session()->flash('error', 'Hubo un error al eliminar el documento.');
+        }
     }
 
 }
