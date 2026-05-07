@@ -54,4 +54,9 @@ class Publicacion extends Model
     {
         return $this->morphMany(Reporte::class, 'reportable');
     }
+
+    public function hashtags()
+    {
+        return $this->belongsToMany(Hashtag::class, 'hashtag_publicacion');
+    }
 }

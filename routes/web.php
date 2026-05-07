@@ -15,6 +15,8 @@ use App\Livewire\Estudiante\Memoria;
 use App\Livewire\Estudiante\Boletin;
 use App\Livewire\Estudiante\Programa;
 use App\Livewire\Estudiante\RevistaCientifica;
+use App\Livewire\Estudiante\HashtagFeed;
+
 
 
 
@@ -85,6 +87,9 @@ Route::middleware([
     Route::get('/instituciones/crear', \App\Livewire\Institucion\Create::class)->name('instituciones.create');
     Route::get('/instituciones/{slug}/editar', \App\Livewire\Institucion\Edit::class)->name('instituciones.edit');
     Route::get('/instituciones/{slug}', \App\Livewire\Institucion\Show::class)->name('instituciones.show');
+
+    // Hashtags
+    Route::get('/hashtags/{slug}', HashtagFeed::class)->name('hashtags.show');
 });
 
 // ADMIN - USUARIOS ADMINISTRADOR

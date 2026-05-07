@@ -170,11 +170,15 @@ class Feed extends Component
             $imagenesPaths[] = 'imagenes_posts/' . $filename;
         }
 
-        Publicacion::create([
+        $publicacion = Publicacion::create([
             'user_id' => auth()->id(),
             'contenidoPost' => $this->contenidoPost,
             'imagenes' => empty($imagenesPaths) ? null : $imagenesPaths,
         ]);
+
+        // Sincronizar Hashtags
+        $tags = \App\Helpers\HashtagHelper::extract($this->contenidoPost);
+        \App\Helpers\HashtagHelper::sync($publicacion, $tags);
 
         // Resetear formulario
         $this->contenidoPost = '';

@@ -79,7 +79,7 @@ class Show extends Component
     {
         $messages = [
             'contenidoPost.required' => 'El contenido del post es obligatorio.',
-            'contenidoPost.max' => 'El contenido del post no puede exceder los 500 caracteres.',
+            'contenidoPost.max' => 'El contenido del post no puede exceder los 1000 caracteres.',
             'imagenesPost.max' => 'No puedes subir más de 10 imágenes.',
             'imagenesPost.*.image' => 'El archivo debe ser una imagen.',
             'imagenesPost.*.max' => 'Cada imagen no puede exceder los 5MB.',
@@ -88,7 +88,7 @@ class Show extends Component
 
         $this->validate(
             [
-                'contenidoPost' => 'required|string|max:500',
+                'contenidoPost' => 'required|string|max:1000',
                 'imagenesPost' => 'nullable|array|max:10',
                 'imagenesPost.*' => 'image|max:5120|mimes:jpeg,png',
             ],
@@ -111,12 +111,16 @@ class Show extends Component
         }
 
         // Crear publicación a nombre de la institución
-        Publicacion::create([
+        $publicacion = Publicacion::create([
             'user_id' => auth()->id(),
             'institucion_id' => $this->institucion->id,
             'contenidoPost' => $this->contenidoPost,
             'imagenes' => empty($imagenesPaths) ? null : $imagenesPaths,
         ]);
+
+        // Sincronizar Hashtags
+        $tags = \App\Helpers\HashtagHelper::extract($this->contenidoPost);
+        \App\Helpers\HashtagHelper::sync($publicacion, $tags);
 
         $this->contenidoPost = '';
         $this->imagenesPost = [];

@@ -23,7 +23,7 @@
 
                     <!-- Contador de caracteres -->
                     <div class="absolute bottom-1 right-2 text-sm text-gray-400">
-                        {{ strlen($contenidoPost ?? '') }} / 500
+                        {{ strlen($contenidoPost ?? '') }} / 1000
                     </div>
                 </div>
 

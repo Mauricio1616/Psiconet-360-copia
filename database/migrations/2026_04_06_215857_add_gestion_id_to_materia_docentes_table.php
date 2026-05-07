@@ -7,12 +7,14 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::table('materia_docentes', function (Blueprint $table) {
-            $table->foreignId('gestion_id')
-                  ->nullable()
-                  ->constrained('gestions') // 👈 importante
-                  ->cascadeOnDelete();
-        });
+        if (!Schema::hasColumn('materia_docentes', 'gestion_id')) {
+            Schema::table('materia_docentes', function (Blueprint $table) {
+                $table->foreignId('gestion_id')
+                      ->nullable()
+                      ->constrained('gestions') // 👈 importante
+                      ->cascadeOnDelete();
+            });
+        }
     }
 
     public function down(): void

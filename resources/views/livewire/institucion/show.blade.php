@@ -154,8 +154,19 @@
                             </div>
                         </div>
                     </div>
-                    <div class="text-gray-800 dark:text-gray-200 mb-4 px-4">
-                        {{ $post->contenidoPost }}
+                    <div class="text-gray-800 dark:text-gray-200 mb-4 px-4" x-data="{ expanded: false }">
+                        @if(mb_strlen($post->contenidoPost) > 300)
+                            <span x-show="!expanded">
+                                {!! \App\Helpers\HashtagHelper::render(Str::limit($post->contenidoPost, 300, '...')) !!}
+                                <button @click="expanded = true" class="text-blue-600 font-semibold hover:underline">Ver más</button>
+                            </span>
+                            <span x-show="expanded" style="display: none;">
+                                {!! \App\Helpers\HashtagHelper::render($post->contenidoPost) !!}
+                                <button @click="expanded = false" class="text-blue-600 font-semibold hover:underline">Ver menos</button>
+                            </span>
+                        @else
+                            {!! \App\Helpers\HashtagHelper::render($post->contenidoPost) !!}
+                        @endif
                     </div>
 
                     {{-- Imágenes --}}
