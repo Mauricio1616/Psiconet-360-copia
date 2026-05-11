@@ -14,6 +14,7 @@ class Inscripcion extends Model
         'user_id',
         'materia_id',
         'estado',
+        'estado_solicitud',
     ];
 
     public function user()

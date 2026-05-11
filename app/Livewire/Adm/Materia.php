@@ -14,6 +14,7 @@ class Materia extends Component
     public $materia_id;
     public $nombre;
     public $codigo;
+    public $plan;
     public $horas;
     public $turno;
     public $grupo;
@@ -24,6 +25,7 @@ class Materia extends Component
     protected $rules = [
         'nombre' => 'required|string|min:3',
         'codigo' => 'required|string',
+        'plan' => 'required|string',
         'horas' => 'required|integer|min:1',
         'turno' => 'nullable|string',
         'grupo' => 'nullable|string',
@@ -59,6 +61,7 @@ class Materia extends Component
         $this->materia_id = $materia->id;
         $this->nombre = $materia->nombre;
         $this->codigo = $materia->codigo;
+        $this->plan = $materia->plan;
         $this->horas = $materia->horas;
         $this->turno = $materia->turno;
         $this->grupo = $materia->grupo;
@@ -73,18 +76,12 @@ class Materia extends Component
     {
         $this->validate();
 
-        // Check for codigo uniqueness
-        if (!$this->materia_id) {
-            $this->validate(['codigo' => 'unique:materias,codigo']);
-        } else {
-            $this->validate(['codigo' => 'unique:materias,codigo,' . $this->materia_id]);
-        }
-
         if ($this->materia_id) {
             $materia = MateriaModel::withTrashed()->find($this->materia_id);
             $materia->update([
                 'nombre' => $this->nombre,
                 'codigo' => $this->codigo,
+                'plan' => $this->plan,
                 'horas' => $this->horas,
                 'turno' => $this->turno,
                 'grupo' => $this->grupo,
@@ -95,6 +92,7 @@ class Materia extends Component
             MateriaModel::create([
                 'nombre' => $this->nombre,
                 'codigo' => $this->codigo,
+                'plan' => $this->plan,
                 'horas' => $this->horas,
                 'turno' => $this->turno,
                 'grupo' => $this->grupo,
@@ -127,6 +125,7 @@ class Materia extends Component
         $this->materia_id = null;
         $this->nombre = '';
         $this->codigo = '';
+        $this->plan = '';
         $this->horas = '';
         $this->turno = '';
         $this->grupo = '';

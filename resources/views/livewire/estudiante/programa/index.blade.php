@@ -153,80 +153,127 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         @foreach($grupoMaterias as $materia)
                             <div wire:click="handleCardClick({{ $materia->id }})"
-                                class="cursor-pointer group relative bg-white rounded-xl border-2 border-gray-100 hover:border-c-pri/50 transition-all duration-300 hover:shadow-lg overflow-hidden flex flex-col h-full">
-                                {{-- Top Accent Line based on Group --}}
-                                <div
-                                    class="h-1 w-full {{ $materia->grupo == 'A' ? 'bg-blue-400' : ($materia->grupo == 'B' ? 'bg-purple-400' : 'bg-gray-400') }}">
+                                class="cursor-pointer group relative bg-white rounded-xl border border-gray-200 hover:border-c-pri hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col h-full">
+                                
+                                {{-- Top Header Banner (Google Classroom Style) --}}
+                                @php
+                                    $bgColors = [
+                                        'A' => 'bg-gradient-to-r from-blue-600 to-blue-400',
+                                        'B' => 'bg-gradient-to-r from-purple-600 to-purple-400',
+                                        'C' => 'bg-gradient-to-r from-emerald-600 to-emerald-400',
+                                        'D' => 'bg-gradient-to-r from-orange-600 to-orange-400',
+                                    ];
+                                    $headerBg = $bgColors[$materia->grupo] ?? 'bg-gradient-to-r from-slate-700 to-slate-500';
+                                @endphp
+
+                                <div class="{{ $headerBg }} p-5 text-white h-32 flex flex-col justify-between relative transition-all group-hover:opacity-95">
+                                    <div class="flex justify-between items-start">
+                                        <h4 class="text-xl font-bold leading-tight line-clamp-2 w-4/5 drop-shadow-sm">
+                                            {{ $materia->nombre }}
+                                        </h4>
+                                        <span class="text-xs font-bold bg-black/20 px-2 py-1 rounded backdrop-blur-sm ml-2">
+                                            {{ $materia->codigo ?? 'S/C' }}
+                                        </span>
+                                    </div>
+                                    <div class="flex justify-between items-end">
+                                        <p class="text-sm font-medium text-white/90">
+                                            Grupo {{ $materia->grupo ?? 'Único' }} • {{ $materia->plan ?? 'Sin Plan' }}
+                                        </p>
+                                    </div>
                                 </div>
 
-                                <div class="p-5 flex-grow">
-                                    <div class="flex justify-between items-start mb-3">
-                                        <span
-                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $materia->grupo == 'A' ? 'bg-blue-100 text-blue-800' : ($materia->grupo == 'B' ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800') }}">
-                                            Grupo {{ $materia->grupo ?? 'Único' }}
-                                        </span>
-                                        <div class="flex gap-2 items-center">
-                                            @if($materia->programas->first()?->archivo_pdf)
-                                                <span class="text-xs font-medium text-green-600 bg-green-50 border border-green-200 px-2 py-1 rounded flex items-center gap-1" title="Programa subido">
-                                                    <i class="fa-solid fa-circle-check"></i> SUBIDO
-                                                </span>
+                                {{-- Avatar Docente Overlapping --}}
+                                @php
+                                    $asignacion = $materia->asignaciones->first();
+                                @endphp
+                                <div class="relative px-5 h-10">
+                                    @if($asignacion && $asignacion->user)
+                                        <div class="absolute -top-10 right-4 h-16 w-16 bg-white rounded-full p-1 shadow-md">
+                                            @if($asignacion->user->profile_photo_path)
+                                                <img src="{{ Storage::url($asignacion->user->profile_photo_path) }}" alt="{{ $asignacion->user->name }}" class="h-full w-full rounded-full object-cover border border-gray-100">
                                             @else
-                                                <span class="text-xs font-medium text-red-600 bg-red-50 border border-red-200 px-2 py-1 rounded flex items-center gap-1" title="Programa no subido">
-                                                    <i class="fa-solid fa-circle-xmark"></i> NO SUBIDO
-                                                </span>
-                                            @endif
-                                            <span class="text-xs font-mono text-gray-400 bg-gray-50 px-2 py-1 rounded">
-                                                {{ $materia->codigo ?? 'S/C' }}
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <h4 class="text-lg font-bold text-gray-800 mb-2 group-hover:text-c-pri transition-colors">
-                                        {{ $materia->nombre }}
-                                    </h4>
-
-                                    <div class="flex items-center text-sm text-gray-500 mb-4">
-                                        <i class="fa-solid fa-graduation-cap mr-2"></i>
-                                        {{ $semestres[$materia->semestre] ?? $materia->semestre . '° Semestre' }}
-                                    </div>
-
-                                    <hr class="border-gray-100 my-3">
-
-                                    @role('administrador')
-                                    <div class="mt-auto">
-                                        <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
-                                            Docente Asignado
-                                        </p>
-
-                                        @php
-                                            // Get the first assignment that matches the logic
-                                            $asignacion = $materia->asignaciones->first();
-                                        @endphp
-
-                                        @if($asignacion && $asignacion->user)
-                                            <div
-                                                class="flex items-center p-2 bg-gray-50 rounded-lg group-hover:bg-indigo-50 transition-colors">
-                                                <div
-                                                    class="flex-shrink-0 h-8 w-8 rounded-full bg-c-pri/10 flex items-center justify-center text-c-pri font-bold text-xs mr-3">
+                                                <div class="h-full w-full rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold text-xl border border-indigo-100">
                                                     {{ substr($asignacion->user->name, 0, 1) }}{{ substr($asignacion->user->apellido, 0, 1) }}
                                                 </div>
-                                                <div class="min-w-0">
-                                                    <p class="text-sm font-medium text-gray-900 truncate">
-                                                        {{ $asignacion->user->name }} {{ $asignacion->user->apellido }}
-                                                    </p>
-                                                    <p class="text-xs text-gray-500 truncate">
-                                                        Gestión {{ $activeGestion->nombre ?? '' }}
-                                                    </p>
-                                                </div>
+                                            @endif
+                                        </div>
+                                        <p class="pt-3 text-sm text-gray-700 font-semibold truncate w-3/4">
+                                            {{ $asignacion->user->name }} {{ $asignacion->user->apellido }}
+                                        </p>
+                                    @else
+                                        <div class="absolute -top-10 right-4 h-16 w-16 bg-white rounded-full p-1 shadow-md">
+                                            <div class="h-full w-full rounded-full bg-red-50 flex items-center justify-center text-red-400 font-bold border border-red-100">
+                                                <i class="fa-solid fa-user-slash text-xl"></i>
                                             </div>
-                                        @else
-                                            <div class="flex items-center p-2 bg-red-50 rounded-lg border border-red-100">
-                                                <i class="fa-solid fa-user-slash text-red-400 mr-3 ml-1"></i>
-                                                <span class="text-sm text-red-600 font-medium">
-                                                    Sin asignación
-                                                </span>
-                                            </div>
+                                        </div>
+                                        <p class="pt-3 text-sm text-red-500 font-medium italic truncate w-3/4">
+                                            Sin docente asignado
+                                        </p>
+                                    @endif
+                                </div>
+
+                                {{-- Body & Footer --}}
+                                <div class="px-5 pb-5 flex-grow flex flex-col">
+                                    <div class="flex items-center justify-between text-xs text-gray-500 mb-3 mt-1">
+                                        <span class="flex items-center">
+                                            <i class="fa-solid fa-graduation-cap mr-1.5"></i> {{ $semestres[$materia->semestre] ?? $materia->semestre . '° Sem' }}
+                                        </span>
+                                        @if($materia->programas->first()?->archivo_pdf)
+                                            <span class="text-green-600 bg-green-50 px-2 py-0.5 rounded border border-green-100 flex items-center" title="Programa analítico disponible">
+                                                <i class="fa-solid fa-file-pdf mr-1"></i> PDF
+                                            </span>
                                         @endif
+                                    </div>
+
+                                    <hr class="border-gray-100 mb-3 mt-auto">
+
+                                    {{-- Lógica Rol Estudiante --}}
+                                    @if(auth()->user()->hasRole('estudiante') && !auth()->user()->hasRole('administrador') && !auth()->user()->hasRole('docente'))
+                                        @php
+                                            $inscripcion = $materia->inscripciones->first();
+                                        @endphp
+                                        <div class="mt-auto">
+                                            @if(!$inscripcion || $inscripcion->estado_solicitud == 'rechazado')
+                                                <button wire:click.stop="solicitarInscripcion({{ $materia->id }})"
+                                                    class="w-full bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700 transition text-sm flex justify-center items-center gap-2">
+                                                    <i class="fa-solid fa-user-plus"></i> Solicitar Inscripción
+                                                </button>
+                                            @elseif($inscripcion->estado_solicitud == 'pendiente')
+                                                <div class="w-full bg-yellow-50 text-yellow-700 py-2 rounded-lg font-medium text-center border border-yellow-200 cursor-default text-sm flex justify-center items-center gap-2" @click.stop>
+                                                    <i class="fa-solid fa-hourglass-half"></i> Pendiente de Aprobación
+                                                </div>
+                                            @elseif($inscripcion->estado_solicitud == 'aceptado')
+                                                <div class="w-full bg-emerald-50 text-emerald-700 py-2 rounded-lg font-medium text-center border border-emerald-200 text-sm flex justify-center items-center gap-2 hover:bg-emerald-100 transition">
+                                                    <i class="fa-solid fa-circle-check"></i> Inscrito - Clic para ver
+                                                </div>
+                                            @endif
+                                        </div>
+                                    @endif
+
+                                    {{-- Lógica Rol Docente --}}
+                                    @if(auth()->user()->hasRole('docente') && !auth()->user()->hasRole('administrador'))
+                                        @php
+                                            $pendingCount = $materia->inscripciones->where('estado_solicitud', 'pendiente')->count();
+                                            $enrolledCount = $materia->inscripciones->where('estado_solicitud', 'aceptado')->count();
+                                        @endphp
+                                        <div class="mt-auto pt-1 flex gap-2">
+                                            <button wire:click.stop="abrirModalSolicitudes({{ $materia->id }})"
+                                                class="flex-1 bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200 py-2 rounded-lg font-medium transition flex justify-center items-center gap-2 text-sm relative">
+                                                <i class="fa-solid fa-users"></i> Estudiantes ({{ $enrolledCount }})
+                                                @if($pendingCount > 0)
+                                                    <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full shadow-sm animate-pulse">
+                                                        {{ $pendingCount }}
+                                                    </span>
+                                                @endif
+                                            </button>
+                                        </div>
+                                    @endif
+
+                                    {{-- Lógica Rol Administrador --}}
+                                    @role('administrador')
+                                    <div class="mt-auto flex justify-between items-center text-xs text-gray-400">
+                                        <span>Gestión {{ $activeGestion->nombre ?? '' }}</span>
+                                        <span>Gestor de Programa</span>
                                     </div>
                                     @endrole
                                 </div>
@@ -239,5 +286,5 @@
     </div>
 
     @include('livewire.estudiante.programa.createDetalle')
-    @include('livewire.estudiante.programa.seguimientoModal')
+    @include('livewire.estudiante.programa.solicitudesModal')
 </div>

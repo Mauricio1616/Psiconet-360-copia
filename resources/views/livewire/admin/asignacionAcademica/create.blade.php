@@ -45,7 +45,7 @@
                                         Gestión
                                     </label>
                                     <select wire:model.live="gestion_id"
-                                        class="w-full border-2 border-gray-300 rounded-lg px-4 py-2 text-base focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                                        class="w-full border-2 rounded-lg px-4 py-2 text-base focus:ring-2 focus:border-indigo-500 transition @error('gestion_id') border-red-500 focus:ring-red-500 @else border-gray-300 focus:ring-indigo-500 @enderror">
                                         <option value="">Seleccione Gestión</option>
                                         @foreach($gestiones as $gestion)
                                             <option value="{{ $gestion->id }}">

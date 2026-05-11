@@ -36,6 +36,11 @@
                                                     <span class="bg-gray-100 text-gray-600 py-1 px-2 rounded text-xs font-semibold">
                                                         {{ $materia->codigo ?? 'S/S' }}
                                                     </span>
+                                                    @if($materia->plan)
+                                                        <span class="bg-indigo-50 text-indigo-600 border border-indigo-100 py-1 px-2 rounded text-xs font-semibold ml-1">
+                                                            {{ $materia->plan }}
+                                                        </span>
+                                                    @endif
                                                 </div>
                                                 <div class="mt-2 space-y-1">
                                                     @forelse($materia->asignaciones as $asignacion)
