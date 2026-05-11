@@ -1,8 +1,8 @@
 @if ($openCommentModal)
-    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/90">
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/90" wire:click.self="cerrarModalComentario">
 
         <!-- Botón cerrar (arriba derecha) -->
-        <button wire:click="cerrarModalComentario" class="absolute top-4 right-4 text-white hover:bg-white/20 w-10 h-10 rounded-full flex items-center justify-center text-2xl transition z-50">
+        <button wire:click="cerrarModalComentario" class="absolute top-4 right-4 bg-black/50 text-white hover:bg-black/70 w-10 h-10 rounded-full flex items-center justify-center text-xl transition z-[60]">
             <i class="fa-solid fa-times"></i>
         </button>
 
@@ -63,7 +63,7 @@
             </div>
 
             <!-- Lado derecho: Comentarios -->
-            <div class="w-full md:w-1/3 flex flex-col h-full bg-white">
+            <div class="w-full md:w-1/3 flex flex-col flex-1 md:h-full bg-white min-h-0">
 
                 <!-- Header de la publicación (autor) -->
                 <div class="p-4 border-b border-gray-200 flex items-center space-x-3">
