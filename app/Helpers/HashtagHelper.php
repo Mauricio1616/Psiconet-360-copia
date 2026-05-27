@@ -49,8 +49,8 @@ class HashtagHelper
 
         foreach ($tags as $tagName) {
             $hashtag = Hashtag::firstOrCreate(
-                ['nombre' => $tagName],
-                ['slug' => Str::slug($tagName)]
+                ['slug' => Str::slug($tagName)],
+                ['nombre' => $tagName]
             );
             
             $hashtagIds[] = $hashtag->id;

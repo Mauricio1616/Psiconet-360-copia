@@ -67,10 +67,26 @@
 
                 <!-- Header de la publicación (autor) -->
                 <div class="p-4 border-b border-gray-200 flex items-center space-x-3">
-                    <img src="{{ $selectedPost->user->profile_photo_path ? asset('storage/' . $selectedPost->user->profile_photo_path) : 'https://i.ibb.co/GQS5RfQV/user.jpg' }}" alt="Perfil" class="w-10 h-10 rounded-full object-cover border border-gray-200">
+                    <div class="h-10 w-10 rounded-full overflow-hidden bg-gray-100 flex-shrink-0 border border-gray-200">
+                        @if ($selectedPost->institucion)
+                            @if ($selectedPost->institucion->profile_photo_path)
+                                <img src="{{ asset('storage/' . $selectedPost->institucion->profile_photo_path) }}" class="w-full h-full object-cover">
+                            @else
+                                <div class="w-full h-full flex items-center justify-center bg-indigo-100 text-indigo-500 font-bold">
+                                    {{ strtoupper(substr($selectedPost->institucion->nombre, 0, 1)) }}
+                                </div>
+                            @endif
+                        @else
+                            <img src="{{ $selectedPost->user->profile_photo_path ? asset('storage/' . $selectedPost->user->profile_photo_path) : 'https://i.ibb.co/GQS5RfQV/user.jpg' }}" alt="Perfil" class="w-full h-full object-cover">
+                        @endif
+                    </div>
                     <div>
                         <span class="font-bold text-gray-900 text-[15px] hover:underline cursor-pointer">
-                            {{ $selectedPost->user->name }} {{ $selectedPost->user->apellido }}
+                            @if ($selectedPost->institucion)
+                                {{ $selectedPost->institucion->nombre }}
+                            @else
+                                {{ $selectedPost->user->name }} {{ $selectedPost->user->apellido }}
+                            @endif
                         </span>
                         <p class="text-xs text-gray-500">{{ $selectedPost->created_at->diffForHumans() }}</p>
                     </div>

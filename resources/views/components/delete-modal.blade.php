@@ -1,5 +1,5 @@
-<div x-data="{ open: false, id: null }"
-     x-on:confirm-delete.window="open = true; id = $event.detail.id"
+<div x-data="{ open: false, id: null, method: 'delete' }"
+     x-on:confirm-delete.window="open = true; id = $event.detail.id; method = $event.detail.method || 'delete'"
      x-show="open"
      x-cloak
      class="fixed inset-0 z-40 min-h-full overflow-y-auto overflow-x-hidden transition flex items-center">
@@ -31,7 +31,7 @@
                         class="px-4 py-2 text-sm rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
                         Cancelar
                     </button>
-                    <button type="button" @click="$wire.delete(id); open = false"
+                    <button type="button" @click="$wire[method](id); open = false"
                         class="px-4 py-2 text-sm rounded-lg bg-red-600 text-white hover:bg-red-500">
                         Eliminar
                     </button>
