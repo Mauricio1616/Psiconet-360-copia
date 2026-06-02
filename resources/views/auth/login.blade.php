@@ -24,8 +24,8 @@
                 <form method="POST" action="{{ route('login') }}" class="space-y-6">
                     @csrf
                     <!-- Texto en desktop -->
-                    <h1 class="hidden md:block text-4xl font-bold mb-6 text-[#022873] text-center md:text-left">Psiconet
-                        - 360</h1>
+                   <img src="{{ asset('img/logo.png') }}" alt="Psiconet 360"
+                        class="mx-auto w-28 h-auto drop-shadow-[0_10px_10px_rgba(0,0,0,0.4)]">
 
                     <div class="relative">
                         <x-input id="registroUniversitario" type="text" name="registroUniversitario"
