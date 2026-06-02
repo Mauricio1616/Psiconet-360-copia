@@ -121,7 +121,7 @@
                                 <div class="overflow-x-auto border-2 border-gray-200 rounded-lg p-4 bg-gray-50" style="max-height: calc(100vh - 400px);">
                                     @php
                                         $materiasBySemestre = $materias->groupBy('semestre')->sortKeys();
-                                        $allSemestres = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+                                        $allSemestres = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
                                     @endphp
                                     
                                     <div class="flex gap-4 min-w-max">
@@ -135,7 +135,13 @@
                                                 style="width: 130px;">
                                                 {{-- Semestre Header --}}
                                                 <div class="bg-gray-100 text-gray-600 px-3 py-2 rounded-t-lg font-bold text-sm text-center border-b-2 border-gray-300">
-                                                    {{ $sem }}°
+                                                    @if($sem == '11')
+                                                        Electivas
+                                                    @elseif($sem == '12')
+                                                        Talleres
+                                                    @else
+                                                        {{ $sem }}°
+                                                    @endif
                                                 </div>
                                                 
                                                 {{-- Materias Cards Stack --}}

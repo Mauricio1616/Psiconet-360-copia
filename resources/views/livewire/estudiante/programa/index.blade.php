@@ -130,6 +130,8 @@
             '8' => 'Octavo Semestre',
             '9' => 'Noveno Semestre',
             '10' => 'Décimo Semestre',
+            '11' => 'Electivas',
+            '12' => 'Talleres',
         ];
 
         // Group materias by semestre manually to ensure order

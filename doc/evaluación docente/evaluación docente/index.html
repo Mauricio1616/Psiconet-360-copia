@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación Docente - PSICONET 360</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <img src="logo.jpeg" alt="Logo PSICONET" class="logo" onerror="this.style.display='none'">
+        <div class="step-indicator" id="stepText">Instrucciones</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div class="form-body">
+        <form id="evaluationForm">
+
+            <!-- PASO 0: INSTRUCCIONES -->
+            <div class="step-section active" data-step="0">
+                <div class="intro-container">
+                    <div class="intro-icon">📋</div>
+                    <h2 class="section-title" style="justify-content: center; margin-bottom: 10px;">Evaluación del Desempeño Docente</h2>
+                    <p class="intro-text">Bienvenido. Tu opinión es fundamental para mejorar nuestro proceso académico.</p>
+                    
+                    <ul class="instructions-list">
+                        <li>Lea cuidadosamente cada una de las preguntas antes de responder.</li>
+                        <li>Debe completar todas las preguntas de cada sección para poder avanzar.</li>
+                        <li>Al finalizar, presione <strong>GRABAR EVALUACIÓN</strong>.</li>
+                        <li>Una vez guardada, no podrá ser modificada.</li>
+                        <li>Garantizamos total confidencialidad. De su sinceridad depende la confiabilidad de los resultados.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PASO 1: SECCIÓN I -->
+            <div class="step-section" data-step="1">
+                <h2 class="section-title">I. Asistencia y Puntualidad</h2>
+                
+                <div class="question-block" id="q1-block">
+                    <div class="question-text">1. La asistencia del docente a clases presenciales o en plataforma virtual a la fecha es:</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q1" value="Buena"><span class="card-content">Buena (80% a 100%)</span></label>
+                        <label class="option-card"><input type="radio" name="q1" value="Regular"><span class="card-content">Regular (60% al 79%)</span></label>
+                        <label class="option-card"><input type="radio" name="q1" value="Mala"><span class="card-content">Mala (menos de 60%)</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q2-block">
+                    <div class="question-text">2. El cumplimiento del docente en el horario de entrada y salida a clases presenciales o en plataforma virtual es:</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q2" value="Excelente"><span class="card-content">Excelente</span></label>
+                        <label class="option-card"><input type="radio" name="q2" value="Muy bueno"><span class="card-content">Muy bueno</span></label>
+                        <label class="option-card"><input type="radio" name="q2" value="Bueno"><span class="card-content">Bueno</span></label>
+                        <label class="option-card"><input type="radio" name="q2" value="Regular"><span class="card-content">Regular</span></label>
+                        <label class="option-card"><input type="radio" name="q2" value="Malo"><span class="card-content">Malo</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 2: SECCIÓN II -->
+            <div class="step-section" data-step="2">
+                <h2 class="section-title">II. Formación y Planificación</h2>
+                
+                <div class="question-block" id="q3-block">
+                    <div class="question-text">3. El conocimiento y dominio de la asignatura que muestra el docente:</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q3" value="Excelente"><span class="card-content">Excelente</span></label>
+                        <label class="option-card"><input type="radio" name="q3" value="Muy bueno"><span class="card-content">Muy bueno</span></label>
+                        <label class="option-card"><input type="radio" name="q3" value="Bueno"><span class="card-content">Bueno</span></label>
+                        <label class="option-card"><input type="radio" name="q3" value="Regular"><span class="card-content">Regular</span></label>
+                        <label class="option-card"><input type="radio" name="q3" value="Malo"><span class="card-content">Malo</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q4-block">
+                    <div class="question-text">4. ¿El docente aplicó la metodología adecuada a la modalidad (presencial, virtual, etc.)?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q4" value="Si aplicó"><span class="card-content">Si aplicó</span></label>
+                        <label class="option-card"><input type="radio" name="q4" value="Muchas veces"><span class="card-content">Muchas veces</span></label>
+                        <label class="option-card"><input type="radio" name="q4" value="Pocas veces"><span class="card-content">Pocas veces</span></label>
+                        <label class="option-card"><input type="radio" name="q4" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q4" value="No aplicó"><span class="card-content">No aplicó</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q5-block">
+                    <div class="question-text">5. El docente presentó los objetivos/competencias de la asignatura en sus primeras clases de manera:</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q5" value="Muy clara"><span class="card-content">Muy clara</span></label>
+                        <label class="option-card"><input type="radio" name="q5" value="Poco clara"><span class="card-content">Poco clara</span></label>
+                        <label class="option-card"><input type="radio" name="q5" value="No lo hizo"><span class="card-content">No lo hizo</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q6-block">
+                    <div class="question-text">6. ¿Presentó su sistema de evaluación en sus primeras clases?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q6" value="Sí"><span class="card-content">Sí</span></label>
+                        <label class="option-card"><input type="radio" name="q6" value="No"><span class="card-content">No</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q7-block">
+                    <div class="question-text">7. ¿Hace conocer las fechas de evaluaciones y actividades académicas?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q7" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q7" value="Con frecuencia"><span class="card-content">Con frecuencia</span></label>
+                        <label class="option-card"><input type="radio" name="q7" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q7" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q7" value="Nunca"><span class="card-content">Nunca</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q8-block">
+                    <div class="question-text">8. ¿Presentó su programa de asignatura y cronograma en sus primeras clases?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q8" value="Sí"><span class="card-content">Sí</span></label>
+                        <label class="option-card"><input type="radio" name="q8" value="No"><span class="card-content">No</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 3: SECCIÓN III -->
+            <div class="step-section" data-step="3">
+                <h2 class="section-title">III. Comunicación</h2>
+                
+                <div class="question-block" id="q9-block">
+                    <div class="question-text">9. La comunicación oral del docente con los estudiantes es:</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q9" value="Excelente"><span class="card-content">Excelente</span></label>
+                        <label class="option-card"><input type="radio" name="q9" value="Muy buena"><span class="card-content">Muy buena</span></label>
+                        <label class="option-card"><input type="radio" name="q9" value="Buena"><span class="card-content">Buena</span></label>
+                        <label class="option-card"><input type="radio" name="q9" value="Regular"><span class="card-content">Regular</span></label>
+                        <label class="option-card"><input type="radio" name="q9" value="Mala"><span class="card-content">Mala</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q10-block">
+                    <div class="question-text">10. ¿Los medios de enseñanza (herramientas digitales, plataformas, etc.) han sido utilizados adecuadamente?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q10" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q10" value="Con frecuencia"><span class="card-content">Con frecuencia</span></label>
+                        <label class="option-card"><input type="radio" name="q10" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q10" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q10" value="Nunca"><span class="card-content">Nunca</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q11-block">
+                    <div class="question-text">11. ¿El docente desarrolla con claridad los contenidos de la materia?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q11" value="Muy claro"><span class="card-content">Muy claro</span></label>
+                        <label class="option-card"><input type="radio" name="q11" value="Bastante claro"><span class="card-content">Bastante claro</span></label>
+                        <label class="option-card"><input type="radio" name="q11" value="Claro"><span class="card-content">Claro</span></label>
+                        <label class="option-card"><input type="radio" name="q11" value="Poco claro"><span class="card-content">Poco claro</span></label>
+                        <label class="option-card"><input type="radio" name="q11" value="No explica"><span class="card-content">No explica</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q12-block">
+                    <div class="question-text">12. ¿El docente motiva e inspira confianza para plantear dudas o expresar opiniones?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q12" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q12" value="Con frecuencia"><span class="card-content">Con frecuencia</span></label>
+                        <label class="option-card"><input type="radio" name="q12" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q12" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q12" value="Nunca"><span class="card-content">Nunca</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q13-block">
+                    <div class="question-text">13. ¿Crea un clima de cordialidad y respeto en el aula?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q13" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q13" value="Con frecuencia"><span class="card-content">Con frecuencia</span></label>
+                        <label class="option-card"><input type="radio" name="q13" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q13" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q13" value="Nunca"><span class="card-content">Nunca</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 4: SECCIÓN IV -->
+            <div class="step-section" data-step="4">
+                <h2 class="section-title">IV. Desarrollo del Programa</h2>
+                
+                <div class="question-block" id="q14-block">
+                    <div class="question-text">14. Desarrolla la asignatura con una secuencia lógica en temas y contenidos:</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q14" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q14" value="Con frecuencia"><span class="card-content">Con frecuencia</span></label>
+                        <label class="option-card"><input type="radio" name="q14" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q14" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q14" value="Nunca"><span class="card-content">Nunca</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q15-block">
+                    <div class="question-text">15. ¿Parte de la bibliografía sugerida es actualizada (últimos 10 años)?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q15" value="Si"><span class="card-content">Sí</span></label>
+                        <label class="option-card"><input type="radio" name="q15" value="No"><span class="card-content">No</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q16-block">
+                    <div class="question-text">16. ¿Los trabajos prácticos han sido coherentes con el contenido?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q16" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q16" value="Con frecuencia"><span class="card-content">Con frecuencia</span></label>
+                        <label class="option-card"><input type="radio" name="q16" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q16" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q16" value="Nunca"><span class="card-content">Nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q16" value="No programaron"><span class="card-content">No se programaron trabajos</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q17-block">
+                    <div class="question-text">17. ¿Cumple el cronograma de avance a la fecha de llenado de este formulario?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q17" value="Si"><span class="card-content">Sí</span></label>
+                        <label class="option-card"><input type="radio" name="q17" value="No"><span class="card-content">No</span></label>
+                        <label class="option-card" style="flex: 1 1 100%;"><input type="radio" name="q17" value="Causa ajena"><span class="card-content">No se cumplió por situaciones ajenas al docente</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 5: SECCIÓN V -->
+            <div class="step-section" data-step="5">
+                <h2 class="section-title">V. Prácticas de Campo, Laboratorio y Talleres</h2>
+                
+                <div class="question-block" id="q18-block">
+                    <div class="question-text">18. ¿Explica el proceso de desarrollo de las prácticas a realizar?:</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q18" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q18" value="Con frecuencia"><span class="card-content">Con frecuencia</span></label>
+                        <label class="option-card"><input type="radio" name="q18" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q18" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q18" value="Nunca"><span class="card-content">Nunca</span></label>
+                        <label class="option-card" style="flex: 1 1 100%;"><input type="radio" name="q18" value="Sin practicas"><span class="card-content">Asignatura sin prácticas / No se realizaron (Ajenas al docente)</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q19-block">
+                    <div class="question-text">19. ¿Utiliza guías de prácticas elaboradas con anticipación?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q19" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q19" value="Con frecuencia"><span class="card-content">Con frecuencia</span></label>
+                        <label class="option-card"><input type="radio" name="q19" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q19" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q19" value="Nunca"><span class="card-content">Nunca</span></label>
+                        <label class="option-card" style="flex: 1 1 100%;"><input type="radio" name="q19" value="Sin practicas"><span class="card-content">Asignatura sin prácticas / No se realizaron (Ajenas al docente)</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q20-block">
+                    <div class="question-text">20. ¿Imparte personalmente el laboratorio, taller y/o prácticas?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q20" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q20" value="Con frecuencia"><span class="card-content">Con frecuencia</span></label>
+                        <label class="option-card"><input type="radio" name="q20" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q20" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q20" value="Solo auxiliar"><span class="card-content">Nunca asiste / Solo Auxiliar</span></label>
+                        <label class="option-card" style="flex: 1 1 100%;"><input type="radio" name="q20" value="Sin practicas"><span class="card-content">Asignatura sin prácticas / No se realizaron (Ajenas al docente)</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q21-block">
+                    <div class="question-text">21. ¿Orienta en la interpretación de los resultados de laboratorio o prácticas?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q21" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q21" value="Con frecuencia"><span class="card-content">Con frecuencia</span></label>
+                        <label class="option-card"><input type="radio" name="q21" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q21" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q21" value="Solo auxiliar"><span class="card-content">Nunca / Solo Auxiliar</span></label>
+                        <label class="option-card" style="flex: 1 1 100%;"><input type="radio" name="q21" value="Sin practicas"><span class="card-content">Asignatura sin prácticas / No se realizaron (Ajenas al docente)</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 6: SECCIÓN VI -->
+            <div class="step-section" data-step="6">
+                <h2 class="section-title">VI. Evaluación</h2>
+                
+                <div class="question-block" id="q22-block">
+                    <div class="question-text">22. ¿Las evaluaciones fueron estructuradas de acuerdo con los contenidos desarrollados?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q22" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q22" value="Con frecuencia"><span class="card-content">Con frecuencia</span></label>
+                        <label class="option-card"><input type="radio" name="q22" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q22" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q22" value="Nunca"><span class="card-content">Nunca</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q23-block">
+                    <div class="question-text">23. ¿Las evaluaciones son claras y de acuerdo al contenido?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q23" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q23" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q23" value="Nunca"><span class="card-content">Nunca</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q24-block">
+                    <div class="question-text">24. ¿El tiempo asignado a las evaluaciones es suficiente?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q24" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q24" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q24" value="Nunca"><span class="card-content">Nunca</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q25-block">
+                    <div class="question-text">25. ¿Entrega los resultados de las evaluaciones en la siguiente semana de haberla realizado?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q25" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q25" value="Con frecuencia"><span class="card-content">Con frecuencia</span></label>
+                        <label class="option-card"><input type="radio" name="q25" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q25" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q25" value="Nunca"><span class="card-content">Nunca</span></label>
+                    </div>
+                </div>
+
+                <div class="question-block" id="q26-block">
+                    <div class="question-text">26. ¿Analiza y resuelve en clases los resultados en la siguiente semana?</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q26" value="Siempre"><span class="card-content">Siempre</span></label>
+                        <label class="option-card"><input type="radio" name="q26" value="Con frecuencia"><span class="card-content">Con frecuencia</span></label>
+                        <label class="option-card"><input type="radio" name="q26" value="A veces"><span class="card-content">A veces</span></label>
+                        <label class="option-card"><input type="radio" name="q26" value="Casi nunca"><span class="card-content">Casi nunca</span></label>
+                        <label class="option-card"><input type="radio" name="q26" value="Nunca"><span class="card-content">Nunca</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 7: SECCIÓN VII -->
+            <div class="step-section" data-step="7">
+                <h2 class="section-title">VII. Apreciación Global</h2>
+                
+                <div class="question-block" id="q27-block">
+                    <div class="question-text">27. Califique en forma global el desempeño del (la) docente hasta la fecha:</div>
+                    <div class="options-grid">
+                        <label class="option-card"><input type="radio" name="q27" value="Excelente"><span class="card-content">Excelente 🌟</span></label>
+                        <label class="option-card"><input type="radio" name="q27" value="Muy bueno"><span class="card-content">Muy bueno 👍</span></label>
+                        <label class="option-card"><input type="radio" name="q27" value="Bueno"><span class="card-content">Bueno 🙂</span></label>
+                        <label class="option-card"><input type="radio" name="q27" value="Regular"><span class="card-content">Regular 😐</span></label>
+                        <label class="option-card"><input type="radio" name="q27" value="Deficiente"><span class="card-content">Deficiente 👎</span></label>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Controles del Wizard -->
+    <div class="footer">
+        <button type="button" class="btn btn-prev" id="btnPrev" style="display: none;">
+            ◀ Anterior
+        </button>
+        <button type="button" class="btn btn-next" id="btnNext">
+            Comenzar ▶
+        </button>
+        <button type="submit" form="evaluationForm" class="btn btn-submit" id="btnSubmit">
+            Grabar Evaluación ✅
+        </button>
+    </div>
+
+</div>
+
+<!-- Modal -->
+<div id="systemModal" class="modal-overlay">
+    <div class="modal-box">
+        <div id="modalIcon" class="modal-icon"></div>
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <p id="modalMessage" class="modal-message"></p>
+        <button type="button" class="btn-modal" onclick="closeModal()">Entendido</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

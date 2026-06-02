@@ -1,0 +1,399 @@
+:root {
+            --primary-blue: #0b3168;
+            --primary-blue-hover: #08244f;
+            --secondary-red: #c1121f;
+            --secondary-red-hover: #a00f19;
+            --bg-body: #f4f7fb;
+            --bg-card: #ffffff;
+            --text-dark: #2d3748;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+            --error-color: #e53e3e;
+            --error-bg: #fff5f5;
+            --success-color: #38a169;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 10px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 850px;
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 80vh;
+        }
+
+        /* --- Header y Progreso --- */
+        .header {
+            padding: 25px 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .logo {
+            max-width: 140px;
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .system-title {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .system-title .blue { color: var(--primary-blue); }
+        .system-title .red { color: var(--secondary-red); }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background-color: #edf2f7;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-red));
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step-indicator {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        /* --- Cuerpo del Formulario --- */
+        .form-body {
+            flex-grow: 1;
+            padding: 30px;
+            position: relative;
+            overflow: hidden; /* Para las animaciones */
+        }
+
+        .step-section {
+            display: none;
+            animation: fadeInRight 0.4s ease forwards;
+        }
+
+        .step-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .section-title {
+            color: var(--primary-blue);
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 20px;
+            background-color: var(--secondary-red);
+            border-radius: 4px;
+        }
+
+        /* --- Estilo de Preguntas y Tarjetas Interactivas --- */
+        .question-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .question-block.error {
+            border-color: var(--error-color);
+            background-color: var(--error-bg);
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .option-card {
+            flex: 1 1 calc(33.333% - 12px);
+            min-width: 140px;
+            position: relative;
+        }
+
+        /* Ocultar el radio button por defecto */
+        .option-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        /* Diseño de la tarjeta interactiva */
+        .card-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px 15px;
+            height: 100%;
+            background-color: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+
+        .card-content:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            background-color: #f0f4f8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Estilo cuando está seleccionado */
+        .option-card input[type="radio"]:checked + .card-content {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(11, 49, 104, 0.25);
+        }
+
+        /* --- Pantalla de Instrucciones --- */
+        .intro-container {
+            text-align: center;
+            padding: 20px 10px;
+        }
+        .intro-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        .intro-text {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+        .instructions-list {
+            text-align: left;
+            background: #f8fafc;
+            padding: 20px 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-blue);
+            margin-bottom: 30px;
+        }
+        .instructions-list li {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        /* --- Footer y Botones --- */
+        .footer {
+            padding: 20px 30px;
+            background-color: #f8fafc;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-prev {
+            background-color: var(--bg-card);
+            color: var(--text-muted);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-prev:hover {
+            background-color: var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .btn-next {
+            background-color: var(--primary-blue);
+            color: white;
+            margin-left: auto;
+            box-shadow: 0 4px 10px rgba(11, 49, 104, 0.2);
+        }
+
+        .btn-next:hover {
+            background-color: var(--primary-blue-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(11, 49, 104, 0.3);
+        }
+
+        .btn-submit {
+            background-color: var(--secondary-red);
+            color: white;
+            margin-left: auto;
+            box-shadow: 0 4px 10px rgba(193, 18, 31, 0.2);
+            display: none; /* Se muestra al final */
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(193, 18, 31, 0.3);
+        }
+
+        /* Modal Interactivo */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .modal-message {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .btn-modal {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .btn-modal:hover {
+            background-color: var(--primary-blue-hover);
+        }
+
+        /* Responsividad */
+        @media (max-width: 600px) {
+            .option-card {
+                flex: 1 1 100%;
+            }
+            .form-body {
+                padding: 20px 15px;
+            }
+            .header {
+                padding: 20px 15px 15px;
+            }
+            .btn {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+        }

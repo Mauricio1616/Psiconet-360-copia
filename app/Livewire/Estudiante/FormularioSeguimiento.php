@@ -16,13 +16,9 @@ class FormularioSeguimiento extends Component
     public $yaRealizado = false;
 
     public $respuestas = [
-        'q2_1' => null, 'q2_2' => null, 'q2_3' => null, 'q2_4' => null, 'q2_5' => null, 'q2_6' => null, 'q2_7' => null, 'q2_8' => null,
-        'q3_1' => null, 'q3_2' => null, 'q3_3' => null, 'q3_4' => null, 'q3_5' => null,
-        'q4_1' => null, 'q4_2' => null, 'q4_3' => null,
-        'q5_1' => null, 'q5_2' => null, 'q5_3' => null, 'q5_4' => null, 'q5_5' => null,
-        'q6_evidencias' => [],
-        'q7_1' => '', 'q7_2' => '', 'q7_3' => '', 'q7_4' => '',
-        'q8_1' => null, 'q8_2' => null, 'q8_3' => null, 'q8_motivo' => ''
+        'q1' => null, 'q2' => null, 'q3' => null, 'q4' => null, 'q5' => null, 'q6' => null, 'q7' => null, 'q8' => null, 'q9' => null, 'q10' => null,
+        'q11' => null, 'q12' => null, 'q13' => null, 'q14' => null, 'q15' => null, 'q16' => null, 'q17' => null, 'q18' => null, 'q19' => null, 'q20' => null,
+        'q21' => null, 'q22' => null, 'q23' => null, 'q24' => null, 'q25' => null, 'q26' => null, 'q27' => null
     ];
 
     public function mount($materia)
@@ -65,34 +61,14 @@ class FormularioSeguimiento extends Component
     {
         if ($this->yaRealizado) return;
 
-        $rules = [
-            'respuestas.q2_1' => 'required', 'respuestas.q2_2' => 'required', 'respuestas.q2_3' => 'required', 'respuestas.q2_4' => 'required',
-            'respuestas.q2_5' => 'required', 'respuestas.q2_6' => 'required', 'respuestas.q2_7' => 'required', 'respuestas.q2_8' => 'required',
-            'respuestas.q3_1' => 'required', 'respuestas.q3_2' => 'required', 'respuestas.q3_3' => 'required', 'respuestas.q3_4' => 'required', 'respuestas.q3_5' => 'required',
-            'respuestas.q4_1' => 'required', 'respuestas.q4_2' => 'required', 'respuestas.q4_3' => 'required',
-            'respuestas.q5_1' => 'required', 'respuestas.q5_2' => 'required', 'respuestas.q5_3' => 'required', 'respuestas.q5_4' => 'required', 'respuestas.q5_5' => 'required',
-            'respuestas.q6_evidencias' => 'required|array|min:1',
-            'respuestas.q7_1' => 'required', 'respuestas.q7_2' => 'required', 'respuestas.q7_3' => 'required', 'respuestas.q7_4' => 'required',
-            'respuestas.q8_1' => 'required', 'respuestas.q8_2' => 'required', 'respuestas.q8_3' => 'required',
-        ];
+        $rules = [];
+        for ($i = 1; $i <= 27; $i++) {
+            $rules['respuestas.q' . $i] = 'required';
+        }
 
         $messages = [
             'respuestas.*.required' => 'Esta pregunta es obligatoria.',
-            'respuestas.q6_evidencias.required' => 'Debes seleccionar al menos una evidencia (o "Ninguna").',
-            'respuestas.q6_evidencias.min' => 'Debes seleccionar al menos una evidencia (o "Ninguna").',
         ];
-
-        $tieneAlerta = (
-            (isset($this->respuestas['q8_1']) && $this->respuestas['q8_1'] === 'si') || 
-            (isset($this->respuestas['q8_2']) && $this->respuestas['q8_2'] === 'si') || 
-            (isset($this->respuestas['q8_3']) && $this->respuestas['q8_3'] === 'si')
-        );
-
-        if ($tieneAlerta) {
-            $rules['respuestas.q8_motivo'] = 'required|min:10';
-            $messages['respuestas.q8_motivo.required'] = 'Debe explicar el motivo de la alerta académica.';
-            $messages['respuestas.q8_motivo.min'] = 'El motivo debe tener al menos 10 caracteres.';
-        }
 
         try {
             $this->validate($rules, $messages);
@@ -111,7 +87,7 @@ class FormularioSeguimiento extends Component
             'materia_id' => $this->materia->id,
             'gestion_id' => $this->gestionActiva ? $this->gestionActiva->id : null,
             'respuestas' => $payload,
-            'tiene_alerta' => $tieneAlerta,
+            'tiene_alerta' => false,
         ]);
 
         session()->flash('message', 'Formulario de seguimiento enviado correctamente. ¡Gracias por tu participación!');
@@ -122,68 +98,65 @@ class FormularioSeguimiento extends Component
     {
         return [
             [
-                'seccion' => 'Seguimiento del Avance Académico',
+                'seccion' => 'I. Asistencia y Puntualidad',
                 'preguntas' => [
-                    ['id' => 'q2_1', 'pregunta' => '¿El docente desarrolla los temas según el programa académico?', 'respuesta' => $this->respuestas['q2_1']],
-                    ['id' => 'q2_2', 'pregunta' => '¿El avance registrado coincide con lo realizado en clases?', 'respuesta' => $this->respuestas['q2_2']],
-                    ['id' => 'q2_3', 'pregunta' => '¿Las unidades se desarrollan en orden?', 'respuesta' => $this->respuestas['q2_3']],
-                    ['id' => 'q2_4', 'pregunta' => '¿El docente cumple con las horas de clase programadas?', 'respuesta' => $this->respuestas['q2_4']],
-                    ['id' => 'q2_5', 'pregunta' => '¿Se respetan las fechas del cronograma?', 'respuesta' => $this->respuestas['q2_5']],
-                    ['id' => 'q2_6', 'pregunta' => '¿Las actividades realizadas corresponden al contenido planificado?', 'respuesta' => $this->respuestas['q2_6']],
-                    ['id' => 'q2_7', 'pregunta' => '¿El avance actual de la materia es adecuado?', 'respuesta' => $this->respuestas['q2_7']],
-                    ['id' => 'q2_8', 'pregunta' => '¿El docente concluye los temas planificados en cada clase?', 'respuesta' => $this->respuestas['q2_8']]
+                    ['id' => 'q1', 'pregunta' => 'La asistencia del docente a clases presenciales o en plataforma virtual a la fecha es:', 'respuesta' => $this->respuestas['q1']],
+                    ['id' => 'q2', 'pregunta' => 'El cumplimiento del docente en el horario de entrada y salida a clases presenciales o en plataforma virtual es:', 'respuesta' => $this->respuestas['q2']],
                 ]
             ],
             [
-                'seccion' => 'Desarrollo de Contenidos',
+                'seccion' => 'II. Formación y Planificación',
                 'preguntas' => [
-                    ['id' => 'q3_1', 'pregunta' => '¿El docente presentó el programa analítico al inicio?', 'respuesta' => $this->respuestas['q3_1']],
-                    ['id' => 'q3_2', 'pregunta' => '¿Se socializaron los criterios de evaluación?', 'respuesta' => $this->respuestas['q3_2']],
-                    ['id' => 'q3_3', 'pregunta' => '¿Se entregan materiales de apoyo?', 'respuesta' => $this->respuestas['q3_3']],
-                    ['id' => 'q3_4', 'pregunta' => '¿Se realizan prácticas o actividades relacionadas?', 'respuesta' => $this->respuestas['q3_4']],
-                    ['id' => 'q3_5', 'pregunta' => '¿Se explican claramente los contenidos?', 'respuesta' => $this->respuestas['q3_5']]
+                    ['id' => 'q3', 'pregunta' => 'El conocimiento y dominio de la asignatura que muestra el docente:', 'respuesta' => $this->respuestas['q3']],
+                    ['id' => 'q4', 'pregunta' => '¿El docente aplicó la metodología adecuada a la modalidad (presencial, virtual, etc.)?', 'respuesta' => $this->respuestas['q4']],
+                    ['id' => 'q5', 'pregunta' => 'El docente presentó los objetivos/competencias de la asignatura en sus primeras clases de manera:', 'respuesta' => $this->respuestas['q5']],
+                    ['id' => 'q6', 'pregunta' => '¿Presentó su sistema de evaluación en sus primeras clases?', 'respuesta' => $this->respuestas['q6']],
+                    ['id' => 'q7', 'pregunta' => '¿Hace conocer las fechas de evaluaciones y actividades académicas?', 'respuesta' => $this->respuestas['q7']],
+                    ['id' => 'q8', 'pregunta' => '¿Presentó su programa de asignatura y cronograma en sus primeras clases?', 'respuesta' => $this->respuestas['q8']],
                 ]
             ],
             [
-                'seccion' => 'Control de Cumplimiento',
+                'seccion' => 'III. Comunicación',
                 'preguntas' => [
-                    ['id' => 'q4_1', 'pregunta' => '¿Cómo considera el avance de la materia?', 'respuesta' => $this->respuestas['q4_1']],
-                    ['id' => 'q4_2', 'pregunta' => '¿Cuánto del programa considera que se ha desarrollado?', 'respuesta' => $this->respuestas['q4_2']],
-                    ['id' => 'q4_3', 'pregunta' => '¿Existen temas pendientes importantes?', 'respuesta' => $this->respuestas['q4_3']]
+                    ['id' => 'q9', 'pregunta' => 'La comunicación oral del docente con los estudiantes es:', 'respuesta' => $this->respuestas['q9']],
+                    ['id' => 'q10', 'pregunta' => '¿Los medios de enseñanza (herramientas digitales, plataformas, etc.) han sido utilizados adecuadamente?', 'respuesta' => $this->respuestas['q10']],
+                    ['id' => 'q11', 'pregunta' => '¿El docente desarrolla con claridad los contenidos de la materia?', 'respuesta' => $this->respuestas['q11']],
+                    ['id' => 'q12', 'pregunta' => '¿El docente motiva e inspira confianza para plantear dudas o expresar opiniones?', 'respuesta' => $this->respuestas['q12']],
+                    ['id' => 'q13', 'pregunta' => '¿Crea un clima de cordialidad y respeto en el aula?', 'respuesta' => $this->respuestas['q13']],
                 ]
             ],
             [
-                'seccion' => 'Participación y Metodología',
+                'seccion' => 'IV. Desarrollo del Programa',
                 'preguntas' => [
-                    ['id' => 'q5_1', 'pregunta' => '¿Existe participación de los estudiantes?', 'respuesta' => $this->respuestas['q5_1']],
-                    ['id' => 'q5_2', 'pregunta' => '¿El docente responde preguntas y dudas?', 'respuesta' => $this->respuestas['q5_2']],
-                    ['id' => 'q5_3', 'pregunta' => '¿Las clases ayudan al aprendizaje?', 'respuesta' => $this->respuestas['q5_3']],
-                    ['id' => 'q5_4', 'pregunta' => '¿La metodología utilizada es adecuada?', 'respuesta' => $this->respuestas['q5_4']],
-                    ['id' => 'q5_5', 'pregunta' => '¿Existe interacción durante las clases?', 'respuesta' => $this->respuestas['q5_5']]
+                    ['id' => 'q14', 'pregunta' => 'Desarrolla la asignatura con una secuencia lógica en temas y contenidos:', 'respuesta' => $this->respuestas['q14']],
+                    ['id' => 'q15', 'pregunta' => '¿Parte de la bibliografía sugerida es actualizada (últimos 10 años)?', 'respuesta' => $this->respuestas['q15']],
+                    ['id' => 'q16', 'pregunta' => '¿Los trabajos prácticos han sido coherentes con el contenido?', 'respuesta' => $this->respuestas['q16']],
+                    ['id' => 'q17', 'pregunta' => '¿Cumple el cronograma de avance a la fecha de llenado de este formulario?', 'respuesta' => $this->respuestas['q17']],
                 ]
             ],
             [
-                'seccion' => 'Evidencias de Avance',
+                'seccion' => 'V. Prácticas de Campo, Laboratorio y Talleres',
                 'preguntas' => [
-                    ['id' => 'q6_evidencias', 'pregunta' => '¿Qué actividades realizó el docente?', 'respuesta' => $this->respuestas['q6_evidencias']]
+                    ['id' => 'q18', 'pregunta' => '¿Explica el proceso de desarrollo de las prácticas a realizar?:', 'respuesta' => $this->respuestas['q18']],
+                    ['id' => 'q19', 'pregunta' => '¿Utiliza guías de prácticas elaboradas con anticipación?', 'respuesta' => $this->respuestas['q19']],
+                    ['id' => 'q20', 'pregunta' => '¿Imparte personalmente el laboratorio, taller y/o prácticas?', 'respuesta' => $this->respuestas['q20']],
+                    ['id' => 'q21', 'pregunta' => '¿Orienta en la interpretación de los resultados de laboratorio o prácticas?', 'respuesta' => $this->respuestas['q21']],
                 ]
             ],
             [
-                'seccion' => 'Observaciones del Estudiante',
+                'seccion' => 'VI. Evaluación',
                 'preguntas' => [
-                    ['id' => 'q7_1', 'pregunta' => '¿Qué temas considera que faltan desarrollar?', 'respuesta' => $this->respuestas['q7_1']],
-                    ['id' => 'q7_2', 'pregunta' => '¿Qué problemas identifica en el avance de la materia?', 'respuesta' => $this->respuestas['q7_2']],
-                    ['id' => 'q7_3', 'pregunta' => '¿Qué sugerencias propone?', 'respuesta' => $this->respuestas['q7_3']],
-                    ['id' => 'q7_4', 'pregunta' => 'Comentarios adicionales', 'respuesta' => $this->respuestas['q7_4']]
+                    ['id' => 'q22', 'pregunta' => '¿Las evaluaciones fueron estructuradas de acuerdo con los contenidos desarrollados?', 'respuesta' => $this->respuestas['q22']],
+                    ['id' => 'q23', 'pregunta' => '¿Las evaluaciones son claras y de acuerdo al contenido?', 'respuesta' => $this->respuestas['q23']],
+                    ['id' => 'q24', 'pregunta' => '¿El tiempo asignado a las evaluaciones es suficiente?', 'respuesta' => $this->respuestas['q24']],
+                    ['id' => 'q25', 'pregunta' => '¿Entrega los resultados de las evaluaciones en la siguiente semana de haberla realizado?', 'respuesta' => $this->respuestas['q25']],
+                    ['id' => 'q26', 'pregunta' => '¿Analiza y resuelve en clases los resultados en la siguiente semana?', 'respuesta' => $this->respuestas['q26']],
                 ]
             ],
             [
-                'seccion' => 'Alerta Académica',
+                'seccion' => 'VII. Apreciación Global',
                 'preguntas' => [
-                    ['id' => 'q8_1', 'pregunta' => '¿Considera que existe retraso significativo en la materia?', 'respuesta' => $this->respuestas['q8_1']],
-                    ['id' => 'q8_2', 'pregunta' => '¿Considera que el programa no se está cumpliendo?', 'respuesta' => $this->respuestas['q8_2']],
-                    ['id' => 'q8_3', 'pregunta' => '¿Existen dificultades frecuentes en las clases?', 'respuesta' => $this->respuestas['q8_3']],
-                    ['id' => 'q8_motivo', 'pregunta' => 'Motivo de la alerta', 'respuesta' => $this->respuestas['q8_motivo']]
+                    ['id' => 'q27', 'pregunta' => 'Califique en forma global el desempeño del (la) docente hasta la fecha:', 'respuesta' => $this->respuestas['q27']],
                 ]
             ]
         ];
@@ -194,3 +167,4 @@ class FormularioSeguimiento extends Component
         return view('livewire.estudiante.formulario-seguimiento')->layout('layouts.feed');
     }
 }
+
