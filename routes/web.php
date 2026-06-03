@@ -81,6 +81,7 @@ Route::middleware([
     Route::get('/memorias', Memoria::class)->name('memorias');
     Route::get('/boletines', Boletin::class)->name('boletines');
     Route::get('/programa', Programa::class)->name('programa');
+    Route::get('/programa/{materia}/seguimiento', \App\Livewire\Estudiante\FormularioSeguimiento::class)->name('programa.seguimiento');
     Route::get('/revista', RevistaCientifica::class)->name('revista');
 
     // Instituciones

@@ -98,6 +98,9 @@
                                                 </h4>
                                                 <p class="text-xs text-gray-600 mt-1">
                                                     <span class="font-medium">{{ $materia->codigo }}</span>
+                                                    @if($materia->plan)
+                                                        <span class="ml-2 text-gray-500">| {{ $materia->plan }}</span>
+                                                    @endif
                                                     @if($materia->grupo)
                                                         <span class="text-indigo-600 ml-2">• Grupo {{ $materia->grupo }}</span>
                                                     @endif
@@ -174,6 +177,7 @@
                         <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider w-16">#</th>
                         <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Nombre</th>
                         <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Código</th>
+                        <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Plan</th>
                         <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Semestre</th>
                         <th class="px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider text-center w-32">Acciones
                         </th>
@@ -186,6 +190,7 @@
                             <td class="px-6 py-4 font-medium text-gray-800">{{ $index + 1 }}</td>
                             <td class="px-6 py-4 text-gray-900">{{ $row->nombre }}</td>
                             <td class="px-6 py-4 text-gray-600">{{ $row->codigo }}</td>
+                            <td class="px-6 py-4 text-gray-600">{{ $row->plan ?? '-' }}</td>
                             <td class="px-6 py-4 text-gray-600">{{ $row->semestre ?? '-' }}</td>
                             <td class="px-6 py-4 text-center space-x-3">
                                 <button wire:click="restaurar({{ $row->id }})"

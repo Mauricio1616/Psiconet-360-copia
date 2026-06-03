@@ -59,11 +59,11 @@
                                 <div class="flex flex-col mt-2 w-full gap-2">
                                     <div class="flex flex-col sm:flex-row gap-2">
                                         <div class="w-full sm:w-auto">
-                                            <input type="text" wire:model="name" class="border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500 w-full text-lg font-semibold" placeholder="Nombre">
+                                            <input type="text" wire:model="name" disabled class="border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500 w-full text-lg font-semibold" placeholder="Nombre">
                                             @error('name') <span class="text-red-500 text-xs block">{{ $message }}</span> @enderror
                                         </div>
                                         <div class="w-full sm:w-auto">
-                                            <input type="text" wire:model="apellido" class="border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500 w-full text-lg font-semibold" placeholder="Apellido">
+                                            <input type="text" wire:model="apellido" disabled class="border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-indigo-500 focus:border-indigo-500 w-full text-lg font-semibold" placeholder="Apellido">
                                             @error('apellido') <span class="text-red-500 text-xs block">{{ $message }}</span> @enderror
                                         </div>
                                     </div>

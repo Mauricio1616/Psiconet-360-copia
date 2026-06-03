@@ -88,7 +88,10 @@ class AsignacionAcademica extends Component
         $gestiones = \App\Models\Gestion::where('estado', true)->orderBy('id', 'desc')->get();
 
         // Get IDs of materias already assigned to docentes
-        $materiasAsignadas = MateriaDocente::where('gestion_id', $this->gestion_id)->pluck('materia_id')->toArray();
+        $materiasAsignadas = [];
+        if (!empty($this->gestion_id)) {
+            $materiasAsignadas = MateriaDocente::where('gestion_id', $this->gestion_id)->pluck('materia_id')->toArray();
+        }
 
         return view('livewire.admin.asignacionAcademica.index', compact('asignaciones', 'docentes', 'materias', 'gestiones', 'materiasAsignadas', 'docentesSearch'))
             ->layout('layouts.admin');

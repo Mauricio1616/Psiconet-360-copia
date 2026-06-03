@@ -45,7 +45,7 @@
                                         Gestión
                                     </label>
                                     <select wire:model.live="gestion_id"
-                                        class="w-full border-2 border-gray-300 rounded-lg px-4 py-2 text-base focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                                        class="w-full border-2 rounded-lg px-4 py-2 text-base focus:ring-2 focus:border-indigo-500 transition @error('gestion_id') border-red-500 focus:ring-red-500 @else border-gray-300 focus:ring-indigo-500 @enderror">
                                         <option value="">Seleccione Gestión</option>
                                         @foreach($gestiones as $gestion)
                                             <option value="{{ $gestion->id }}">
@@ -121,7 +121,7 @@
                                 <div class="overflow-x-auto border-2 border-gray-200 rounded-lg p-4 bg-gray-50" style="max-height: calc(100vh - 400px);">
                                     @php
                                         $materiasBySemestre = $materias->groupBy('semestre')->sortKeys();
-                                        $allSemestres = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+                                        $allSemestres = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
                                     @endphp
                                     
                                     <div class="flex gap-4 min-w-max">
@@ -135,7 +135,13 @@
                                                 style="width: 130px;">
                                                 {{-- Semestre Header --}}
                                                 <div class="bg-gray-100 text-gray-600 px-3 py-2 rounded-t-lg font-bold text-sm text-center border-b-2 border-gray-300">
-                                                    {{ $sem }}°
+                                                    @if($sem == '11')
+                                                        Electivas
+                                                    @elseif($sem == '12')
+                                                        Talleres
+                                                    @else
+                                                        {{ $sem }}°
+                                                    @endif
                                                 </div>
                                                 
                                                 {{-- Materias Cards Stack --}}

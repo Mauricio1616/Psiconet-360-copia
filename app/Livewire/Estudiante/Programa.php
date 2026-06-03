@@ -79,13 +79,7 @@ class Programa extends Component
     // Unidades Data
     public $unidades = []; // Array of arrays ['id' => null, 'nombre' => '', 'horas' => 0]
 
-    // Seguimiento Modal State (Estudiantes)
-    public $openSeguimientoModal = false;
-    public $seguimientoMateriaNombre = '';
-    public $seguimientoPdf = null;
-    public $seguimientoAvance = 0;
-    public $seguimientoCalificacion = 0;
-    public $seguimientoComentario = '';
+    // Seguimiento Modal State (Estudiantes) - REMOVED
 
     public function handleCardClick($materiaId)
     {
@@ -99,22 +93,56 @@ class Programa extends Component
 
     public function openSeguimiento($materiaId)
     {
-        $materia = Materia::with('programas')->find($materiaId);
-        $this->seguimientoMateriaNombre = $materia->nombre;
-        $this->seguimientoPdf = $materia->programas->first()?->archivo_pdf;
-        
-        $this->seguimientoAvance = 0;
-        $this->seguimientoCalificacion = 5;
-        $this->seguimientoComentario = '';
-        
-        $this->openSeguimientoModal = true;
+        return redirect()->route('estudiante.programa.seguimiento', $materiaId);
     }
 
-    public function saveSeguimiento()
+    // Modal Solicitudes State (Docentes)
+    public $openSolicitudesModal = false;
+    public $materiaSolicitudesId = null;
+
+    public function solicitarInscripcion($materiaId)
     {
-        // Fake logic para guardar el seguimiento
-        $this->openSeguimientoModal = false;
-        // session()->flash('message', 'Evaluación guardada exitosamente.');
+        $user = auth()->user();
+        \App\Models\Inscripcion::firstOrCreate([
+            'user_id' => $user->id,
+            'materia_id' => $materiaId,
+        ], [
+            'estado' => true,
+            'estado_solicitud' => 'pendiente'
+        ]);
+        
+        session()->flash('message', 'Solicitud enviada correctamente.');
+    }
+
+    public function abrirModalSolicitudes($materiaId)
+    {
+        $this->materiaSolicitudesId = $materiaId;
+        $this->openSolicitudesModal = true;
+    }
+
+    public function getInscripcionesMateriaProperty()
+    {
+        if (!$this->materiaSolicitudesId) return collect();
+        return \App\Models\Inscripcion::with('user')
+            ->where('materia_id', $this->materiaSolicitudesId)
+            ->whereIn('estado_solicitud', ['pendiente', 'aceptado'])
+            ->get();
+    }
+
+    public function aceptarSolicitud($inscripcionId)
+    {
+        $inscripcion = \App\Models\Inscripcion::find($inscripcionId);
+        if ($inscripcion) {
+            $inscripcion->update(['estado_solicitud' => 'aceptado']);
+        }
+    }
+
+    public function rechazarSolicitud($inscripcionId)
+    {
+        $inscripcion = \App\Models\Inscripcion::find($inscripcionId);
+        if ($inscripcion) {
+            $inscripcion->update(['estado_solicitud' => 'rechazado', 'estado' => false]);
+        }
     }
 
     public function openPrograma($materiaId)
@@ -321,15 +349,27 @@ class Programa extends Component
                 }
             });
         } elseif ($user->hasRole('estudiante') && !$user->hasRole('administrador') && !$user->hasRole('docente')) {
-            // Filtrar solo las materias en las que está inscrito el estudiante
-            $query->whereHas('inscripciones', function ($q) use ($user) {
-                $q->where('user_id', $user->id);
+            // Mostrar todas las materias de la gestión activa que tengan asignaciones
+            $query->whereHas('asignaciones', function ($q) use ($activeGestion) {
+                if ($activeGestion) {
+                    $q->where('gestion_id', $activeGestion->id);
+                } else {
+                    $q->whereNull('id');
+                }
             });
         }
 
         // Eager Load Relations (Always, filtered by current gestion)
         $query->with([
             'programas',
+            'inscripciones' => function($q) use ($user) {
+                 if ($user->hasRole('estudiante') && !$user->hasRole('administrador') && !$user->hasRole('docente')) {
+                     $q->where('user_id', $user->id);
+                 } else {
+                     // For teacher, load all enrolled students and pending requests
+                     $q->whereIn('estado_solicitud', ['pendiente', 'aceptado'])->with('user');
+                 }
+            },
             'asignaciones' => function ($q) use ($activeGestion, $filterUserId) {
                 if ($activeGestion) {
                     $q->where('gestion_id', $activeGestion->id);
