@@ -16,6 +16,8 @@ use App\Livewire\Estudiante\Boletin;
 use App\Livewire\Estudiante\Programa;
 use App\Livewire\Estudiante\RevistaCientifica;
 use App\Livewire\Estudiante\HashtagFeed;
+use App\Livewire\Estudiante\Pasantia\Index as EstudiantePasantiaIndex;
+use App\Livewire\Estudiante\BolsaTrabajo\Index as EstudianteBolsaTrabajoIndex;
 
 
 
@@ -38,6 +40,9 @@ use App\Livewire\Adm\AsignacionAcademica as AdmAsignacionAcademica;
 use App\Livewire\Adm\Gestion as AdmGestion;
 use App\Livewire\Adm\Inscripcion as AdmInscripcion;
 use App\Livewire\Adm\BackupManager;
+use App\Livewire\Adm\Pasantia\Index as AdmPasantiaIndex;
+use App\Livewire\Adm\BolsaTrabajo\Index as AdmBolsaTrabajoIndex;
+use App\Livewire\Adm\BolsaTrabajo\Postulantes as AdmBolsaTrabajoPostulantes;
 
 
 // use App\Livewire\Adm\Programa;
@@ -48,6 +53,8 @@ use App\Livewire\Public\Inicio;
 use App\Livewire\Public\Memoria as PublicMemoria;
 use App\Livewire\Public\Boletin as PublicBoletin;
 use App\Livewire\Public\RevistaCientifica as PublicRevistaCientifica;
+use App\Livewire\Public\Pasantia\Show as PublicPasantiaShow;
+use App\Livewire\Public\BolsaTrabajo\Show as PublicBolsaTrabajoShow;
 
 
 
@@ -61,6 +68,8 @@ Route::get('/', Inicio::class)->name('inicio');
 Route::get('/memorias', PublicMemoria::class)->name('memorias');
 Route::get('/boletines', PublicBoletin::class)->name('boletines');
 Route::get('/revistas-cientificas', PublicRevistaCientifica::class)->name('revistas-cientificas');
+Route::get('/pasantias/{uuid}', PublicPasantiaShow::class)->name('pasantias.show');
+Route::get('/bolsa-trabajo/{uuid}', PublicBolsaTrabajoShow::class)->name('bolsa.show');
 
 // PUBLIC ESTUDIANTE - DOCENTE
 Route::middleware([
@@ -92,6 +101,12 @@ Route::middleware([
 
     // Hashtags
     Route::get('/hashtags/{slug}', HashtagFeed::class)->name('hashtags.show');
+
+    // Pasantias
+    Route::get('/pasantias', EstudiantePasantiaIndex::class)->name('pasantias.index');
+    
+    // Bolsa de Trabajo
+    Route::get('/bolsa-trabajo', EstudianteBolsaTrabajoIndex::class)->name('bolsa.index');
 });
 
 // ADMIN - USUARIOS ADMINISTRADOR
@@ -123,6 +138,9 @@ Route::middleware([
         Route::get('/gestiones', AdmGestion::class)->name('gestiones');
         Route::get('/inscripcion', AdmInscripcion::class)->name('inscripcion');
         Route::get('/respaldos', BackupManager::class)->name('respaldos');
+        Route::get('/pasantias', AdmPasantiaIndex::class)->name('pasantias');
+        Route::get('/bolsa-trabajo', AdmBolsaTrabajoIndex::class)->name('bolsa-trabajo');
+        Route::get('/bolsa-trabajo/{ofertaId}/postulantes', AdmBolsaTrabajoPostulantes::class)->name('bolsa-trabajo.postulantes');
 
     });
 

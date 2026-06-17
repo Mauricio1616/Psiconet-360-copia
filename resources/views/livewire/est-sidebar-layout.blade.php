@@ -28,7 +28,8 @@
         'estudiante.herramienta' => ['icon' => 'fa-solid fa-layer-group', 'label' => 'Herramientas'],
         'estudiante.programa' => ['icon' => 'fa-solid fa-layer-group', 'label' => 'Gestión Academica'],
         'estudiante.instituciones.index' => ['icon' => 'fa-solid fa-layer-group', 'label' => 'Instituciones'],
-
+        'estudiante.pasantias.index' => ['icon' => 'fa-briefcase', 'label' => 'Pasantías'],
+        'estudiante.bolsa.index' => ['icon' => 'fa-building', 'label' => 'Bolsa de Trabajo'],
     ] as $ruta => $info)
                 @if ($ruta === 'admin.panel')
                     @can('cambiar-panel-admin')

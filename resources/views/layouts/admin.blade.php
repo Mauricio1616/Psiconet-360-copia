@@ -85,6 +85,18 @@
                     'label' => 'Encuestas',
                     'permiso' => 'ruta-encuestas-administrador',
                 ],
+                [
+                    'icon' => 'fa-briefcase',
+                    'route' => 'admin.pasantias',
+                    'label' => 'Pasantías',
+                    'permiso' => 'ruta-usuarios-administrador', // O el permiso que corresponda
+                ],
+                [
+                    'icon' => 'fa-building',
+                    'route' => 'admin.bolsa-trabajo',
+                    'label' => 'Bolsa de Trabajo',
+                    'permiso' => 'ruta-usuarios-administrador', 
+                ],
 
               
                 [

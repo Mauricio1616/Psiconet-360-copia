@@ -86,6 +86,16 @@
                         'label' => 'Instituciones',
                         'color' => 'bg-indigo-100 text-indigo-600',
                     ],
+                    'estudiante.pasantias.index' => [
+                        'icon' => 'fa-briefcase',
+                        'label' => 'Pasantías',
+                        'color' => 'bg-pink-100 text-pink-600',
+                    ],
+                    'estudiante.bolsa.index' => [
+                        'icon' => 'fa-building',
+                        'label' => 'Bolsa de Trabajo',
+                        'color' => 'bg-yellow-100 text-yellow-600',
+                    ],
                 ];
             @endphp
 
